@@ -60,7 +60,7 @@ Der „stille Datenverlust“ ist die Fehlerart, die dazu führt, dass beim Expo
 sil-lift stats export.lift --format json
 ```
 
-Es gibt die Anzahl der „Einträge“, „Bedeutungen“, „Beispiele“, „Medienverweise“, „Sprachen“ sowie die Anzahl der „Merkmale“ pro Name an.
+Es gibt die Anzahl der `entries`, `senses`, `examples`, `media_refs`, `languages` sowie die Anzahl der `traits` pro Name an.
 
 ### Ausführung von „gate“ ohne Python-Toolchain
 
@@ -120,7 +120,7 @@ Ein Eintrag verweist dann anhand der ID auf einen Wert: Die Wortart einer Bedeut
 - Ein Wert, der in seinem Bereich nicht definiert ist, löst eine Warnung vom Typ `undefined-range-value` aus;
 - Ein `parent`, das keine Geschwister-ID ist, führt zu einem `range-parent`-Fehler.
 
-Diese Vergleiche sind NFC-normalisiert, daher können sich eine ID und der Wert oder das darauf verweisende `parent` hinsichtlich der Unicode-Normalisierung unterscheiden. Dieser Unterschied führt zu einer Warnung wegen einer „Normalisierungsabweichung“ und nicht zu einem Fehler. Schreiben Sie dennoch, wenn möglich, eine einheitliche Normalisierung: Verbraucher, die Rohzeichenfolgen vergleichen, können diese Verweise nicht auflösen. Siehe auch [Bereiche und Medien](folder-media.md).
+Diese Vergleiche sind NFC-normalisiert, daher können sich eine ID und der Wert oder das darauf verweisende `parent` hinsichtlich der Unicode-Normalisierung unterscheiden. Dieser Unterschied führt zu einer Warnung wegen einer `normalization-mismatch` und nicht zu einem Fehler. Schreiben Sie dennoch, wenn möglich, eine einheitliche Normalisierung: Verbraucher, die Rohzeichenfolgen vergleichen, können diese Verweise nicht auflösen. Siehe auch [Bereiche und Medien](folder-media.md).
 
 Wenn Sie den Export in Python erstellen, erstellen `Lexicon.add_ranges_file()`, `RangesFile.add_range()` und `Range.add_element()` das zugehörige Objekt und fügen die Header-Referenzen für Sie hinzu; `open_writer(..., ranges=...)` führt dasselbe auf dem Streaming-Pfad durch.
 
