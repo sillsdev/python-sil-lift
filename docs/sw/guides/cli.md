@@ -80,9 +80,9 @@ Kupitisha `-` kama njia husoma hati kutoka kwenye stdin. Hati iliyopangwa kwa pi
 ## takwimu
 
 ```
-$ sil-lift takwimu sango.lift
-maingizo: 3507
-hisia: 4541
+$ sil-lift stats sango.lift
+entries:   3507
+senses:    4541
 ...
 ```
 
@@ -114,5 +114,5 @@ Matokeo yote ni UTF-8, kwenye kila jukwaa na iwe yanapelekwa kwenye konsoli, bom
 ## Misimbo ya kutoka
 
 - `0`: mafanikio. Maonyo hayaishindi mbio isipokuwa `--strict`.
-- 1: matokeo. Hitilafu ya uthibitishaji, media iliyokosekana au iliyoandikwa vibaya, au onyo chini ya `--strict` hutoa matokeo 1, isipokuwa ikiwa msimbo wake ulitolewa kwa `--allow`.
+- `1`: matokeo. Hitilafu ya uthibitishaji, media iliyokosekana au iliyoandikwa vibaya, au onyo chini ya `--strict` hutoa matokeo 1, isipokuwa ikiwa msimbo wake ulitolewa kwa `--allow`.
 - `2`: Hitilafu ya I/O. Ingizo halikuweza kusomwa, au towe halikuweza kuandikwa, kwa mfano kwa sababu diski imejaa au kisomaji kama `head` kimefunga bomba.
