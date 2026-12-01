@@ -1,4 +1,4 @@
-# Exemplo prático: edição em massa de glossários
+# Exemplo prático: edição em massa de glosas
 
 Uma tarefa de manutenção comum: uniformizar a ortografia em todas as entradas em inglês de um léxico (britânica → americana, ou vice-versa) sem alterar qualquer outro aspeto do ficheiro. Este exemplo apresenta um script que carrega, edita, valida e guarda, mostrando como a API de edição e a garantia de fidelidade funcionam em conjunto.
 
