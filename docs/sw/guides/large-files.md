@@ -1,4 +1,4 @@
-# Faili kubwa (mtiririko)
+# الملفات الكبيرة (المعالجة التدفقية)
 
 `load()` huunda grafu nzima ya vitu. Kwa kamusi zenye mamia ya MB, API ya utiririshaji huchakata kipengee kimoja kwa wakati katika kumbukumbu yenye ukomo. Inatoa aina ile ile ya `Entry`, hivyo msimbo ulioandikwa kwa ajili ya hali moja unafanya kazi katika hali nyingine.
 
