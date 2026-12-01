@@ -5,10 +5,10 @@
 ## दायरे
 
 ```python
+lex = sil_lift.load("dictionary.lift")      # companions tracked automatically
 
-lex = sil_lift.load("dictionary.lift")      # साथी स्वचालित रूप से ट्रैक किए जाते हैं
-
-lex.ranges_files                            # {Path(...): RangesFile} view
+lex.ranges_files                            # {Path(...): RangesFile}
+lex.all_ranges()                            # merged {id: Range} view
 lex.all_ranges()["grammatical-info"].elements
 ```
 
