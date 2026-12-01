@@ -1,4 +1,4 @@
-# Archivos de gran tamaño (reproducción en streaming)
+# Archivos de gran tamaño (procesamiento en streaming)
 
 `load()` construye todo el grafo de objetos. En el caso de léxicos de varios cientos de MB, la API de streaming procesa una entrada cada vez en una memoria limitada. Devuelve el mismo tipo `Entry`, por lo que el código escrito para un modo funciona en el otro.
 
@@ -16,11 +16,11 @@ with sil_lift.open_reader("big.lift") as reader:
 ## Redacción
 
 ```python
-con sil_lift.open_reader("big.lift") como reader, sil_lift.open_writer(
+with sil_lift.open_reader("big.lift") as reader, sil_lift.open_writer(
     "out.lift", header=reader.header, producer="my-script"
-) como writer:
+) as writer:
     for entry in reader:
-        if not entry.date_deleted:    # p. ej., omitir las entradas marcadas como eliminadas
+        if not entry.date_deleted:    # e.g. skip entries marked deleted
             writer.write(entry)
 ```
 
