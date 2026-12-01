@@ -38,29 +38,29 @@ Matokeo kuhusu safu huelekezwa kwa kiongozi mwenza `.lift-ranges` unaoifafanua, 
 
 Kila ugunduzi huambatana na mojawapo ya hizi, kulingana na safu iliyouzalisha: `schema` na `uri-not-rfc` hutoka kwenye safu za schema, zingine ni ukaguzi wa semantiki. Kila kodi huchunguzwa kwa chaguo-msingi isipokuwa `missing-id`, ambayo ni ya hiari: tumia `require_ids=True` (au `--require-ids`) ili kuiwasha. Misimbo ni thabiti, hivyo skiripti zinaweza kuendana nayo. `--strict` huibadilisha kila onyo kuwa kosa. `sil-lift validate --allow CODE` huacha msimbo nje ya uamuzi wa kupita/kushindwa.
 
-| msimbo                             | kiwango  | kinachoashiria                                                                                         |
-| ---------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| faili la masafa yenye utata        | Onyo     | faili kadhaa zinazojibiwa kwa jina moja la mwandani chini ya case folding na NFC                       |
-| viwigo-vinavyoelea-href            | Onyo     | Kichwa `range/@href` kinachotatua hadi faili rafiki isiyopo                                            |
-| rejea-isiyo na mwisho              | Hitilafu | `relation/@ref` au `variant/@ref` inayolingana na kiingilio au maana yoyote                            |
-| fomu-maradufu-lugha                | Onyo     | fomu mbili katika maandishi mengi yanayoshiriki lugha moja                                             |
-| nakala-ya-guid                     | Hitilafu | mwongozo unaotumika tena miongoni mwa maingizo, au miongoni mwa wigo/vipengele-vya-wigo vya hati moja  |
-| Fomu inakosa lugha                 | Hitilafu | <form>` au `<gloss>` bila `lang` inayohitajika na schema                                               |
-| kutofautiana kwa kiungo cha media  | Onyo     | href ya media inayofikia faili yake tu chini ya urekebishaji wa herufi au NFC                          |
-| kitambulisho-kinachokosekana       | Hitilafu | [opt-in] ingizo lisilo na guid, hisia lisilo na id |
-| Vyombo vya habari vinakosekana     | Onyo     | Faili ya sauti au picha iliyorejelewa haipo kwenye diski                                               |
-| kutopatana kwa urekebishaji        | Onyo     | Jina linalofikia kitambulisho kinachorejelewa tu kupitia NFC                                           |
-| eneo-mzazi                         | Hitilafu | Hakuna id ya ndugu inayotambuliwa na `range-element/@parent`.                          |
-| `shemia`                           | Hitilafu | ukiukaji wa sarufi ya RELAX NG, katika `.lift` au katika faili rafiki                                  |
-| Thamani-ya-wigo-isiyoainishwa      | Onyo     | Thamani ya sifa ya taarifa ya kisarufi au yenye funguo za wigo ambayo wigo haitaorodhesha              |
-| faili la masafa yasiyoweza kusomwa | Onyo     | mgombea mwenza uliopo lakini si hati ya masafa inayoweza kusomeka                                      |
-| URL si RFC                         | Onyo     | href ambayo si URI halali (kama vile `file://C:/...` ya FLEx)                       |
+| msimbo                   | kiwango  | kinachoashiria                                                                                         |
+| ------------------------ | -------- | ------------------------------------------------------------------------------------------------------ |
+| `ambiguous-ranges-file`  | Onyo     | faili kadhaa zinazojibiwa kwa jina moja la mwandani chini ya case folding na NFC                       |
+| `dangling-ranges-href`   | Onyo     | Kichwa `range/@href` kinachotatua hadi faili rafiki isiyopo                                            |
+| `dangling-ref`           | Hitilafu | `relation/@ref` au `variant/@ref` inayolingana na kiingilio au maana yoyote                            |
+| `duplicate-form-lang`    | Onyo     | fomu mbili katika maandishi mengi yanayoshiriki lugha moja                                             |
+| `duplicate-guid`         | Hitilafu | mwongozo unaotumika tena miongoni mwa maingizo, au miongoni mwa wigo/vipengele-vya-wigo vya hati moja  |
+| `form-missing-lang`      | Hitilafu | `<form>` au `<gloss>` bila `lang` inayohitajika na schema                                              |
+| `media-href-mismatch`    | Onyo     | href ya media inayofikia faili yake tu chini ya urekebishaji wa herufi au NFC                          |
+| `missing-id`             | Hitilafu | [opt-in] ingizo lisilo na guid, hisia lisilo na id |
+| `missing-media`          | Onyo     | Faili ya sauti au picha iliyorejelewa haipo kwenye diski                                               |
+| `normalization-mismatch` | Onyo     | Jina linalofikia kitambulisho kinachorejelewa tu kupitia NFC                                           |
+| `range-parent`           | Hitilafu | Hakuna id ya ndugu inayotambuliwa na `range-element/@parent`.                          |
+| `schema`                 | Hitilafu | ukiukaji wa sarufi ya RELAX NG, katika `.lift` au katika faili rafiki                                  |
+| `undefined-range-value`  | Onyo     | Thamani ya sifa ya taarifa ya kisarufi au yenye funguo za wigo ambayo wigo haitaorodhesha              |
+| `unreadable-ranges-file` | Onyo     | mgombea mwenza uliopo lakini si hati ya masafa inayoweza kusomeka                                      |
+| `uri-not-rfc`            | Onyo     | href ambayo si URI halali (kama vile `file://C:/...` ya FLEx)                       |
 
 ### Kinachoonekana katika uthibitishaji
 
 Tabaka zote tatu hufanya kazi kwa hati iliyoseriwaliswa kama ilivyo, hivyo ile ambayo haiwezi kuseriwaliswa kabisa huripotiwa kama kosa moja la `lone-surrogate`. Tazama [Dhamana za Fidelity](../fidelity.md#content-xml-cannot-represent).
 
-Uthibitishaji ni wa kusoma tu: unaripoti hati kama ilivyo, kabla ya uhifadhi kuweka alama ya tarehe ya mabadiliko. Stampu hazisababishi hitilafu, hivyo hati inayopita uthibitishaji bado inapita hata baada ya kuhifadhiwa.
+Uthibitishaji ni wa kusoma tu: unaripoti hati kama ilivyo, kabla ya uhifadhi kuweka alama `dateModified`. Stampu hazisababishi hitilafu, hivyo hati inayopita uthibitishaji bado inapita hata baada ya kuhifadhiwa.
 
 ### Misimbo ya folda-mwenza
 
