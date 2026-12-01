@@ -19,7 +19,7 @@ lex = sil_lift.load("dictionary.lift")
 problems = list(lex.iter_problems())
 ```
 
-Jedes `Problem` enthält einen `Level` (`"Fehler"`/`"Warnung"`), einen festen `Code` und eine `Meldung` sowie, soweit vorhanden, die Adresse des Fundorts:
+Jedes `Problem` enthält einen `level` (`"error"`/`"warning"`), einen festen `code` und eine `message` sowie, soweit vorhanden, die Adresse des Fundorts:
 
 - `file`: `None`, wenn das Lexikon keinen Pfad hat.
 - `entry_id`: Wird gesetzt, wenn sich der Befund auf einen Eintrag bezieht.
@@ -38,29 +38,29 @@ Eine Feststellung bezüglich eines Bereichs richtet sich an den Companion `.lift
 
 Jeder Befund enthält einen dieser Einträge, je nachdem, in welcher Ebene er entstanden ist: `schema` und `uri-not-rfc` stammen aus den Schema-Ebenen, die übrigen sind semantische Prüfungen. Standardmäßig wird jeder Code überprüft, mit Ausnahme von `missing-id`, das optional aktiviert werden kann: Übergeben Sie `require_ids=True` (oder `--require-ids`), um diese Option zu aktivieren. Die Codes sind stabil, sodass Skripte darauf abgleichen können. `--strict` stuft jede Warnung als Fehler ein. Mit dem Befehl `sil-lift validate --allow CODE` wird ein Code bei der Entscheidung über „bestanden“ oder „nicht bestanden“ nicht berücksichtigt.
 
-| Code                                     | Ebene   | Was es markiert                                                                                                                   |
-| ---------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `ambiguous-ranges-file`                  | Warnung | mehrere Dateien, die unter „Case Folding“ und „NFC“ denselben Begleitnamen haben                                                  |
-| `dangling-ranges-href`                   | Warnung | Ein Header `range/@href`, der auf keine zugehörige Datei verweist                                                                 |
-| `dangling-ref`                           | Fehler  | ein `relation/@ref` oder `variant/@ref`, für das kein Eintrag oder keine Bedeutung gefunden wurde                                 |
-| `duplicate-form-lang`                    | Warnung | Zwei Formen in einem Multitext, die dieselbe Sprache verwenden                                                                    |
-| `duplicate-guid`                         | Fehler  | ein GUID, der innerhalb mehrerer Einträge oder innerhalb der Bereiche/Bereichselemente eines Dokuments wiederverwendet wird       |
-| `form-missing-lang`                      | Fehler  | ein `<form>` oder `<gloss>` ohne das vom Schema geforderte `lang`                                                                 |
-| `media-href-mismatch`                    | Warnung | Ein Medien-href, der nur bei „Case Folding“ oder NFC auf die entsprechende Datei verweist                                         |
-| `fehlende-ID`                            | Fehler  | **[opt-in]** Ein Eintrag ohne GUID, ein Sense ohne ID                         |
-| `fehlende Medien`                        | Warnung | Eine referenzierte Audio- oder Bilddatei, die sich nicht auf der Festplatte befindet                                              |
-| `Normalisierungsabweichung`              | Warnung | ein Name, der nur über NFC auf die ID zugreift, auf die er sich bezieht                                                           |
-| `range-parent`                           | Fehler  | Ein `range-element/@parent` ohne definierte ID für ein Geschwisterelement                                                         |
-| `Schema`                                 | Fehler  | ein Verstoß gegen die RELAX NG-Grammatik, entweder in der `.lift`-Datei oder in einem Companion                                   |
-| `Wert außerhalb des zulässigen Bereichs` | Warnung | ein grammatikalischer oder bereichsbezogener Merkmalswert, der in dem Bereich nicht aufgeführt ist                                |
-| `unreadable-ranges-file`                 | Warnung | ein zugehöriger Kandidat, der zwar existiert, aber kein lesbares Bereichsdokument ist                                             |
-| `uri-not-rfc`                            | Warnung | Ein `href`-Attribut, das keine gültige URI ist (z. B. `file://C:/...` in FLEx) |
+| Code                     | Ebene   | Was es markiert                                                                                                                   |
+| ------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `ambiguous-ranges-file`  | Warnung | mehrere Dateien, die unter „Case Folding“ und „NFC“ denselben Begleitnamen haben                                                  |
+| `dangling-ranges-href`   | Warnung | Ein Header `range/@href`, der auf keine zugehörige Datei verweist                                                                 |
+| `dangling-ref`           | Fehler  | ein `relation/@ref` oder `variant/@ref`, für das kein Eintrag oder keine Bedeutung gefunden wurde                                 |
+| `duplicate-form-lang`    | Warnung | Zwei Formen in einem Multitext, die dieselbe Sprache verwenden                                                                    |
+| `duplicate-guid`         | Fehler  | ein GUID, der innerhalb mehrerer Einträge oder innerhalb der Bereiche/Bereichselemente eines Dokuments wiederverwendet wird       |
+| `form-missing-lang`      | Fehler  | ein `<form>` oder `<gloss>` ohne das vom Schema geforderte `lang`                                                                 |
+| `media-href-mismatch`    | Warnung | Ein Medien-href, der nur bei „Case Folding“ oder NFC auf die entsprechende Datei verweist                                         |
+| `missing-id`             | Fehler  | **[opt-in]** Ein Eintrag ohne GUID, ein Sense ohne ID                         |
+| `missing-media`          | Warnung | Eine referenzierte Audio- oder Bilddatei, die sich nicht auf der Festplatte befindet                                              |
+| `normalization-mismatch` | Warnung | ein Name, der nur über NFC auf die ID zugreift, auf die er sich bezieht                                                           |
+| `range-parent`           | Fehler  | Ein `range-element/@parent` ohne definierte ID für ein Geschwisterelement                                                         |
+| `schema`                 | Fehler  | ein Verstoß gegen die RELAX NG-Grammatik, entweder in der `.lift`-Datei oder in einem Companion                                   |
+| `undefined-range-value`  | Warnung | ein grammatikalischer oder bereichsbezogener Merkmalswert, der in dem Bereich nicht aufgeführt ist                                |
+| `unreadable-ranges-file` | Warnung | ein zugehöriger Kandidat, der zwar existiert, aber kein lesbares Bereichsdokument ist                                             |
+| `uri-not-rfc`            | Warnung | Ein `href`-Attribut, das keine gültige URI ist (z. B. `file://C:/...` in FLEx) |
 
 ### Was die Validierung erkennt
 
 Alle drei Ebenen arbeiten mit dem Dokument in seiner serialisierten Form, sodass ein Dokument, das überhaupt nicht serialisiert werden kann, stattdessen als einzelner `lone-surrogate`-Fehler gemeldet wird. Siehe [Garantien zur Richtigkeit](../fidelity.md#content-xml-cannot-represent).
 
-Die Validierung ist schreibgeschützt: Sie gibt den aktuellen Stand des Dokuments wieder, bevor durch das Speichern das Feld „dateModified“ aktualisiert wird. Die Stempel führen niemals zu einem Fehler, sodass ein Dokument, das die Validierung besteht, auch nach dem Speichern weiterhin gültig bleibt.
+Die Validierung ist schreibgeschützt: Sie gibt den aktuellen Stand des Dokuments wieder, bevor durch das Speichern das Feld `dateModified` aktualisiert wird. Die Stempel führen niemals zu einem Fehler, sodass ein Dokument, das die Validierung besteht, auch nach dem Speichern weiterhin gültig bleibt.
 
 ### Codes für Begleitordner
 
