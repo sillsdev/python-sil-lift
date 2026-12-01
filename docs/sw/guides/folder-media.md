@@ -1,4 +1,4 @@
-# Folda ya LIFT: masafa na vyombo vya habari
+# Folda ya LIFT: masafa na midia
 
 Kamusi ya LIFT kawaida ni _folda_: faili ya `.lift`, faili moja au zaidi za `.lift-ranges` (faili za kando), na midia katika folda za `audio/` na `pictures/`.
 
@@ -38,10 +38,10 @@ Pitisha `resolve_ranges=False` kwenye `load()` ili kupuuza ugunduzi wa vifaa vie
 ## Vyombo vya habari
 
 ```python
-kwa ref katika lex.media_refs():        # kila <media> na <illustration>
+for ref in lex.media_refs():        # every <media> and <illustration>
     print(ref.kind, ref.href, ref.entry_id)
 
-lex.check_media()                   # marejeleo ambayo hayatatatuliwa vizuri
+lex.check_media()                   # refs that don't resolve cleanly
 ```
 
 Resolution inaifuata mpangilio wa kawaida: href ya uhusiano inachunguzwa kama ilivyo na chini ya `audio/` (kwa vyombo vya matamshi) au `pictures/` (kwa michoro). Backslashes huchukuliwa kama slashi za mbele, kwa kuwa WeSay huandika hrefs kama `pictures\photo with space.png`. Href za mbali na za kabisa haziwezi kukaguliwa na hupitishwa.
