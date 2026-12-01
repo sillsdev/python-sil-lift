@@ -1,4 +1,4 @@
-# Le dossier LIFT : gammes et supports
+# Le dossier LIFT : plages et médias
 
 Un lexique LIFT est généralement un _dossier_ : le fichier `.lift`, un ou plusieurs fichiers associés `.lift-ranges` (fichiers « sidecar ») et des fichiers multimédias situés dans les dossiers `audio/` et `pictures/`.
 
