@@ -1,4 +1,4 @@
-# Der LIFT-Ordner: Sortimente und Medien
+# Der LIFT-Ordner: Ranges und Medien
 
 Ein LIFT-Lexikon besteht in der Regel aus einem _Ordner_: der `.lift`-Datei, einer oder mehreren zugehörigen `.lift-ranges`-Dateien (Sidecar-Dateien) sowie Mediendateien in den Ordnern `audio/` und `pictures/`.
 
