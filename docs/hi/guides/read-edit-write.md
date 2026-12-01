@@ -73,7 +73,7 @@ lex.save("elsewhere.lift")
 ऐसे सेव को छोड़ने के लिए जो कुछ भी नहीं बदलेगा, उसे `lex.changes()` से गार्ड करें:
 
 ```python
-यदि lex.changes():
+if lex.changes():
     lex.save()
 ```
 
