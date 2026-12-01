@@ -16,11 +16,11 @@ with sil_lift.open_reader("big.lift") as reader:
 ## Escrita
 
 ```python
-com sil_lift.open_reader("big.lift") como reader, sil_lift.open_writer(
+with sil_lift.open_reader("big.lift") as reader, sil_lift.open_writer(
     "out.lift", header=reader.header, producer="my-script"
-) como writer:
-    para cada entrada em reader:
-        if not entry.date_deleted:    # por exemplo, ignorar entradas marcadas como eliminadas
+) as writer:
+    for entry in reader:
+        if not entry.date_deleted:    # e.g. skip entries marked deleted
             writer.write(entry)
 ```
 
