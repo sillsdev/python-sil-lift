@@ -71,7 +71,7 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 
 ## Was dabei entsteht
 
-`Validierung: 0 Problem(e)`, dann das `.lift` und sein Begleitelement nebeneinander:
+`validation: 0 problem(s)`, dann das `.lift` und sein Begleitelement nebeneinander:
 
 ```
 === birds.lift ===
@@ -164,8 +164,8 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 
 - Multitextfelder (`lexical_unit`, `definition`, die Bezeichnung einer `URLRef`, der Inhalt eines `Field`) ordnen Sprachcodes Texten zu, sodass die sprachbezogenen Zeichenfolgen eines Quellmodells eins zu eins übernommen werden.
 - `Lexicon.add_ranges_file(ranges, href=...)` fügt das Companion-Objekt hinzu und schreibt die Header-Referenzen `<range href>` für Sie, sodass die Werte `Noun` und `1.6.1.2` des Eintrags auf die von Ihnen definierten Bereiche verweisen.
-- Ein `URLRef` besteht aus einem `href` sowie einem optionalen Multitext für eine Bildunterschrift oder Beschriftung und wird sowohl für `<media>` (Audio) als auch für `<illustration>` (Fotos) verwendet. Die Aussprache folgt hier der Konvention von „The Combine“, wonach die „en“-Form wie folgt ausgesprochen wird: „Sprecher: <name> “.
-- App-spezifische Daten ohne native LIFT-Heimfahrten als „<field> “ (oder „<trait> “): FieldWorks interpretiert diese als benutzerdefinierte Felder, und The Combine behält sie bei.
+- Ein `URLRef` besteht aus einem `href` sowie einem optionalen Multitext für eine Bildunterschrift oder Beschriftung und wird sowohl für `<media>` (Audio) als auch für `<illustration>` (Fotos) verwendet. Die Aussprache folgt hier der Konvention von „The Combine“, wonach die `en`-Form wie folgt ausgesprochen wird: `Speaker: <name>`.
+- App-spezifische Daten ohne native LIFT-Heimfahrten als `<field>` (oder `<trait>`): FieldWorks interpretiert diese als benutzerdefinierte Felder, und The Combine behält sie bei.
 - Weisen Sie jedem Eintrag eine echte, stabile `guid` zu (z. B. aus `uuid.uuid4()`, die bei allen Exporten wiederverwendet wird); bei einem späteren Reimport wird der Eintrag an Ort und Stelle aktualisiert, anstatt ihn zu duplizieren. `sil-lift validate --require-ids` sorgt dafür, dass dies eingehalten wird.
 
 ### Zeitstempel
