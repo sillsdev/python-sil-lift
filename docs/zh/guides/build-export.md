@@ -15,18 +15,18 @@ import sil_lift
 
 lex = sil_lift.Lexicon(producer="my-exporter")
 
-# 一个条目，基于源模型构建。
+# One entry, built from the source model.
 entry = sil_lift.Entry(id="kanga", guid="6b9e7c2a-3f4d-4a1b-8c5e-2d9f0a1b2c3d")
 entry.lexical_unit["seh"] = "nkhuku"
 entry.lexical_unit["pt"] = "galinha"
 
 pron = sil_lift.Pronunciation()
-pron.forms["en"] = "Speaker: Ana"  # The Combine 的说话人标签约定
+pron.forms["en"] = "Speaker: Ana"  # The Combine's speaker-label convention
 pron.media.append(sil_lift.URLRef(href="audio/nkhuku.wav"))
 entry.pronunciations.append(pron)
 
 sense = sil_lift.Sense(id="kanga_s1")
-sense.grammatical_info = sil_lift.GrammaticalInfo(value="名词"))
+sense.grammatical_info = sil_lift.GrammaticalInfo(value="Noun")
 sense.glosses.append(sil_lift.Form(lang="en", text=sil_lift.Text(["chicken"])))
 sense.definition["en"] = "a domestic fowl kept for its eggs and meat"
 
@@ -43,22 +43,22 @@ sense.illustrations.append(photo)
 
 sense.traits.append(sil_lift.Trait(name="semantic-domain-ddp4", value="1.6.1.2"))
 
-scientific = sil_lift.Field(type="scientific-name")  # 一个应用程序特有的额外字段
+scientific = sil_lift.Field(type="scientific-name")  # an app-specific extra field
 scientific.content["en"] = "Gallus gallus domesticus"
 sense.fields.append(scientific)
 
 entry.senses.append(sense)
 lex.entries.append(entry)
 
-# 该词条所引用的受控词汇表，位于配套的 .lift-ranges 中。
+# The controlled vocabularies the entry refers to, in a companion .lift-ranges.
 ranges = sil_lift.RangesFile()
 ranges.add_range("grammatical-info").add_element("Noun").label["en"] = "noun"
-ranges.add_range("semantic-domain-ddp4").add_element("1.6.1.2"). label["en"] = "Bird"
-lex.add_ranges_file(ranges, href="birds.lift-ranges") xml-phlabel["en"] = "Bird" lex.add_ranges_file(ranges, href="birds.lift-ranges")
+ranges.add_range("semantic-domain-ddp4").add_element("1.6.1.2").label["en"] = "Bird"
+lex.add_ranges_file(ranges, href="birds.lift-ranges")
 
-# 在写入磁盘之前，对文档的当前状态进行验证。
+# Validate the document as it stands, before touching the disk.
 problems = list(lex.iter_problems())
-print(f"验证： {len(problems)} 个问题")
+print(f"validation: {len(problems)} problem(s)")
 
 out = Path("export")
 out.mkdir(exist_ok=True)
@@ -71,7 +71,7 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 
 ## 其产出
 
-`验证结果：0 个问题`，然后是 `.lift` 及其配套代码的并列展示：
+`validation: 0 problem(s)`，然后是 `.lift` 及其配套代码的并列展示：
 
 ```
 === birds.lift ===
@@ -164,7 +164,7 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 
 - 多文本字段（`lexical_unit`、`definition`、`URLRef` 的标签、`Field` 的内容）将语言代码与文本建立映射关系，因此源模型中按语言划分的字符串会以一对一的方式继承过来。
 - `Lexicon.add_ranges_file(ranges, href=...)` 会附加该伴生对象，并自动为您写入 `<range href>` 引用，因此该条目的 `Noun` 和 `1.6.1.2` 值将与您定义的范围对应。
-- `URLRef` 由 href 以及可选的标题/标签多文本组成，既适用于 `<media>`（音频），也适用于 `<illustration>`（照片）。此处的发音遵循“The Combine”的惯例，即采用读作“<name> ”的`en`形式。
+- `URLRef` 由 href 以及可选的标题/标签多文本组成，既适用于 `<media>`（音频），也适用于 `<illustration>`（照片）。此处的发音遵循“The Combine”的惯例，即采用读作`Speaker: <name>`的`en`形式。
 - 不包含原生 LIFT 回家行程的应用程序专用数据，格式为 `<field>`（或 `<trait>`）：FieldWorks 会将其识别为自定义字段，而 The Combine 会保留这些数据。
 - 为每个条目分配一个真实且稳定的 `guid`（例如通过 `uuid.uuid4()` 生成，并在不同导出中重复使用）；后续重新导入时，会就地更新该条目，而非创建副本。 `sil-lift validate --require-ids` 会强制执行此要求。
 
