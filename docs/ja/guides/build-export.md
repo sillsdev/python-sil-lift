@@ -164,7 +164,7 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 
 - マルチテキストフィールド（`lexical_unit`、`definition`、`URLRef`のラベル、`Field`のコンテンツ）は、言語コードをテキストにマッピングするため、ソースモデルの言語ごとの文字列は1対1で引き継がれます。
 - `Lexicon.add_ranges_file(ranges, href=...)` はコンパニオンを紐付け、ヘッダー `<range href>` の参照を自動的に記述するため、エントリの `Noun` および `1.6.1.2` の値は、定義した範囲に対して解決されます。
-- `URLRef` とは、href にオプションのキャプションやラベルなどのマルチテキストを加えたもので、`<media>`（音声）と `<illustration>`（写真）の両方で使用されます。ここでの発音は、The Combine の慣例に従い、`en` 形式で「<name> 」と読みます。
+- `URLRef` とは、href にオプションのキャプションやラベルなどのマルチテキストを加えたもので、`<media>`（音声）と `<illustration>`（写真）の両方で使用されます。ここでの発音は、The Combine の慣例に従い、`en` 形式で `Speaker: <name>` と読みます。
 - ネイティブのLIFTホームライドが含まれないアプリ固有のデータは、`<field>`（または`<trait>`）として指定されます。FieldWorksはこれらをカスタムフィールドとして読み取り、The Combineはそれらを保持します。
 - すべてのエントリに、実際の安定した `guid`（例：`uuid.uuid4()` から生成されたもの。エクスポート間で再利用可能）を割り当ててください。後で再インポートした際、エントリが複製されることなく、その場で更新されます。 `sil-lift validate --require-ids` はこのルールを強制します。
 
