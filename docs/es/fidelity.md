@@ -1,4 +1,4 @@
-# Garantías de Fidelity
+# Garantías de fidelidad
 
 LIFT es un formato de _intercambio_, por lo que la primera regla es **no descartar nunca lo que no entiendas**. El contrato de `sil-lift`, verificado por el conjunto de pruebas en cada ejecución (archivos del corpus más generación basada en propiedades):
 
@@ -39,7 +39,7 @@ El escáner de bytes es deliberadamente conservador: ante la más mínima duda, 
 
 !!! note "&quot;El XML canónico&quot; que aparece aquí no está relacionado con ningún otro XML canónico."
 
-    En esta página, por «forma canónica» se entiende la forma documentada propia de «sil-lift», descrita en uno de los puntos anteriores. No guarda relación alguna con el proceso «Canonical XML (C14N)» del W3C. No tiene nada que ver con la clase `CanonicalXmlSettings` de `SIL.Core`.
+    En esta página, por «forma canónica» se entiende la forma documentada propia de `sil-lift`, descrita en uno de los puntos anteriores. No guarda relación alguna con el proceso «Canonical XML (C14N)» del W3C. No tiene nada que ver con la clase `CanonicalXmlSettings` de `SIL.Core`.
 
 ## Marcas de tiempo generadas
 
@@ -67,7 +67,7 @@ Los caracteres que no pertenecen al BMP (emoji, CJK Extension B, Adlam y cualqui
 
 Un carácter de sustitución _único_ (U+D800–U+DFFF) es diferente: una cadena de Python puede contener uno, pero un documento XML no, independientemente de la codificación. Nunca puede proceder de un archivo, ya que el analizador rechaza ambas formas de escritura (una referencia de carácter `&#xD800;` y los bytes CESU-8/WTF-8). Solo puede proceder de una cadena asignada a través de la API.
 
-Al guardar un modelo de este tipo, se produce un error `LiftWriteError` en el que se indican el nombre del nodo y el punto de código, y no se escribe nada. La validación lo señala como un único error de tipo «lone-surrogate», ya que el documento no se puede serializar para que las capas de esquema lo comprueben.
+Al guardar un modelo de este tipo, se produce un error `LiftWriteError` en el que se indican el nombre del nodo y el punto de código, y no se escribe nada. La validación lo señala como un único error de tipo `lone-surrogate`, ya que el documento no se puede serializar para que las capas de esquema lo comprueben.
 
 ## Aproximaciones conocidas (solo nodos tocados)
 
@@ -75,4 +75,4 @@ Al guardar un modelo de este tipo, se produce un error `LiftWriteError` en el qu
 - El orden de subelementos de tipo «cross» dentro de un elemento editado se normaliza según la agrupación canónica (la propiedad `interleave` del esquema LIFT hace que este orden carezca de importancia semántica).
 - Un `<form>` o `<gloss>` sin el atributo `lang` no se vuelve a emitir, y tampoco se emite nada de lo que contenga; la validación señala esta omisión como `form-missing-lang`. Un nodo sin modificar conserva sus bytes de origen, por lo que esa forma se mantiene hasta que se modifique algún dato de su entrada.
 - Un elemento multitexto que esté presente pero que no contenga nada (ni formas, ni residuos; p. ej., `<definition></definition>`) no se vuelve a emitir. No se pierde nada a nivel semántico.
-  - El modelo representa estos campos como un `Multitext` siempre presente, por lo que, tras el análisis sintáctico, no se puede distinguir uno vacío de uno ausente. Los campos son «lexical-unit», «citation», «definition», el «usage» de una relación, y «label» / «abbrev» / «description» en las referencias URL, los rangos, los elementos de rango y el encabezado.
+  - El modelo representa estos campos como un `Multitext` siempre presente, por lo que, tras el análisis sintáctico, no se puede distinguir uno vacío de uno ausente. The fields are `lexical-unit`, `citation`, `definition`, a relation's `usage`, and `label` / `abbrev` / `description` on url-refs, ranges, range-elements and the header.
