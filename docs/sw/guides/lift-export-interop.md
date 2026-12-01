@@ -57,7 +57,7 @@ sil-lift validate export.lift --strict --no-check-media --format json
 Upotevu wa data kimya ni aina ya hitilafu inayofanya usafirishaji wa CSV wa kawaida kupoteza data. Jikinga dhidi yake kwa kuthibitisha hesabu kwa kutumia `stats --format json` dhidi ya modeli yako ya chanzo:
 
 ```
-sil-lift takwimu toa.lift --format json
+sil-lift stats export.lift --format json
 ```
 
 Inaripoti idadi ya `entries`, `senses`, `examples`, `media_refs`, `languages`, na `traits` kwa kila jina.
@@ -67,9 +67,9 @@ Inaripoti idadi ya `entries`, `senses`, `examples`, `media_refs`, `languages`, n
 CI ya mradi wa TypeScript au C# inaweza kufanya ukaguzi uleule bila kusakinisha Python, kupitia GitHub Action iliyojumuishwa:
 
 ```yaml
-- matumizi: sillsdev/python-sil-lift@v0.1.0
-  na:
-    njia: export.lift
+- uses: sillsdev/python-sil-lift@v0.1.0
+  with:
+    path: export.lift
     strict: "true"
     no-check-media: "true"
     allow: "uri-not-rfc"
@@ -135,7 +135,7 @@ Kila mfululizo wa lugha ya kibinadamu katika LIFT ni _multitext_: `<form>` moja 
 </lexical-unit>
 ```
 
-Mfano unaopanga nyuzi kwa msimbo wa lugha (MultiString, Record<code, string>, dict[str, str]) unaakisi uwiano wa moja kwa moja: kila kipengee kwa kila ufunguo kinakuwa<form lang="… "> moja. Kila lugha inaruhusiwa fomu moja tu katika maandishi mengi; vinginevyo `sil-lift` inatoa onyo la `duplicate-form-lang`.
+Mfano unaopanga nyuzi kwa msimbo wa lugha (`MultiString`, `Record<code, string>`, `dict[str, str]`) unaakisi uwiano wa moja kwa moja: kila kipengee kwa kila ufunguo kinakuwa<form lang="…"> moja. Kila lugha inaruhusiwa fomu moja tu katika maandishi mengi; vinginevyo `sil-lift` inatoa onyo la `duplicate-form-lang`.
 
 Kutoroka kwa XML ndiyo sehemu pekee inayohitaji usahihi kwa kweli:
 
