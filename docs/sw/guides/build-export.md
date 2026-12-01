@@ -71,7 +71,7 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 
 ## Kinachozalisha
 
-`uthibitishaji: 0 matatizo`, kisha `.lift` na mwenzake kando kwa kando:
+`validation: 0 problem(s)`, kisha `.lift` na mwenzake kando kwa kando:
 
 ```
 === birds.lift ===
@@ -164,7 +164,7 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 
 - Viwanja vya multitext (`lexical_unit`, `definition`, lebo ya `URLRef`, maudhui ya `Field`) huweka msimbo wa lugha kwenye maandishi, hivyo nyuzi za kila lugha katika mfano wa chanzo hubebwa moja kwa moja.
 - `Lexicon.add_ranges_file(ranges, href=...)` inaambatisha faili rafiki na kuandika kichwa `<range href>` kwa ajili yako, ili thamani za `Noun` na `1.6.1.2` za kipengee zitatatuliwa kulingana na masafa uliyoyabainisha.
-- URLRef ni href pamoja na maandishi mengi ya kichwa/lebo ya hiari, yanayotumika kwa `<media>` (sauti) na `<illustration>` (picha). Matamshi hapa yanafuata kanuni ya The Combine ya aina ya 'en', kama inavyosomwa na msemaji: <name>
+- URLRef ni href pamoja na maandishi mengi ya kichwa/lebo ya hiari, yanayotumika kwa `<media>` (sauti) na `<illustration>` (picha). Matamshi hapa yanafuata kanuni ya The Combine ya aina ya 'en', kama inavyosomwa na msemaji: `Speaker: <name>`.
 - Data maalum kwa programu bila safari za nyumbani za LIFT za asili kama `<field>` (au `<trait>`): FieldWorks husoma hizi kama viwanja maalum na The Combine huzihifadhi.
 - Weka kila kipengee `guid` halisi na thabiti (kwa mfano kutoka `uuid.uuid4()`, inayotumika tena katika usafirishaji); uingizaji upya baadaye husasisha kipengee mahali pake badala ya kuunda nakala yake. `sil-lift validate --require-ids` inahakikisha hili.
 
@@ -172,7 +172,7 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 
 `dateCreated`/`dateModified` katika matokeo hapo juu hayapo kwenye skripti. `save()` iliweka alama zao kwa wakati uliokuwa ikiendeshwa, kwa kuwa kumbukumbu inapoandikwa kwa mara ya kwanza haina tarehe yake mwenyewe.
 
-- `when=` hutoa wakati huo badala ya kusoma saa, na ndiyo sababu inafanya faili la `export` lililotengenezwa liweze kuzalishwa tena byte kwa byte kwa ajili ya kazi ya CI kulinganisha.
+- `when=` hutoa wakati huo badala ya kusoma saa, na ndiyo sababu inafanya faili la export lililotengenezwa liweze kuzalishwa tena byte kwa byte kwa ajili ya kazi ya CI kulinganisha.
 - `stamp=False` haandiki tarehe zozote kabisa.
 
 Tazama [Alama za muda zilizotengenezwa](../fidelity.md#generated-timestamps) kwa sehemu iliyobaki ya mkataba.
