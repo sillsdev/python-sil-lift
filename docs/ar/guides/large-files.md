@@ -5,22 +5,22 @@
 ## القراءة
 
 ```python
-استيراد sil_lift
+import sil_lift
 
-مع sil_lift.open_reader("big.lift") كـ reader:
-    header = reader.header            # تم تحليلها مسبقًا (تسبق السجلات)
-    لكل سجل في reader:              # متكرر كسول من نوع Iterator[Entry]
+with sil_lift.open_reader("big.lift") as reader:
+    header = reader.header            # parsed up front (precedes entries)
+    for entry in reader:              # lazy Iterator[Entry]
         ...
 ```
 
 ## الكتابة
 
 ```python
-باستخدام sil_lift.open_reader("big.lift") كقارئ، و sil_lift.open_writer(
+with sil_lift.open_reader("big.lift") as reader, sil_lift.open_writer(
     "out.lift", header=reader.header, producer="my-script"
-) ككاتب:
-    لكل إدخال في القارئ:
-        if not entry.date_deleted:    # على سبيل المثال: تخطي الإدخالات التي تم وضع علامة "محذوف" عليها
+) as writer:
+    for entry in reader:
+        if not entry.date_deleted:    # e.g. skip entries marked deleted
             writer.write(entry)
 ```
 
