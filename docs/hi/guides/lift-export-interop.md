@@ -67,13 +67,13 @@ sil-lift stats export.lift --format json
 एक TypeScript या C# प्रोजेक्ट का CI, बंडल किए गए GitHub Action के माध्यम से, Python इंस्टॉल किए बिना ही वही जाँच चला सकता है:
 
 ```yaml
-- उपयोग: sillsdev/python-sil-lift@v0.1.0
-  के साथ:
-    पथ: export.lift
-    सख्त: "true"
-    नो-चेक-मीडिया: "true"
-    अनुमति: "uri-not-rfc"
-    प्रारूप: json
+- uses: sillsdev/python-sil-lift@v0.1.0
+  with:
+    path: export.lift
+    strict: "true"
+    no-check-media: "true"
+    allow: "uri-not-rfc"
+    format: json
 ```
 
 या रिपो के `Dockerfile` से बनी कंटेनर इमेज:
@@ -135,7 +135,7 @@ LIFT में प्रत्येक मानव-भाषा स्ट्�
 </lexical-unit>
 ```
 
-एक मॉडल जो स्ट्रिंग्स को भाषा कोड के आधार पर मैप करता है (एक `MultiString`, एक `Record<code, string>`, एक `dict[str, str]`) इस एक-से-एक मैपिंग में बदल जाता है: प्रत्येक कुंजी के लिए एक प्रविष्टि एक `<form lang="… ">` बन जाती है। एक ही मल्टीटेक्स्ट में प्रति भाषा अधिकतम एक फॉर्म की अनुमति है; अन्यथा `sil-lift` `duplicate-form-lang` चेतावनी देता है।
+एक मॉडल जो स्ट्रिंग्स को भाषा कोड के आधार पर मैप करता है (एक `MultiString`, एक `Record<code, string>`, एक `dict[str, str]`) इस एक-से-एक मैपिंग में बदल जाता है: प्रत्येक कुंजी के लिए एक प्रविष्टि एक `<form lang="…">` बन जाती है। एक ही मल्टीटेक्स्ट में प्रति भाषा अधिकतम एक फॉर्म की अनुमति है; अन्यथा `sil-lift` `duplicate-form-lang` चेतावनी देता है।
 
 XML एस्केपिंग ही एकमात्र वास्तव में शुद्धता-संवेदनशील हिस्सा है:
 
