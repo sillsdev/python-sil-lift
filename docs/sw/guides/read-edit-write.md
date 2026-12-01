@@ -73,7 +73,7 @@ Tazama [Generated timestamps](../fidelity.md#generated-timestamps) kwa sheria zi
 Ili kuruka uhifadhi ambao hautabadilisha chochote, ulinde kwa kutumia `lex.changes()`:
 
 ```python
-ikiwa lex.changes():
+if lex.changes():
     lex.save()
 ```
 
