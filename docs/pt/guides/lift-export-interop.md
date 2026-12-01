@@ -60,20 +60,20 @@ A perda silenciosa de dados é o modo de falha que torna a exportação para CSV
 sil-lift stats export.lift --format json
 ```
 
-Apresenta as contagens de «entradas», «significados», «exemplos», «referências multimédia», «idiomas» e «características» por nome.
+Apresenta as contagens de `entries`, `senses`, `examples`, `media_refs`, `languages` e `traits` por nome.
 
 ### Executar o gate sem o conjunto de ferramentas do Python
 
 A integração contínua (CI) de um projeto em TypeScript ou C# pode executar a mesma verificação sem instalar o Python, através da GitHub Action incluída:
 
 ```yaml
-- utiliza: sillsdev/python-sil-lift@v0.1.0
-  com:
-    caminho: export.lift
-    rigoroso: "true"
-    não verificar tipo de mídia: "true"
-    permitir: "uri-not-rfc"
-    formato: json
+- uses: sillsdev/python-sil-lift@v0.1.0
+  with:
+    path: export.lift
+    strict: "true"
+    no-check-media: "true"
+    allow: "uri-not-rfc"
+    format: json
 ```
 
 ou a imagem do contentor, criada a partir do ficheiro `Dockerfile` do repositório:
@@ -120,7 +120,7 @@ Uma entrada remete, então, para um valor através do seu identificador: a class
 - um valor que não esteja definido no seu intervalo constitui um aviso do tipo `undefined-range-value`;
 - Um `parent` que não seja um ID de elemento irmão constitui um erro `range-parent`.
 
-Essas comparações são normalizadas segundo a NFC, pelo que um identificador e o valor ou o `parent` a que se refere podem diferir na normalização Unicode. Essa diferença constitui um aviso de «incompatibilidade de normalização», e não um erro. Ainda assim, se possível, defina uma normalização consistente: os consumidores que comparam cadeias de caracteres em bruto não irão resolver essas referências. Ver também [Intervalos e meios de comunicação](folder-media.md).
+Essas comparações são normalizadas segundo a NFC, pelo que um identificador e o valor ou o `parent` a que se refere podem diferir na normalização Unicode. Essa diferença constitui um aviso de `normalization-mismatch`, e não um erro. Ainda assim, se possível, defina uma normalização consistente: os consumidores que comparam cadeias de caracteres em bruto não irão resolver essas referências. Ver também [Intervalos e meios de comunicação](folder-media.md).
 
 Se criar a exportação em Python, as funções `Lexicon.add_ranges_file()`, `RangesFile.add_range()` e `Range.add_element()` criam o objeto complementar e adicionam as referências do cabeçalho automaticamente; `open_writer(..., ranges=...)` faz o mesmo no caminho de streaming.
 
