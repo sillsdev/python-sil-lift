@@ -57,10 +57,10 @@ sil-lift validate export.lift --strict --no-check-media --format json
 “隐性数据丢失”是一种导致平面 CSV 导出存在数据丢失的故障模式。要防范这种情况，请对源模型使用 `stats --format json` 命令来统计计数：
 
 ```
-sil-lift 统计数据导出：export.lift --format json
+sil-lift stats export.lift --format json
 ```
 
-它报告了`条目`、`释义`、`例句`、`媒体引用`、`语言`以及按名称划分的`特征`数量。
+它报告了 `entries`、`senses`、`examples`、`media_refs`、`languages` 以及按名称划分的 `traits` 数量。
 
 ### 在不使用 Python 工具链的情况下运行 Gate
 
@@ -120,13 +120,13 @@ docker run --rm -v "$PWD:/work" -w /work sil-lift validate export.lift --strict
 - 在其定义范围内未定义的值会触发 `undefined-range-value` 警告；
 - 如果 `parent` 不是兄弟节点 ID，则会引发 `range-parent` 错误。
 
-这些比较是基于NFC规范化的，因此一个ID及其值或引用该ID的`parent`在Unicode规范化方面可能会有所不同。该差异属于`归一化不匹配`警告，而非错误。不过，如果可以的话，还是编写一种一致的规范化处理方式吧：比较原始字符串的消费者无法解析这些引用。另请参阅 [频段与传输介质](folder-media.md)。
+这些比较是基于NFC规范化的，因此一个ID及其值或引用该ID的`parent`在Unicode规范化方面可能会有所不同。该差异属于 `normalization-mismatch` 警告，而非错误。不过，如果可以的话，还是编写一种一致的规范化处理方式吧：比较原始字符串的消费者无法解析这些引用。另请参阅 [频段与传输介质](folder-media.md)。
 
 如果你使用 Python 构建导出文件，`Lexicon.add_ranges_file()`、`RangesFile.add_range()` 和 `Range.add_element()` 会自动为你构建关联对象并添加头文件引用； `open_writer(..., ranges=...)` 则在流式路径上执行相同操作。
 
 ## 文本和多文本
 
-LIFT 中的每条人类语言字符串都是一个 _多文本_：每个书写系统对应一个 `<form>`，每个 ` ` 都包含一个 `<text>`：
+LIFT 中的每条人类语言字符串都是一个 _多文本_：每个书写系统对应一个 `<form>`，每个都包含一个 `<text>`：
 
 ```xml
 <lexical-unit>
