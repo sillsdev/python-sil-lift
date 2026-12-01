@@ -35,7 +35,7 @@ Consultez les [garanties de fidélité](fidelity.md).
 
 ## Validation
 
-Le `Validator` C# effectue un passage RELAX NG et renvoie les premières erreurs sous forme de chaînes de caractères. sil-lift génère un flux structuré de « problèmes », chacun contenant le fichier, l'entrée et la ligne concernés. Sa couche de schéma présente sciemment trois divergences :
+Le `Validator` C# effectue un passage RELAX NG et renvoie les premières erreurs sous forme de chaînes de caractères. sil-lift génère un flux structuré de `Problem`, chacun contenant le fichier, l'entrée et la ligne concernés. Sa couche de schéma présente sciemment trois divergences :
 
 - **Les URI non valides constituent des avertissements, et non des erreurs.** Le moteur RELAX NG de C# n'a jamais imposé le type de données `anyURI` ; c'est pourquoi FieldWorks (FLEx) insère depuis des années des liens `file://C:/...` dans des lexiques réels. Le rejet de ces fichiers entraînerait le marquage de pratiquement toutes les exportations FLEx.
 - **Les règles Schematron sont appliquées** (sous forme de vérifications sémantiques) : les langages de formulaire en double et les co-contraintes similaires dans la grammaire LIFT étaient ignorés sans avertissement par la validation C#.
