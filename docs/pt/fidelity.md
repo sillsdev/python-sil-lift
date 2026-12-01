@@ -56,7 +56,7 @@ Um carimbo gerado é o único elemento na saída que não depende da entrada.
 
 ### Como se aplica o selo
 
-- **O momento.** UTC com precisão de segundos (`AAAA-MM-DDTHH:MM:SSZ`, o formato utilizado em todas as exportações do FieldWorks que foram analisadas), lido no relógio de parede. Um segundo corresponde a uma data; por isso, uma alteração guardada no espaço de um segundo em relação à anterior recebe o mesmo carimbo.
+- **O momento.** UTC com precisão de segundos (`YYYY-MM-DDTHH:MM:SSZ`, o formato utilizado em todas as exportações do FieldWorks que foram analisadas), lido no relógio de parede. Um segundo corresponde a uma data; por isso, uma alteração guardada no espaço de um segundo em relação à anterior recebe o mesmo carimbo.
 - **`save(when=...)`** indica o momento em vez da hora do relógio, o que garante que a saída marcada seja reproduzível para um gate de CI baseado em diff. Deve ter em conta o fuso horário e é normalizado para segundos inteiros em UTC.
 - **`save(stamp=False)`** guarda o modelo exatamente tal como está, incluindo o resíduo.
 - **Registar commits com a escrita `.lift`.** Qualquer coisa que impeça essa escrita de ser aplicada faz com que as datas voltem a ser as anteriores. Assim que acertar, eles ficam de pé, mesmo que um ataque de companheiro que se siga a esse falhe.
@@ -67,7 +67,7 @@ Os caracteres não BMP (emoji, CJK Extension B, Adlam, qualquer coisa acima de U
 
 Um caractere de substituição _isolado_ (U+D800–U+DFFF) é diferente: uma cadeia de caracteres em Python pode conter um, mas um documento XML pode não conter, independentemente da codificação. Nunca pode provir de um ficheiro, porque o analisador rejeita ambas as formas de escrita (uma referência de carácter `&#xD800;` e os bytes CESU-8/WTF-8). Só pode provir de uma cadeia de caracteres atribuída através da API.
 
-Ao guardar esse modelo, é gerado um erro `LiftWriteError` que indica o nome do nó e o ponto de código, e nada é gravado. A validação assinala isto como um único erro «lone-surrogate», uma vez que o documento não pode ser serializado para que as camadas de esquema o verifiquem.
+Ao guardar esse modelo, é gerado um erro `LiftWriteError` que indica o nome do nó e o ponto de código, e nada é gravado. A validação assinala isto como um único erro `lone-surrogate`, uma vez que o documento não pode ser serializado para que as camadas de esquema o verifiquem.
 
 ## Aproximações conhecidas (apenas nós tocados)
 
