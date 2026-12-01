@@ -19,12 +19,12 @@ lex = sil_lift.load("dictionary.lift")
 problems = list(lex.iter_problems())
 ```
 
-Chaque `Problème` comporte un `niveau` (`« erreur »`/`« avertissement »`), un `code` fixe et un `message`, ainsi que l'adresse complète associée à ce problème, si celle-ci est disponible :
+Chaque `Problem` comporte un `level` (`"error"`/`"warning"`), un `code` fixe et un `message`, ainsi que l'adresse complète associée à ce problème, si celle-ci est disponible :
 
-- `fichier` : `None` lorsque le lexique n'a pas de chemin d'accès.
+- `file` : `None` lorsque le lexique n'a pas de chemin d'accès.
 - `entry_id` : à définir lorsque la découverte concerne une seule entrée.
 - `guid` : défini lorsque l'objet concerné en possède un (une entrée ou un élément de plage).
-- `ligne` : à définir lorsque le résultat correspond à une ligne du document.
+- `line` : à définir lorsque le résultat correspond à une ligne du document.
 
 Une observation concernant un intervalle est adressée au compagnon `.lift-ranges` qui le définit, et ne comporte aucune entrée. Les champs non définis prennent la valeur `None` (`null` avec l'option `--format json`, où chaque clé est toujours présente).
 
@@ -36,25 +36,25 @@ Une observation concernant un intervalle est adressée au compagnon `.lift-range
 
 ## Codes d'erreur
 
-Chaque résultat comporte l'un de ces éléments, quelle que soit la couche qui l'a généré : « schema » et « uri-not-rfc » proviennent des couches de schéma, les autres correspondent à des vérifications sémantiques. Tous les codes sont vérifiés par défaut, à l'exception de `missing-id`, qui est une option à activer manuellement : passez l'argument `require_ids=True` (ou `--require-ids`) pour l'activer. Les codes sont stables, ce qui permet aux scripts de les utiliser comme critères de correspondance. L'option `--strict` transforme chaque avertissement en erreur. La commande `sil-lift validate --allow CODE` exclut un code de la décision de réussite ou d'échec.
+Chaque résultat comporte l'un de ces éléments, quelle que soit la couche qui l'a généré : `schema` et `uri-not-rfc` proviennent des couches de schéma, les autres correspondent à des vérifications sémantiques. Tous les codes sont vérifiés par défaut, à l'exception de `missing-id`, qui est une option à activer manuellement : passez l'argument `require_ids=True` (ou `--require-ids`) pour l'activer. Les codes sont stables, ce qui permet aux scripts de les utiliser comme critères de correspondance. L'option `--strict` transforme chaque avertissement en erreur. La commande `sil-lift validate --allow CODE` exclut un code de la décision de réussite ou d'échec.
 
-| code                           | niveau        | ce qu'il signale                                                                                                  |
-| ------------------------------ | ------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `fichier-des-plages-ambiguës`  | avertissement | plusieurs fichiers correspondant à un même nom de compagnon en mode « case folding » et NFC                       |
-| `dangling-ranges-href`         | avertissement | un en-tête `range/@href` qui ne renvoie vers aucun fichier associé                                                |
-| `référence pendante`           | erreur        | une `relation/@ref` ou une `variant/@ref` ne correspondant à aucune entrée ni à aucun sens                        |
-| `duplicate-form-lang`          | avertissement | deux formes dans un même multitexte partageant une même langue                                                    |
-| `duplicate-guid`               | erreur        | un identifiant réutilisé entre plusieurs entrées, ou entre les plages et les éléments de plage d'un même document |
-| `form-missing-lang`            | erreur        | un `<form>` ou `<gloss>` sans l'attribut `lang` requis par le schéma                                              |
-| `media-href-mismatch`          | avertissement | un lien href vers un fichier multimédia qui n'est accessible qu'en mode « case folding » ou NFC                   |
-| `identifiant manquant`         | erreur        | **[opt-in]** une entrée sans guid, un sens sans id            |
-| `fichiers-manquants`           | avertissement | un fichier audio ou image référencé qui ne se trouve pas sur le disque                                            |
-| `décalage de normalisation`    | avertissement | un nom qui n'accède à l'identifiant auquel il fait référence que via NFC                                          |
-| `range-parent`                 | erreur        | un élément `range-element/@parent` sans identifiant de frère n'est pas défini                                     |
-| `schéma`                       | erreur        | une violation de la grammaire RELAX NG, dans le fichier `.lift` ou dans un fichier compagnon                      |
-| `valeur hors plage`            | avertissement | une valeur de caractère liée à une information grammaticale ou à une plage que cette plage ne mentionne pas       |
-| `fichier-de-plages-illisibles` | avertissement | un candidat associé qui existe mais qui n'est pas un document de plages lisible                                   |
-| `uri-not-rfc`                  | avertissement | un lien `href` qui n'est pas un URI valide (par exemple, `file://C:/...` dans FLEx)            |
+| code                     | niveau        | ce qu'il signale                                                                                                  |
+| ------------------------ | ------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `ambiguous-ranges-file`  | avertissement | plusieurs fichiers correspondant à un même nom de compagnon en mode « case folding » et NFC                       |
+| `dangling-ranges-href`   | avertissement | un en-tête `range/@href` qui ne renvoie vers aucun fichier associé                                                |
+| `dangling-ref`           | erreur        | une `relation/@ref` ou une `variant/@ref` ne correspondant à aucune entrée ni à aucun sens                        |
+| `duplicate-form-lang`    | avertissement | deux formes dans un même multitexte partageant une même langue                                                    |
+| `duplicate-guid`         | erreur        | un identifiant réutilisé entre plusieurs entrées, ou entre les plages et les éléments de plage d'un même document |
+| `form-missing-lang`      | erreur        | un `<form>` ou `<gloss>` sans l'attribut `lang` requis par le schéma                                              |
+| `media-href-mismatch`    | avertissement | un lien href vers un fichier multimédia qui n'est accessible qu'en mode « case folding » ou NFC                   |
+| `missing-id`             | erreur        | **[opt-in]** une entrée sans guid, un sens sans id            |
+| `missing-media`          | avertissement | un fichier audio ou image référencé qui ne se trouve pas sur le disque                                            |
+| `normalization-mismatch` | avertissement | un nom qui n'accède à l'identifiant auquel il fait référence que via NFC                                          |
+| `range-parent`           | erreur        | un élément `range-element/@parent` sans identifiant de frère n'est pas défini                                     |
+| `schema`                 | erreur        | une violation de la grammaire RELAX NG, dans le fichier `.lift` ou dans un fichier compagnon                      |
+| `undefined-range-value`  | avertissement | une valeur de caractère liée à une information grammaticale ou à une plage que cette plage ne mentionne pas       |
+| `unreadable-ranges-file` | avertissement | un candidat associé qui existe mais qui n'est pas un document de plages lisible                                   |
+| `uri-not-rfc`            | avertissement | un lien `href` qui n'est pas un URI valide (par exemple, `file://C:/...` dans FLEx)            |
 
 ### Ce que la validation permet de voir
 
@@ -86,7 +86,7 @@ Un _dossier_ mal orthographié ne nécessite qu'un seul changement de nom, quel 
 FieldWorks génère systématiquement certains contenus qui sont rejetés par des outils de validation rigoureux. Voici la politique de sil-lift, afin que les véritables lexiques puissent être validés de manière utile :
 
 - Les liens `file://C:/...` (URI non valides) sont signalés comme des **avertissements** (`uri-not-rfc`), et non comme des erreurs de schéma ; le validateur C# ne les a jamais rejetés.
-- Les éléments enfants légalement entrelacés (par exemple, « champ, note, champ, note » en quelque sorte) ne sont **pas** signalés ; cela permet d'ignorer un faux positif dans libxml2.
+- Les éléments enfants légalement entrelacés (par exemple, `field, note, field, note` en quelque sorte) ne sont **pas** signalés ; cela permet d'ignorer un faux positif dans libxml2.
 - Les extensions `trait`/`field` de FLEx à l'intérieur de `range-element` **sont** signalées (erreurs de schéma par rapport au schéma des plages) : il s'agit de véritables écarts par rapport à la spécification.
 - Les noms sont résolus par rapport aux plages et aux identifiants `id` des éléments de plage selon la **normalisation NFC** Unicode : liens `parent`, valeurs de plage, ainsi que le nom du `trait` ou l'identifiant `range` de l'en-tête qui sert de clé à une plage.
   - Le format FLEx est normalisé en NFC lors de l'exportation, mais certaines opérations d'écriture contournaient cette étape ; ainsi, l'`id` d'un élément de plage peut être en NFD alors que ses étiquettes, son propre `parent` et les valeurs `.lift` qui le désignent sont en NFC.
