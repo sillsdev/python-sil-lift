@@ -35,11 +35,11 @@ Consulta [las garantías de Fidelity](fidelity.md).
 
 ## Validación
 
-El `Validator` de C# ejecuta una pasada de RELAX NG y devuelve los primeros errores en forma de cadenas de caracteres. sil-lift genera un flujo estructurado de «Problemas», cada uno de los cuales incluye el archivo, la entrada y la línea a los que se refiere. Su capa de esquema presenta tres divergencias deliberadas:
+El `Validator` de C# ejecuta una pasada de RELAX NG y devuelve los primeros errores en forma de cadenas de caracteres. sil-lift genera un flujo estructurado de `Problem`, cada uno de los cuales incluye el archivo, la entrada y la línea a los que se refiere. Su capa de esquema presenta tres divergencias deliberadas:
 
 - **Los URI no válidos son advertencias, no errores.** El motor RELAX NG de C# nunca ha aplicado el tipo de datos `anyURI`, por lo que FieldWorks (FLEx) lleva años incluyendo enlaces `file://C:/...` en léxicos reales. Si se rechazaran esos archivos, se marcarían prácticamente todas las exportaciones de FLEx.
 - **Se aplican las reglas de Schematron** (como comprobaciones semánticas): la validación en C# ignoraba silenciosamente los lenguajes de formulario duplicados y las coconstrucciones similares en la gramática LIFT.
-- **Las comparaciones de identificadores de rango están normalizadas según Unicode** (NFC), ya que las exportaciones de FLEx mezclan identificadores NFC y NFD. Las referencias que solo se resuelven tras la normalización se señalan como advertencias de «normalization-mismatch», una comprobación que no tiene equivalente en C#. Consulta [los resultados de FieldWorks (FLEx) en el mundo real](guides/validate.md#real-world-fieldworks-flex-output).
+- **Las comparaciones de identificadores de rango están normalizadas según Unicode** (NFC), ya que las exportaciones de FLEx mezclan identificadores NFC y NFD. Las referencias que solo se resuelven tras la normalización se señalan como advertencias de `normalization-mismatch`, una comprobación que no tiene equivalente en C#. Consulta [los resultados de FieldWorks (FLEx) en el mundo real](guides/validate.md#real-world-fieldworks-flex-output).
 
 Cuando sil-lift valida un `.lift`, también valida los componentes `.lift-ranges` según un esquema para documentos de rangos independientes, importado desde `lift-standard`. El `Validator` de C# no comprueba los archivos `.lift-ranges`.
 
