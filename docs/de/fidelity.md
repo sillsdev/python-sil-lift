@@ -1,4 +1,4 @@
-# Fidelity-Garantien
+# Garantien zur Datentreue
 
 LIFT ist ein _Austauschformat_, daher lautet die erste Regel: **Lass niemals etwas weg, was du nicht verstehst**. Der Vertrag von `sil-lift`, der bei jedem Durchlauf durch die Testsuite überprüft wird (Korpusdateien sowie eigenschaftsbasierte Generierung):
 
@@ -67,7 +67,7 @@ Nicht-BMP-Zeichen (Emojis, CJK Extension B, Adlam, alles oberhalb von U+FFFF) si
 
 Ein _einzelner_ Platzhalter (U+D800–U+DFFF) ist etwas anderes: Ein Python-String kann einen enthalten, ein XML-Dokument hingegen nicht, unabhängig von der Kodierung. Es kann niemals aus einer Datei stammen, da der Parser beide Schreibweisen ablehnt (eine Zeichenreferenz `&#xD800;` sowie CESU-8/WTF-8-Bytes). Er kann nur aus einer über die API zugewiesenen Zeichenkette stammen.
 
-Das Speichern eines solchen Modells löst einen `LiftWriteError` aus, der den Knoten und den Codepunkt angibt, und es wird nichts geschrieben. Die Validierung meldet dies als einen einzelnen „lone-surrogate“-Fehler, da das Dokument nicht serialisiert werden kann, damit die Schemaebenen es überprüfen können.
+Das Speichern eines solchen Modells löst einen `LiftWriteError` aus, der den Knoten und den Codepunkt angibt, und es wird nichts geschrieben. Die Validierung meldet dies als einen einzelnen `lone-surrogate`-Fehler, da das Dokument nicht serialisiert werden kann, damit die Schemaebenen es überprüfen können.
 
 ## Bekannte Näherungswerte (nur berührte Knoten)
 
