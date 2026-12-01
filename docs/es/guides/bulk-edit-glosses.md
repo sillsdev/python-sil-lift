@@ -21,20 +21,20 @@ for entry in lex.entries:
                 continue
             old = str(gloss.text)
             new = old.replace("colour", "color")
-            si new != old:
+            if new != old:
                 gloss.text = sil_lift.Text([new])
                 edited_glosses += 1
 
 changed = lex.changed_entries()
 
-errors = [p for p in lex.iter_problems() si p.level == "error"]
-si hay errores:
+errors = [p for p in lex.iter_problems() if p.level == "error"]
+if errors:
     for problem in errors:
         print(problem)
-    sys.exit(f"abortando: {len(errors)} error(es) de validación, nada guardado")
+    sys.exit(f"aborting: {len(errors)} validation error(s), nothing saved")
 
 lex.save()
-print(f"glosa(s) editada(s) {edited_glosses} en {len(changed)} entrada(s)")
+print(f"edited {edited_glosses} gloss(es) across {len(changed)} entry(ies)")
 ```
 
 Algunas cosas que conviene destacar:
