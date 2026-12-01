@@ -1,6 +1,6 @@
 # Création d'un fichier LIFT conforme
 
-Ce guide s'adresse à toute personne développant un _exportateur_ LIFT : un programme, quel que soit le langage utilisé, qui convertit le modèle de données d'une autre application au format LIFT 0.13. « sil-lift » remplit deux fonctions dans ce contexte :
+Ce guide s'adresse à toute personne développant un _exportateur_ LIFT : un programme, quel que soit le langage utilisé, qui convertit le modèle de données d'une autre application au format LIFT 0.13. `sil-lift` remplit deux fonctions dans ce contexte :
 
 - un contrôle de conformité qui vérifie que la sortie respecte à la fois le schéma et la sémantique qu’un schéma ne peut pas exprimer ;
 - un guide précisant les formes et les règles de mise en page que le résultat final doit respecter.
@@ -34,7 +34,7 @@ Les fichiers `.lift` et `.lift-ranges` conservent leur fidélité au niveau de l
 
 Passez l'option `sil-lift validate` sur un fichier `.lift`. Il exécute RELAX NG à la fois sur le fichier `.lift` et sur son fichier associé `.lift-ranges`, et effectue en outre des vérifications sémantiques que la grammaire ne permet pas d'exprimer :
 
-- références « relation »/« variante » non résolues ;
+- références `relation`/`variant` non résolues ;
 - GUID en double ;
 - intégrité du parent d'un élément de plage ;
 - les valeurs des traits et des informations grammaticales ne sont pas définies dans leur plage ;
@@ -47,7 +47,7 @@ sil-lift validate export.lift --strict --no-check-media --format json
 ```
 
 - L'option `--strict` fait en sorte que les avertissements (et pas seulement les erreurs) entraînent l'échec de l'exécution.
-- L'option `--no-check-media` permet d'ignorer la vérification de la présence des médias dans le système de fichiers, dont les résultats indiquant « `missing-media` » constituent un faux positif lorsque les fichiers audio/photo ne se trouvent pas dans le même dossier que le fichier `.lift` dans l'environnement CI.
+- L'option `--no-check-media` permet d'ignorer la vérification de la présence des médias dans le système de fichiers, dont les résultats indiquant `missing-media` constituent un faux positif lorsque les fichiers audio/photo ne se trouvent pas dans le même dossier que le fichier `.lift` dans l'environnement CI.
 - L'option `--format json` affiche un seul objet JSON (`{"problems": [...], "summary": {...}}`) au lieu d'un texte lisible par l'utilisateur ; ses codes de sortie et son schéma constituent une interface prise en charge et conforme à SemVer (voir [le guide de la ligne de commande](cli.md)).
 - `--allow CODE[,CODE...]` (répétable) empêche un code toléré, tel que `uri-not-rfc` de FLEx, de faire échouer l'exécution. Ses résultats sont imprimés, mais ne sont pas comptabilisés.
 - `--require-ids` génère également des erreurs pour les entrées auxquelles il manque un `guid` ou détecte celles auxquelles il manque un `id`, ce qui est utile lorsqu'une réimportation ultérieure doit mettre à jour les données plutôt que de les dupliquer.
@@ -60,20 +60,20 @@ La perte de données silencieuse est le mode de défaillance qui rend l'exportat
 sil-lift stats export.lift --format json
 ```
 
-Il fournit le nombre d'« entrées », de « sens », d'« exemples », de « références multimédias », de « langues » et de « traits » par nom.
+Il fournit le nombre de `entries`, de `senses`, de `examples`, de `media_refs`, de `languages` et de `traits` par nom.
 
 ### Exécuter le gate sans la chaîne d'outils Python
 
 Dans un projet TypeScript ou C#, l'environnement de CI peut effectuer la même vérification sans installer Python, grâce à l'action GitHub intégrée :
 
 ```yaml
-- uses : sillsdev/python-sil-lift@v0.1.0
-  with :
-    path : export.lift
-    strict : "true"
-    no-check-media : "true"
-    allow : "uri-not-rfc"
-    format : json
+- uses: sillsdev/python-sil-lift@v0.1.0
+  with:
+    path: export.lift
+    strict: "true"
+    no-check-media: "true"
+    allow: "uri-not-rfc"
+    format: json
 ```
 
 ou l'image du conteneur, générée à partir du fichier `Dockerfile` du dépôt :
@@ -118,9 +118,9 @@ Le guide contient la définition complète de chaque gamme. Les valeurs sont des
 Une entrée fait alors référence à une valeur par son identifiant : la catégorie grammaticale d'un sens est `<grammatical-info value="Noun"/>`, et un domaine sémantique est `<trait name="semantic-domain-ddp4" value="1.6.1.2"/>`. La commande `sil-lift validate` vérifie ces références ; veillez donc à indiquer les plages réellement utilisées par vos données :
 
 - une valeur qui n'est pas définie dans son intervalle génère un avertissement de type `undefined-range-value` ;
-- Un « parent » qui n'est pas un identifiant de frère ou de sœur entraîne une erreur de type « range-parent ».
+- Un `parent` qui n'est pas un identifiant de frère ou de sœur entraîne une erreur de type `range-parent`.
 
-Ces comparaisons sont normalisées selon la norme NFC ; par conséquent, un identifiant et la valeur ou le `parent` qui s'y réfère peuvent présenter des différences au niveau de la normalisation Unicode. Cette différence correspond à un avertissement de « non-correspondance de normalisation » plutôt qu'à une erreur. Néanmoins, si possible, optez pour une normalisation unique et cohérente : les applications qui comparent des chaînes brutes ne pourront pas résoudre ces références. Voir également [Gammes et supports](folder-media.md).
+Ces comparaisons sont normalisées selon la norme NFC ; par conséquent, un identifiant et la valeur ou le `parent` qui s'y réfère peuvent présenter des différences au niveau de la normalisation Unicode. Cette différence correspond à un avertissement de `normalization-mismatch` plutôt qu'à une erreur. Néanmoins, si possible, optez pour une normalisation unique et cohérente : les applications qui comparent des chaînes brutes ne pourront pas résoudre ces références. Voir également [Gammes et supports](folder-media.md).
 
 Si vous créez l'exportation en Python, les méthodes `Lexicon.add_ranges_file()`, `RangesFile.add_range()` et `Range.add_element()` génèrent le fichier associé et ajoutent les références d'en-tête à votre place ; `open_writer(..., ranges=...)` effectue la même opération sur le chemin de streaming.
 
@@ -139,7 +139,7 @@ Un modèle qui indexe les chaînes de caractères par code de langue (un `MultiS
 
 L'échappement XML est le seul aspect qui nécessite une grande rigueur :
 
-- Dans le texte d'un élément, les caractères `&`, `<`, and `>` doivent être échappés (`&amp;`, `&lt;`, `&gt; `) ;
+- Dans le texte d'un élément, les caractères `&`, `<`, and `>` doivent être échappés (`&amp;`, `&lt;`, `&gt;`) ;
 - Dans les valeurs d'attribut, le caractère de guillemet doit également être échappé.
 
-Le programme « sil-lift » applique exactement ces règles et ne modifie jamais les espaces à l'intérieur de `<text>` : il n'y ajoute aucune indentation, car cela altérerait les données lexicales. Pour que le résultat corresponde à votre source, utilisez une bibliothèque XML pour effectuer l'échappement et conservez le contenu de `<text>` tel quel, octet par octet, comme dans votre source.
+Le programme `sil-lift` applique exactement ces règles et ne modifie jamais les espaces à l'intérieur de `<text>` : il n'y ajoute aucune indentation, car cela altérerait les données lexicales. Pour que le résultat corresponde à votre source, utilisez une bibliothèque XML pour effectuer l'échappement et conservez le contenu de `<text>` tel quel, octet par octet, comme dans votre source.
