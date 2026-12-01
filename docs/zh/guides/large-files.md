@@ -16,11 +16,11 @@ with sil_lift.open_reader("big.lift") as reader:
 ## 写作
 
 ```python
-使用 sil_lift.open_reader("big.lift") 作为读取器，sil_lift.open_writer(
+with sil_lift.open_reader("big.lift") as reader, sil_lift.open_writer(
     "out.lift", header=reader.header, producer="my-script"
-) 作为写入器：
+) as writer:
     for entry in reader:
-        if not entry.date_deleted:    # 例如：跳过标记为已删除的条目
+        if not entry.date_deleted:    # e.g. skip entries marked deleted
             writer.write(entry)
 ```
 
