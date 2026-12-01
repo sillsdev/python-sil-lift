@@ -26,9 +26,9 @@ sil-lift export PATH [-o OUT] [--langs L] [--tsv]
 
 ```
 $ sil-lift validate dictionary.lift
-تحذير [uri-not-rfc] dictionary.lift:6: <range href='file://C:/...'>: استخدام حرف محرك أقراص Windows كمرجع URI (بأسلوب FLEx file://C:/)
-خطأ [dangling-ref] dictionary.lift:88 (المدخل poʻo_a1b2): المرجع 'nope' لا يتطابق مع أي معرف إدخال/معرف فريد (GUID) أو معرف معنى
-خطأ واحد، تحذير واحد
+warning [uri-not-rfc] dictionary.lift:6: <range href='file://C:/...'>: Windows drive letter used as URI authority (FLEx-style file://C:/)
+error [dangling-ref] dictionary.lift:88 (entry poʻo_a1b2): ref 'nope' matches no entry id/guid or sense id
+1 error(s), 1 warning(s)
 
 $ sil-lift validate dictionary.lift --format json
 {
@@ -36,7 +36,7 @@ $ sil-lift validate dictionary.lift --format json
     {
       "level": "warning",
       "code": "uri-not-rfc",
-      "message": "<range href='file://C:/...'>: استخدام حرف محرك أقراص Windows كسلطة URI (بأسلوب FLEx file://C:/)",
+      "message": "<range href='file://C:/...'>: Windows drive letter used as URI authority (FLEx-style file://C:/)",
       "file": "dictionary.lift",
       "entry_id": null,
       "guid": null,
@@ -45,10 +45,10 @@ $ sil-lift validate dictionary.lift --format json
     {
       "level": "error",
       "code": "dangling-ref",
-      "message": "المرجع 'nope' لا يتطابق مع أي معرّف إدخال (entry id) أو معرّف فريد (guid) أو معرّف معنى (sense id)"،
-      "file": "dictionary.lift"،
-      "entry_id": "po\u02bbo_a1b2"،
-      "guid": null،
+      "message": "ref 'nope' matches no entry id/guid or sense id",
+      "file": "dictionary.lift",
+      "entry_id": "po\u02bbo_a1b2",
+      "guid": null,
       "line": 88
     }
   ],
@@ -81,8 +81,8 @@ $ sil-lift validate dictionary.lift --format json
 
 ```
 $ sil-lift stats sango.lift
-عدد الإدخالات:   3507
-عدد الاستشعارات:    4541
+entries:   3507
+senses:    4541
 ...
 ```
 
