@@ -56,7 +56,7 @@ Un tampon généré est le seul élément de la sortie qui ne dépend pas de l'e
 
 ### Comment apposer le timbre
 
-- **L'instant.** Heure UTC à la seconde près (`AAAA-MM-JJTHH:MM:SSZ`, le format utilisé par toutes les exportations FieldWorks de l'enquête), lu sur l'horloge murale. Une seconde correspond à une seule date ; ainsi, une modification enregistrée dans la seconde qui suit la précédente porte le même horodatage.
+- **L'instant.** Heure UTC à la seconde près (`YYYY-MM-DDTHH:MM:SSZ`, le format utilisé par toutes les exportations FieldWorks de l'enquête), lu sur l'horloge murale. Une seconde correspond à une seule date ; ainsi, une modification enregistrée dans la seconde qui suit la précédente porte le même horodatage.
 - **`save(when=...)`** fournit l'instant plutôt que l'heure de l'horloge, ce qui garantit la reproductibilité des résultats horodatés pour une porte de CI basée sur les différences. Il doit tenir compte du fuseau horaire et est normalisé en secondes entières UTC.
 - **`save(stamp=False)`** enregistre le modèle tel quel, résidu compris.
 - **Valider les commits avec l'écriture `.lift`.** Tout ce qui empêche cette écriture d'être validée fait remonter les dates. Une fois qu'elle a atterri, elles restent en place, même si une autre écriture échoue par la suite.
@@ -67,7 +67,7 @@ Les caractères non BMP (émojis, extension CJK B, Adlam, tout ce qui se trouve 
 
 Un caractère de remplacement _isolé_ (U+D800–U+DFFF) est différent : une chaîne Python peut en contenir un, mais ce n'est pas forcément le cas d'un document XML, quel que soit son encodage. Cela ne peut jamais provenir d'un fichier, car l'analyseur syntaxique rejette les deux formes d'écriture (une référence de caractère `&#xD800;` et les octets CESU-8/WTF-8). Elle ne peut provenir que d'une chaîne de caractères attribuée via l'API.
 
-L'enregistrement d'un tel modèle génère une erreur `LiftWriteError` indiquant le nom du nœud et le point de code, et n'écrit rien. La validation signale cela comme une seule erreur de type « `lone-surrogate` », car le document ne peut pas être sérialisé pour permettre aux couches de schéma de le vérifier.
+L'enregistrement d'un tel modèle génère une erreur `LiftWriteError` indiquant le nom du nœud et le point de code, et n'écrit rien. La validation signale cela comme une seule erreur de type `lone-surrogate`, car le document ne peut pas être sérialisé pour permettre aux couches de schéma de le vérifier.
 
 ## Approximations connues (nœuds touchés uniquement)
 
@@ -75,4 +75,4 @@ L'enregistrement d'un tel modèle génère une erreur `LiftWriteError` indiquant
 - L'ordre croisé des enfants au sein d'un élément modifié est normalisé selon le regroupement canonique (la propriété `interleave` du schéma LIFT rend cet ordre sans importance sur le plan sémantique).
 - Un `<form>` ou un `<gloss>` ne comportant pas d'attribut `lang` n'est pas réémis, pas plus que son contenu ; la validation signale cette omission sous la forme `form-missing-lang`. Un nœud non modifié conserve ses octets d'origine ; ce format est donc conservé jusqu'à ce qu'un élément de son entrée soit modifié.
 - Un élément multitext présent mais ne contenant rien (ni forme, ni résidu, par exemple `<definition></definition>`) n'est pas réémis. Il n'y a aucune perte sémantique.
-  - Le modèle représente ces champs sous la forme d'un `Multitext` toujours présent ; ainsi, après analyse, un champ vide est impossible à distinguer d'un champ absent. Les champs sont « lexical-unit », « citation », « definition », « usage » (pour une relation), ainsi que « label », « abbrev » et « description » pour les références URL, les intervalles, les éléments d'intervalle et l'en-tête.
+  - Le modèle représente ces champs sous la forme d'un `Multitext` toujours présent ; ainsi, après analyse, un champ vide est impossible à distinguer d'un champ absent. Les champs sont `lexical-unit`, `citation`, `definition`, `usage` (pour une relation), ainsi que `label` / `abbrev` / `description` pour les références URL, les intervalles, les éléments d'intervalle et l'en-tête.
