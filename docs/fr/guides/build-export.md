@@ -71,7 +71,7 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 
 ## Ce qu'il produit
 
-`validation : 0 problème(s)`, puis le `.lift` et son équivalent côte à côte :
+`validation: 0 problem(s)`, puis le `.lift` et son équivalent côte à côte :
 
 ```
 === birds.lift ===
@@ -164,8 +164,8 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 
 - Les champs multitexte (`lexical_unit`, `definition`, le libellé d'une `URLRef`, le contenu d'un `Field`) associent des codes de langue à du texte ; ainsi, les chaînes de caractères par langue d'un modèle source sont transposées selon un rapport biunivoque.
 - La fonction `Lexicon.add_ranges_file(ranges, href=...)` associe le compagnon et génère automatiquement les références d'en-tête `<range href>`, de sorte que les valeurs `Noun` et `1.6.1.2` de l'entrée correspondent aux plages que vous avez définies.
-- Une `URLRef` est un attribut `href` accompagné d'un texte multiple facultatif (légende ou étiquette), utilisé à la fois pour `<media>` (audio) et `<illustration>` (photos). La prononciation suivie ici respecte la convention de The Combine, qui prévoit une forme « en » se lisant « Intervenant : <name> ».
-- Les données spécifiques à l'application ne comportant pas de trajets de retour LIFT natifs, sous la forme «<field> » (ou «<trait> ») : FieldWorks les interprète comme des champs personnalisés et The Combine les conserve.
+- Une `URLRef` est un attribut `href` accompagné d'un texte multiple facultatif (légende ou étiquette), utilisé à la fois pour `<media>` (audio) et `<illustration>` (photos). La prononciation suivie ici respecte la convention de The Combine, qui prévoit une forme `en` se lisant `Speaker: <name>`.
+- Les données spécifiques à l'application ne comportant pas de trajets de retour LIFT natifs, sous la forme `<field>` (ou `<trait>`) : FieldWorks les interprète comme des champs personnalisés et The Combine les conserve.
 - Attribuez à chaque entrée un `guid` réel et stable (par exemple, généré par `uuid.uuid4()`, réutilisé d'une exportation à l'autre) ; une réimportation ultérieure mettra à jour l'entrée sur place plutôt que de la dupliquer. La commande `sil-lift validate --require-ids` garantit le respect de cette règle.
 
 ### Horodatages
