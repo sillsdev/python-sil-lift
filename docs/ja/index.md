@@ -1,4 +1,4 @@
-# シルリフト
+# sil-lift
 
 [LIFT](https://github.com/sillsdev/lift-standard) (Lexicon Interchange FormaT) 0.13 用の Python ライブラリ：LIFT フォルダ（`.lift` + `.lift-ranges` + メディア参照）のロスレスな読み書き、スキーマおよびセマンティック検証、正規ソートに加え、大規模な辞書向けのストリーミング API を備えています。
 
