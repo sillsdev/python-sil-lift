@@ -1,6 +1,6 @@
 # sil-lift
 
-Maktaba ya Python kwa [LIFT](https://github.com/sillsdev/lift-standard) (Lexicon Interchange FormaT) 0.13: kusoma/kuandika bila kupoteza data ya folda ya LIFT (` .lift` + ` .lift-ranges` + marejeleo ya media), uthibitishaji wa schema na semantiki, na upangaji sahihi, pamoja na API za mtiririko kwa kamusi kubwa.
+Maktaba ya Python kwa [LIFT](https://github.com/sillsdev/lift-standard) (Lexicon Interchange FormaT) 0.13: kusoma/kuandika bila kupoteza data ya folda ya LIFT (`.lift` + `.lift-ranges` + marejeleo ya media), uthibitishaji wa schema na semantiki, na upangaji sahihi, pamoja na API za mtiririko kwa kamusi kubwa.
 
 Hali: kabla ya kutolewa, inatengenezwa.
 
