@@ -57,7 +57,7 @@ sil-lift validate export.lift --strict --no-check-media --format json
 「サイレントデータ損失」とは、CSVへのフラットなエクスポートでデータが失われる原因となる障害モードのことです。ソースモデルに対して `stats --format json` を実行してカウント情報を取得することで、これを防ぐことができます：
 
 ```
-sil-lift の統計データのエクスポート export.lift --format json
+sil-lift stats export.lift --format json
 ```
 
 このレポートでは、`entries`、`senses`、`examples`、`media_refs`、`languages`、および名称ごとの`traits`の件数が報告されます。
@@ -120,7 +120,7 @@ docker run --rm -v "$PWD:/work" -w /work sil-lift validate export.lift --strict
 - その範囲内で定義されていない値は、`undefined-range-value` 警告となります。
 - 兄弟IDではない `parent` は、`range-parent` エラーとなります。
 
-これらの比較はNFC正規化に基づいているため、IDと、それを参照する値または`parent`との間で、Unicodeの正規化が異なる場合があります。その違いは、エラーではなく「正規化の不一致」という警告です。とはいえ、可能であれば一貫性のある正規化を1つ定義してください。生の文字列を比較するクライアントは、それらの参照を解決できないからです。「範囲とメディア」も参照してください（folder-media.md）。
+これらの比較はNFC正規化に基づいているため、IDと、それを参照する値または`parent`との間で、Unicodeの正規化が異なる場合があります。その違いは、エラーではなく `normalization-mismatch` という警告です。とはいえ、可能であれば一貫性のある正規化を1つ定義してください。生の文字列を比較するクライアントは、それらの参照を解決できないからです。[範囲とメディア](folder-media.md) も参照してください。
 
 Pythonでエクスポートを構築する場合、`Lexicon.add_ranges_file()`、`RangesFile.add_range()`、および`Range.add_element()`がコンパニオンを構築し、ヘッダー参照を自動的に追加してくれます。 `open_writer(..., ranges=...)` は、ストリーミングパス上でも同様の処理を行います。
 
@@ -135,7 +135,7 @@ LIFT におけるすべての自然言語文字列は _マルチテキスト_ �
 </lexical-unit>
 ```
 
-言語コードをキーとする文字列のモデル（`MultiString`、`Record<code, string>`、`dict[str, str]`）は、これと一対一で対応します。つまり、キー1つにつき1つのエントリが、1つの `<form lang="… ">` になります。 1つのマルチテキスト内で、1つの言語につき最大1つのフォームまで許可されます。それ以外の場合、`sil-lift` は `duplicate-form-lang` という警告を出します。
+言語コードをキーとする文字列のモデル（`MultiString`、`Record<code, string>`、`dict[str, str]`）は、これと一対一で対応します。つまり、キー1つにつき1つのエントリが、1つの `<form lang="…">` になります。 1つのマルチテキスト内で、1つの言語につき最大1つのフォームまで許可されます。それ以外の場合、`sil-lift` は `duplicate-form-lang` という警告を出します。
 
 XMLのエスケープ処理は、唯一、正確さが極めて重要となる部分です：
 
