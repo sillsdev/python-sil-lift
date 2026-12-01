@@ -26,17 +26,17 @@ sil-lift export PATH [-o OUT] [--langs L] [--tsv]
 
 ```
 $ sil-lift validate dictionary.lift
-Warnung [uri-not-rfc] dictionary.lift:6: <range href='file://C:/...'>: Windows-Laufwerksbuchstabe als URI-Autorität verwendet (im FLEx-Stil file://C:/)
-Fehler [dangling-ref] dictionary.lift:88 (Eintrag poʻo_a1b2): Die Referenz „nope“ stimmt mit keiner Eintrags-ID/GUID oder Sinn-ID überein
-1 Fehler, 1 Warnung
+warning [uri-not-rfc] dictionary.lift:6: <range href='file://C:/...'>: Windows drive letter used as URI authority (FLEx-style file://C:/)
+error [dangling-ref] dictionary.lift:88 (entry poʻo_a1b2): ref 'nope' matches no entry id/guid or sense id
+1 error(s), 1 warning(s)
 
 $ sil-lift validate dictionary.lift --format json
 {
-  „problems“: [
+  "problems": [
     {
       "level": "warning",
       "code": "uri-not-rfc",
-      "message": "<range href='file://C:/...'>: Windows-Laufwerksbuchstabe als URI-Autorität verwendet (im FLEx-Stil file://C:/)",
+      "message": "<range href='file://C:/...'>: Windows drive letter used as URI authority (FLEx-style file://C:/)",
       "file": "dictionary.lift",
       "entry_id": null,
       "guid": null,
@@ -45,7 +45,7 @@ $ sil-lift validate dictionary.lift --format json
     {
       "level": "error",
       "code": "dangling-ref",
-      "message": "Die Referenz 'nope' stimmt mit keiner Eintrags-ID/GUID oder Sense-ID überein",
+      "message": "ref 'nope' matches no entry id/guid or sense id",
       "file": "dictionary.lift",
       "entry_id": "po\u02bbo_a1b2",
       "guid": null,
@@ -69,7 +69,7 @@ Optionen von `validate`:
   - Dies gilt sowohl für Fehler als auch für Warnungen, sodass eine zulässige Warnung die Option `--strict` ebenfalls nicht auslöst.
   - In der Zusammenfassungszeile werden die zulässigen Ergebnisse pro Code gezählt; das Feld `allowed` der JSON-Zusammenfassung gibt deren Gesamtzahl an.
   - Ein Code, der niemals auftritt, wird ignoriert, sodass eine Zulassungsliste auch dann weiterhin funktioniert, wenn eine Prüfung außer Kraft gesetzt wird.
-- `--require-ids` schlägt zudem fehl (Fehler „missing-id“), wenn bei einem Eintrag die `guid` fehlt oder bei einem Sense die `id` fehlt. Das ist strenger als bei LIFT, wenn es um Workflows geht, bei denen anhand einer stabilen ID erneut importiert wird.
+- `--require-ids` schlägt zudem fehl (Fehler `missing-id`), wenn bei einem Eintrag die `guid` fehlt oder bei einem Sense die `id` fehlt. Das ist strenger als bei LIFT, wenn es um Workflows geht, bei denen anhand einer stabilen ID erneut importiert wird.
 
 Wird `-` als Pfad übergeben, wird das Dokument aus der Standard-Eingabe gelesen. Ein über Piped übermitteltes Dokument hat keinen Ordner, daher werden die zugehörige Datei `.lift-ranges` und die Medien nicht aufgelöst.
 
