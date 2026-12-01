@@ -16,14 +16,14 @@ Jedes LIFT-Element ist eine typisierte Datenklasse: `Entry`, `Sense`, `Example`,
 
 ### Mehrsprachiger Text
 
-Mehrsprachiger Text ist ein `Multitext`, also eine `Zuordnung` vom Sprachcode zum `Text`:
+Mehrsprachiger Text ist ein `Multitext`, also eine `Mapping` vom Sprachcode zum `Text`:
 
 ```python
 entry = lex.find(id="poʻo_a1b2")
 
-str(entry.lexical_unit["haw"])          # „poʻo“
-entry.lexical_unit["en"] = „head“       # einfache Zeichenketten werden umgewandelt
-„en“ in entry.citation                  # False
+str(entry.lexical_unit["haw"])          # "poʻo"
+entry.lexical_unit["en"] = "head"       # plain strings are coerced
+"en" in entry.citation                  # False
 list(entry.lexical_unit.keys())         # ["haw", "en"]
 ```
 
@@ -35,7 +35,7 @@ Da die Zuordnung nach Sprache sortiert ist, zählt `len()` die Sprachen und nich
 
 Bei einer wiederholten Sprache geben `entry.lexical_unit["en"]`, `get()`, `values()` und `items()` jeweils die erste Form zurück, und [`validate`](validate.md#problem-codes) meldet den Fehler `duplicate-form-lang`, bis Sie dieser Sprache einen Wert zuweisen.
 
-Ein Formular, das überhaupt kein `lang`-Attribut enthält, kann über das Mapping nicht erstellt werden. Es wird als „form-missing-lang“ gemeldet und bei der erneuten Serialisierung des Knotens verworfen.
+Ein Formular, das überhaupt kein `lang`-Attribut enthält, kann über das Mapping nicht erstellt werden. Es wird als `form-missing-lang` gemeldet und bei der erneuten Serialisierung des Knotens verworfen.
 
 ### Bedeutungen und Erläuterungen
 
