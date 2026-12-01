@@ -71,7 +71,7 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 
 ## O que produz
 
-`validação: 0 problema(s)`, e, em seguida, o `.lift` e o seu equivalente lado a lado:
+`validation: 0 problem(s)`, e, em seguida, o `.lift` e o seu equivalente lado a lado:
 
 ```
 === birds.lift ===
@@ -94,18 +94,18 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
   </lexical-unit>
   <pronunciation>
     <form lang="en">
-      <text>Oradora: Ana</text>
+      <text>Speaker: Ana</text>
     </form>
     <media href="audio/nkhuku.wav"/>
   </pronunciation>
   <sense id="kanga_s1">
     <grammatical-info value="Noun"/>
     <gloss lang="en">
-      <text>galinha</text>
+      <text>chicken</text>
     </gloss>
     <definition>
       <form lang="en">
-        <text>uma ave doméstica criada pelos seus ovos e carne</text>
+        <text>a domestic fowl kept for its eggs and meat</text>
       </form>
     </definition>
     <example>
@@ -114,14 +114,14 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
       </form>
       <translation>
         <form lang="en">
-          <text>Quero uma galinha.</text>
+          <text>I want a chicken.</text>
         </form>
       </translation>
     </example>
     <illustration href="pictures/hen.jpg">
       <label>
         <form lang="en">
-          <text>Uma galinha</text>
+          <text>A hen</text>
         </form>
       </label>
     </illustration>
@@ -134,14 +134,14 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
   </sense>
 </entry>
 </lift>
-=== aves.gama de pesos ===
+=== birds.lift-ranges ===
 <?xml version="1.0" encoding="UTF-8"?>
 <lift-ranges>
 <range id="grammatical-info">
   <range-element id="Noun">
     <label>
       <form lang="en">
-        <text>substantivo</text>
+        <text>noun</text>
       </form>
     </label>
   </range-element>
@@ -150,7 +150,7 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
   <range-element id="1.6.1.2">
     <label>
       <form lang="en">
-        <text>Ave</text>
+        <text>Bird</text>
       </form>
     </label>
   </range-element>
@@ -164,8 +164,8 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 
 - Os campos multitexto (`lexical_unit`, `definition`, o rótulo de um `URLRef`, o conteúdo de um `Field`) associam códigos de idioma a texto, pelo que as cadeias de caracteres por idioma do modelo de origem são transferidas numa relação de um para um.
 - `Lexicon.add_ranges_file(ranges, href=...)` associa o complemento e insere as referências de cabeçalho `<range href>` por si, para que os valores `Noun` e `1.6.1.2` da entrada correspondam aos intervalos que definiu.
-- Um `URLRef` é um href acompanhado de um texto múltiplo opcional (legenda/rótulo), utilizado tanto para `<media>` (áudio) como para `<illustration>` (fotografias). A pronúncia aqui segue a convenção do The Combine, que prevê uma forma «en» que se lê «Orador: <name> ».
-- Dados específicos da aplicação que não incluam viagens de regresso a casa nativas do LIFT, como «<field> » (ou «<trait> »): o FieldWorks interpreta-os como campos personalizados e o The Combine preserva-os.
+- Um `URLRef` é um href acompanhado de um texto múltiplo opcional (legenda/rótulo), utilizado tanto para `<media>` (áudio) como para `<illustration>` (fotografias). A pronúncia aqui segue a convenção do The Combine, que prevê uma forma `en` que se lê `Speaker: <name>`.
+- Dados específicos da aplicação que não incluam viagens de regresso a casa nativas do LIFT, como `<field>` (ou `<trait>`): o FieldWorks interpreta-os como campos personalizados e o The Combine preserva-os.
 - Atribua a cada entrada um `guid` verdadeiro e estável (por exemplo, gerado por `uuid.uuid4()`, reutilizado em todas as exportações); uma reimportação posterior atualiza a entrada no local, em vez de a duplicar. O comando `sil-lift validate --require-ids` garante que isso seja cumprido.
 
 ### Marcações temporais
