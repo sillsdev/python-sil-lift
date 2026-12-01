@@ -27,7 +27,7 @@ entry.lexical_unit["en"] = "head"       # las cadenas simples se convierten
 list(entry.lexical_unit.keys())         # ["haw", "en"]
 ```
 
-El `texto` está estructurado (una lista ordenada de fragmentos `str` y `Span`) porque `<text>` puede contener marcado anidado `<span>`. `str(text)` convierte el contenido en texto sin formato; los fragmentos conservan el marcado para facilitar la conversión de ida y vuelta.
+El `Text` está estructurado (una lista ordenada de fragmentos `str` y `Span`) porque `<text>` puede contener marcado anidado `<span>`. `str(text)` convierte el contenido en texto sin formato; los fragmentos conservan el marcado para facilitar la conversión de ida y vuelta.
 
 La tabla muestra un valor por idioma. En su interior, `forms` contiene todos los `<form>` en el orden en que aparecen en el archivo. Un documento válido según el esquema tiene, como máximo, un formulario por idioma, pero en los archivos reales a veces se repite uno.
 
@@ -35,7 +35,7 @@ Dado que la correspondencia se organiza por idiomas, `len()` cuenta los idiomas 
 
 En el caso de un idioma repetido, `entry.lexical_unit["en"]`, `get()`, `values()` e `items()` devuelven su primera forma, y [`validate`](validate.md#problem-codes) muestra el error `duplicate-form-lang` hasta que se le asigne ese idioma.
 
-No es posible crear un formulario que no contenga ningún atributo `lang` mediante la asignación. Se notifica como «form-missing-lang» y se elimina cuando su nodo se vuelve a serializar.
+No es posible crear un formulario que no contenga ningún atributo `lang` mediante la asignación. Se notifica como `form-missing-lang` y se elimina cuando su nodo se vuelve a serializar.
 
 ### Significados y glosas
 
@@ -73,7 +73,7 @@ Consulta [Marcas de tiempo generadas](../fidelity.md#generated-timestamps) para 
 Para omitir un guardado que no supondría ningún cambio, protégelo con `lex.changes()`:
 
 ```python
-si lex.changes():
+if lex.changes():
     lex.save()
 ```
 
