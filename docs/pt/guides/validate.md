@@ -19,12 +19,12 @@ lex = sil_lift.load("dictionary.lift")
 problems = list(lex.iter_problems())
 ```
 
-Cada `Problema` inclui um `nível` (`"erro"`/`"aviso"`), um `código` fixo e uma `mensagem`, além da parte do endereço que a deteção tiver:
+Cada `Problem` inclui um `line` (`"error"`/`"warning"`), um `code` fixo e uma `message`, além da parte do endereço que a deteção tiver:
 
 - `file`: `None` quando o léxico não tem caminho.
 - `entry_id`: a definir quando o resultado diz respeito a uma única entrada.
 - `guid`: definido quando o objeto a que se refere possui um (uma entrada ou um elemento de intervalo).
-- `linha`: define-se quando o resultado corresponde a uma linha no documento.
+- `line`: define-se quando o resultado corresponde a uma linha no documento.
 
 Uma descoberta relativa a um intervalo é dirigida ao companheiro `.lift-ranges` que o define e não contém qualquer entrada. Os campos não definidos são `None` (`null` no `--format json`, onde todas as chaves estão sempre presentes).
 
@@ -38,23 +38,23 @@ Uma descoberta relativa a um intervalo é dirigida ao companheiro `.lift-ranges`
 
 Cada resultado inclui um destes, independentemente da camada que o tenha gerado: `schema` e `uri-not-rfc` provêm das camadas de esquema; os restantes são verificações semânticas. Por predefinição, todos os códigos são verificados, exceto o `missing-id`, que é opcional: passe `require_ids=True` (ou `--require-ids`) para o ativar. Os códigos são estáveis, pelo que os scripts podem fazer a correspondência com base neles. `--strict` transforma todos os avisos em erros. O comando `sil-lift validate --allow CODE` exclui um código da decisão de aprovação/reprovação.
 
-| código                              | nível | o que assinala                                                                                                                      |
-| ----------------------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `ficheiro-de-intervalos-ambíguos`   | aviso | vários ficheiros que correspondem a um mesmo nome de companheiro, tanto no modo de conversão de maiúsculas e minúsculas como no NFC |
-| `dangling-ranges-href`              | aviso | um cabeçalho `range/@href` que não remete para nenhum ficheiro associado                                                            |
-| `dangling-ref`                      | erro  | um `relation/@ref` ou `variant/@ref` que não corresponde a nenhuma entrada ou significado                                           |
-| `duplicate-form-lang`               | aviso | duas formas num único multitexto que partilham uma língua                                                                           |
-| `duplicate-guid`                    | erro  | um GUID reutilizado entre entradas ou entre intervalos/elementos de intervalo de um mesmo documento                                 |
-| `form-missing-lang`                 | erro  | um `<form>` ou `<gloss>` sem o atributo `lang` exigido pelo esquema                                                                 |
-| `media-href-mismatch`               | aviso | um href de ficheiro multimédia que acede ao ficheiro apenas com a conversão de maiúsculas e minúsculas ou NFC                       |
-| `missing-id`                        | erro  | **[opt-in]** uma entrada sem um guid, um sentido sem um id                      |
-| `failas-de-meios`                   | aviso | um ficheiro de áudio ou de imagem referenciado que não se encontra no disco                                                         |
-| `incompatibilidade de normalização` | aviso | um nome que acede ao ID a que se refere apenas através da tecnologia NFC                                                            |
-| `range-parent`                      | erro  | um `range-element/@parent` sem identificação de elemento irmão definida                                                             |
-| `esquema`                           | erro  | uma violação da gramática RELAX NG, no ficheiro `.lift` ou num ficheiro complementar                                                |
-| `valor-fora-do-intervalo`           | aviso | um valor de característica com chave gramatical ou de intervalo que não conste do intervalo                                         |
-| `ficheiro-de-intervalos-ilegíveis`  | aviso | um candidato associado que existe, mas que não é um documento de intervalos legível                                                 |
-| `uri-não-rfc`                       | aviso | um atributo `href` que não é um URI válido (o `file://C:/...` do FLEx)                                           |
+| código                   | nível | o que assinala                                                                                                                      |
+| ------------------------ | ----- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `ambiguous-ranges-file`  | aviso | vários ficheiros que correspondem a um mesmo nome de companheiro, tanto no modo de conversão de maiúsculas e minúsculas como no NFC |
+| `dangling-ranges-href`   | aviso | um cabeçalho `range/@href` que não remete para nenhum ficheiro associado                                                            |
+| `dangling-ref`           | erro  | um `relation/@ref` ou `variant/@ref` que não corresponde a nenhuma entrada ou significado                                           |
+| `duplicate-form-lang`    | aviso | duas formas num único multitexto que partilham uma língua                                                                           |
+| `duplicate-guid`         | erro  | um GUID reutilizado entre entradas ou entre intervalos/elementos de intervalo de um mesmo documento                                 |
+| `form-missing-lang`      | erro  | um `<form>` ou `<gloss>` sem o atributo `lang` exigido pelo esquema                                                                 |
+| `media-href-mismatch`    | aviso | um href de ficheiro multimédia que acede ao ficheiro apenas com a conversão de maiúsculas e minúsculas ou NFC                       |
+| `missing-id`             | erro  | **[opt-in]** uma entrada sem um guid, um sentido sem um id                      |
+| `missing-media`          | aviso | um ficheiro de áudio ou de imagem referenciado que não se encontra no disco                                                         |
+| `normalization-mismatch` | aviso | um nome que acede ao ID a que se refere apenas através da tecnologia NFC                                                            |
+| `range-parent`           | erro  | um `range-element/@parent` sem identificação de elemento irmão definida                                                             |
+| `schema`                 | erro  | uma violação da gramática RELAX NG, no ficheiro `.lift` ou num ficheiro complementar                                                |
+| `undefined-range-value`  | aviso | um valor de característica com chave gramatical ou de intervalo que não conste do intervalo                                         |
+| `unreadable-ranges-file` | aviso | um candidato associado que existe, mas que não é um documento de intervalos legível                                                 |
+| `uri-not-rfc`            | aviso | um atributo `href` que não é um URI válido (o `file://C:/...` do FLEx)                                           |
 
 ### O que a validação verifica
 
@@ -88,7 +88,7 @@ O FieldWorks cria sistematicamente algum conteúdo que as ferramentas de verific
 - Os hrefs `file://C:/...` (URIs inválidas) são assinalados como **avisos** (`uri-not-rfc`), e não como erros de esquema; o validador C# nunca os rejeitou.
 - Os elementos aninhados legalmente (por exemplo, `field, note, field, note`, de certa forma) **não** são assinalados; isto permite ignorar um falso positivo na libxml2.
 - As extensões `trait`/`field` do FLEx dentro de `range-element` **são** assinaladas (erros de esquema em relação ao esquema de intervalos): tratam-se de verdadeiros desvios em relação à especificação.
-- Os nomes são resolvidos com base nos intervalos e nos `id`s dos elementos do intervalo, de acordo com a **normalização NFC** do Unicode: ligações `parent`, valores de intervalo e o nome da `característica` ou o `id` do cabeçalho `range` que identifica um intervalo.
+- Os nomes são resolvidos com base nos intervalos e nos `id`s dos elementos do intervalo, de acordo com a **normalização NFC** do Unicode: ligações `parent`, valores de intervalo e o nome do `trait` ou o `id` do cabeçalho `range` que identifica um intervalo.
   - O FLEx normaliza para NFC na exportação, mas algumas gravações costumavam contornar essa etapa, pelo que o `id` de um elemento de intervalo pode ser NFD, enquanto os seus rótulos, o seu próprio `parent` e os valores `.lift` que o designam são NFC.
   - Uma comparação exata estaria errada em dois aspetos. As referências a um identificador NFD seriam indicadas como inválidas, embora a exportação esteja correta. E um intervalo cujo próprio `id` seja NFD passaria despercebido: nenhum nome de característica corresponderia a ele, e uma característica cujo nome não corresponda a nenhum intervalo é aceite tal como está.
   - Um nome que só coincidiu após a normalização é assinalado como um **aviso** de `normalization-mismatch`, uma vez por ID, em vez de uma vez por referência, dirigido ao ficheiro que o define. Os dados estão corretos, mas um utilizador que compare cadeias de caracteres em bruto não conseguirá interpretar essas referências.
