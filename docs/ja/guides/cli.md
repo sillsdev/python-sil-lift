@@ -81,8 +81,8 @@ $ sil-lift validate dictionary.lift --format json
 
 ```
 $ sil-lift stats sango.lift
-エントリ数:   3507
-検知数:    4541
+entries:   3507
+senses:    4541
 ...
 ```
 
