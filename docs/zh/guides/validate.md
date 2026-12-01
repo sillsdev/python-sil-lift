@@ -38,23 +38,23 @@ problems = list(lex.iter_problems())
 
 每个检测结果都包含其中之一，具体取决于其产生的层级：`schema` 和 `uri-not-rfc` 来自模式层，其余的则是语义检查。默认情况下会检查所有代码，但 `missing-id` 除外，该选项需手动启用：传递 `require_ids=True`（或 `--require-ids`）即可启用该功能。这些代码是稳定的，因此脚本可以据此进行匹配。 `--strict` 会将所有警告提升为错误。 `sil-lift validate --allow CODE` 会将该代码排除在通过/失败的判定之外。
 
-| 代码                      | 级别 | 它标记的是什么                                                                                |
-| ----------------------- | -- | -------------------------------------------------------------------------------------- |
-| `ambiguous-ranges-file` | 警告 | 在大小写转换和NFC模式下，多个文件对应同一个伴侣名称                                                            |
-| `dangling-ranges-href`  | 警告 | 一个解析为无关联文件的 `range/@href` 标头                                                           |
-| `悬空引用`                  | 错误 | 一个 `relation/@ref` 或 `variant/@ref` 未匹配到任何条目或释义                                        |
-| `duplicate-form-lang`   | 警告 | 一种多文本中包含两种形式，且使用同一种语言                                                                  |
-| `duplicate-guid`        | 错误 | 在不同条目之间，或在一个文档的范围/范围元素之间重复使用的GUID                                                      |
-| `form-missing-lang`     | 错误 | `<form>` 或 `<gloss>`，但缺少架构要求的 `lang` 属性                                                |
-| `media-href-mismatch`   | 警告 | 一个仅在进行大小写转换或NFC处理时才能访问其文件的媒体href                                                       |
-| `缺失的ID`                 | 错误 | **[opt-in]** 没有 GUID 的条目，没有 ID 的感官 |
-| `缺失媒体`                  | 警告 | 引用的音频或图片文件不在磁盘上                                                                        |
-| `归一化不匹配`                | 警告 | 一个仅在NFC环境下才能访问其所引用的ID的名称                                                               |
-| `range-parent`          | 错误 | a `range-element/@parent` 未定义同级元素 ID                                                   |
-| `schema`                | 错误 | `.lift` 文件或伴生文件中存在 RELAX NG 语法错误                                                       |
-| `未定义的范围值`               | 警告 | 一个语法信息或基于范围键的特征值，而该范围中未列出该值                                                            |
-| `无法读取的范围文件`             | 警告 | 一个已存在但并非可读范围文档的关联候选项                                                                   |
-| `uri-not-rfc`           | 警告 | 一个不是有效 URI 的 href（FLEx 中的 `file://C:/...`）                                             |
+| 代码                       | 级别 | 它标记的是什么                                                                                |
+| ------------------------ | -- | -------------------------------------------------------------------------------------- |
+| `ambiguous-ranges-file`  | 警告 | 在大小写转换和NFC模式下，多个文件对应同一个伴侣名称                                                            |
+| `dangling-ranges-href`   | 警告 | 一个解析为无关联文件的 `range/@href` 标头                                                           |
+| `dangling-ref`           | 错误 | 一个 `relation/@ref` 或 `variant/@ref` 未匹配到任何条目或释义                                        |
+| `duplicate-form-lang`    | 警告 | 一种多文本中包含两种形式，且使用同一种语言                                                                  |
+| `duplicate-guid`         | 错误 | 在不同条目之间，或在一个文档的范围/范围元素之间重复使用的GUID                                                      |
+| `form-missing-lang`      | 错误 | `<form>` 或 `<gloss>`，但缺少架构要求的 `lang` 属性                                                |
+| `media-href-mismatch`    | 警告 | 一个仅在进行大小写转换或NFC处理时才能访问其文件的媒体href                                                       |
+| `missing-id`             | 错误 | **[opt-in]** 没有 GUID 的条目，没有 ID 的感官 |
+| `missing-media`          | 警告 | 引用的音频或图片文件不在磁盘上                                                                        |
+| `normalization-mismatch` | 警告 | 一个仅在NFC环境下才能访问其所引用的ID的名称                                                               |
+| `range-parent`           | 错误 | a `range-element/@parent` 未定义同级元素 ID                                                   |
+| `schema`                 | 错误 | `.lift` 文件或伴生文件中存在 RELAX NG 语法错误                                                       |
+| `undefined-range-value`  | 警告 | 一个语法信息或基于范围键的特征值，而该范围中未列出该值                                                            |
+| `unreadable-ranges-file` | 警告 | 一个已存在但并非可读范围文档的关联候选项                                                                   |
+| `uri-not-rfc`            | 警告 | 一个不是有效 URI 的 href（FLEx 中的 `file://C:/...`）                                             |
 
 ### 验证所看到的内容
 
