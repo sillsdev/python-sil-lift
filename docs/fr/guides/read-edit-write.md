@@ -27,7 +27,7 @@ entry.lexical_unit["en"] = "head"       # les chaînes de caractères brutes son
 list(entry.lexical_unit.keys())         # ["haw", "en"]
 ```
 
-Le `Texte` est structuré (une liste ordonnée de fragments `str` et `Span`) car `<text>` peut contenir des balises `<span>` imbriquées. `str(text)` convertit le contenu en texte brut ; les fragments conservent le balisage pour permettre la conversion aller-retour.
+Le `Text` est structuré (une liste ordonnée de fragments `str` et `Span`) car `<text>` peut contenir des balises `<span>` imbriquées. `str(text)` convertit le contenu en texte brut ; les fragments conservent le balisage pour permettre la conversion aller-retour.
 
 Le tableau indique une valeur par langue. En dessous, `forms` contient tous les `<form>` classés par ordre de fichier. Un document conforme au schéma comporte au maximum une forme par langue, mais dans la pratique, certains fichiers en comportent parfois plusieurs.
 
@@ -35,7 +35,7 @@ Comme le mappage est indexé par langue, la fonction `len()` compte le nombre de
 
 Pour une langue répétée, `entry.lexical_unit["en"]`, `get()`, `values()` et `items()` renvoient tous sa première forme, et [`validate`](validate.md#problem-codes) signale l'erreur `duplicate-form-lang` tant que vous n'avez pas attribué de langue à cet élément.
 
-Il n'est pas possible de créer, via le mappage, un formulaire ne comportant aucun attribut `lang`. Il est signalé sous le nom « form-missing-lang » et est supprimé lors de la resérialisation de son nœud.
+Il n'est pas possible de créer, via le mappage, un formulaire ne comportant aucun attribut `lang`. Il est signalé sous le nom `form-missing-lang` et est supprimé lors de la resérialisation de son nœud.
 
 ### Sens et gloses
 
@@ -73,7 +73,7 @@ Consultez la page [Horodatages générés](../fidelity.md#generated-timestamps) 
 Pour ignorer une sauvegarde qui n'entraînerait aucun changement, protégez-la à l'aide de `lex.changes()` :
 
 ```python
-si lex.changes() :
+if lex.changes():
     lex.save()
 ```
 
