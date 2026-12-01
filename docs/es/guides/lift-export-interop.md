@@ -32,9 +32,9 @@ Los archivos `.lift` y `.lift-ranges` conservan su fidelidad a nivel de byte den
 
 ## Validar el resultado como criterio de conformidad
 
-Dirige el comando «sil-lift validate» a un archivo «.lift». Ejecuta RELAX NG tanto sobre el `.lift` como sobre su complemento `.lift-ranges`, además de realizar comprobaciones semánticas que la gramática no puede expresar:
+Dirige el comando `sil-lift validate` a un archivo `.lift`. Ejecuta RELAX NG tanto sobre el `.lift` como sobre su complemento `.lift-ranges`, además de realizar comprobaciones semánticas que la gramática no puede expresar:
 
-- referencias «relation»/«variant» sin asignar;
+- referencias `relation`/`variant` sin asignar;
 - GUID duplicados;
 - integridad de los elementos del rango y de sus elementos principales;
 - valores de rasgos e información gramatical no definidos en su rango;
@@ -60,7 +60,7 @@ La pérdida silenciosa de datos es el modo de fallo que hace que la exportación
 sil-lift stats export.lift --format json
 ```
 
-Muestra los recuentos de «entradas», «significados», «ejemplos», «referencias multimedia», «idiomas» y «características» por nombre.
+Muestra los recuentos de `entries`, `senses`, `examples`, `media_refs`, `languages` y `traits` por nombre.
 
 ### Ejecutar Gate sin el entorno de desarrollo de Python
 
@@ -96,7 +96,7 @@ Los vocabularios controlados (clases gramaticales, dominios semánticos y cualqu
 </header>
 ```
 
-La guía incluye la descripción completa de cada gama. Los valores son «<range-element> »; «parent» establece una jerarquía; «label», «abbrev» y «description» son textos múltiples:
+La guía incluye la descripción completa de cada gama. Los valores son `<range-element>`; `parent` establece una jerarquía; `label`, `abbrev` y `description` son textos múltiples:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -118,9 +118,9 @@ La guía incluye la descripción completa de cada gama. Los valores son «<range
 A continuación, una entrada hace referencia a un valor mediante su identificador: la categoría gramatical de un sentido es `<grammatical-info value="Noun"/>`, y un dominio semántico es `<trait name="semantic-domain-ddp4" value="1.6.1.2"/>`. `sil-lift validate` comprueba esas referencias, así que indica los rangos que tus datos utilizan realmente:
 
 - un valor que no está definido en su rango da lugar a una advertencia de `undefined-range-value`;
-- Un «parent» que no sea un identificador de elemento hermano da lugar a un error de «range-parent».
+- Un `parent` que no sea un identificador de elemento hermano da lugar a un error de `range-parent`.
 
-Esas comparaciones están normalizadas según la NFC, por lo que un identificador y el valor o el «parent» al que hace referencia pueden diferir en cuanto a la normalización Unicode. Esa diferencia es una advertencia de «desajuste de normalización», en lugar de un error. Aun así, si puedes, escribe una normalización coherente: los consumidores que comparen cadenas sin procesar no resolverán esas referencias. Véase también [Rangos y medios](folder-media.md).
+Esas comparaciones están normalizadas según la NFC, por lo que un identificador y el valor o el `parent` al que hace referencia pueden diferir en cuanto a la normalización Unicode. Esa diferencia es una advertencia de `normalization-mismatch`, en lugar de un error. Aun así, si puedes, escribe una normalización coherente: los consumidores que comparen cadenas sin procesar no resolverán esas referencias. Véase también [Rangos y medios](folder-media.md).
 
 Si creas la exportación en Python, `Lexicon.add_ranges_file()`, `RangesFile.add_range()` y `Range.add_element()` construyen el archivo complementario y añaden las referencias de encabezado por ti; `open_writer(..., ranges=...)` hace lo mismo en la ruta de transmisión.
 
