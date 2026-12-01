@@ -27,7 +27,7 @@ entry.lexical_unit["en"] = "head"       # as cadeias de caracteres simples são 
 list(entry.lexical_unit.keys())         # ["haw", "en"]
 ```
 
-O `Texto` é estruturado (uma lista ordenada de fragmentos `str` e `Span`) porque `<text>` pode conter marcação aninhada `<span>`. `str(text)` converte o texto em texto simples; os fragmentos mantêm a marcação para permitir a conversão de ida e volta.
+O `Text` é estruturado (uma lista ordenada de fragmentos `str` e `Span`) porque `<text>` pode conter marcação aninhada `<span>`. `str(text)` converte o texto em texto simples; os fragmentos mantêm a marcação para permitir a conversão de ida e volta.
 
 O mapeamento apresenta um valor por língua. Por baixo, `forms` contém todos os `<form>` pela ordem em que aparecem no ficheiro. Um documento válido segundo o esquema tem, no máximo, um formulário por idioma, mas, na prática, os ficheiros por vezes repetem um.
 
@@ -35,7 +35,7 @@ Como o mapeamento é indexado por idioma, a função `len()` conta os idiomas em
 
 No caso de uma língua repetida, `entry.lexical_unit["en"]`, `get()`, `values()` e `items()` apresentam sempre a sua primeira forma, e [`validate`](validate.md#problem-codes) indica o erro `duplicate-form-lang` até que se atribua um valor a essa língua.
 
-Não é possível criar, através do mapeamento, um formulário que não inclua qualquer atributo `lang`. É registado como «form-missing-lang» e é eliminado quando o seu nó é novamente serializado.
+Não é possível criar, através do mapeamento, um formulário que não inclua qualquer atributo `lang`. É registado como `form-missing-lang` e é eliminado quando o seu nó é novamente serializado.
 
 ### Significados e glosas
 
