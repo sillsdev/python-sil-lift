@@ -26,17 +26,17 @@ O comando `validate` apresenta uma linha por resultado e, em seguida, um resumo.
 
 ```
 $ sil-lift validate dictionary.lift
-aviso [uri-not-rfc] dictionary.lift:6: <range href='file://C:/...'>: Letra de unidade do Windows utilizada como autoridade URI (no estilo FLEx: file://C:/)
-erro [dangling-ref] dictionary.lift:88 (entrada poʻo_a1b2): a referência «nope» não corresponde a nenhum ID/GUID de entrada nem a nenhum ID de sentido
-1 erro(s), 1 aviso(s)
+warning [uri-not-rfc] dictionary.lift:6: <range href='file://C:/...'>: Windows drive letter used as URI authority (FLEx-style file://C:/)
+error [dangling-ref] dictionary.lift:88 (entry poʻo_a1b2): ref 'nope' matches no entry id/guid or sense id
+1 error(s), 1 warning(s)
 
 $ sil-lift validate dictionary.lift --format json
 {
-  «problems»: [
+  "problems": [
     {
       "level": "warning",
       "code": "uri-not-rfc",
-      "message": "<range href='file://C:/...'>: Letra de unidade do Windows utilizada como autoridade URI (file://C:/ ao estilo FLEx)",
+      "message": "<range href='file://C:/...'>: Windows drive letter used as URI authority (FLEx-style file://C:/)",
       "file": "dictionary.lift",
       "entry_id": null,
       "guid": null,
@@ -45,7 +45,7 @@ $ sil-lift validate dictionary.lift --format json
     {
       "level": "error",
       "code": "dangling-ref",
-      "message": "a referência 'nope' não corresponde a nenhum id/guid de entrada nem a nenhum id de sentido",
+      "message": "ref 'nope' matches no entry id/guid or sense id",
       "file": "dictionary.lift",
       "entry_id": "po\u02bbo_a1b2",
       "guid": null,
