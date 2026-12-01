@@ -1,4 +1,4 @@
-# La carpeta LIFT: gamas y soportes
+# La carpeta LIFT: rangos y archivos multimedia
 
 Un léxico de LIFT suele ser una _carpeta_: el archivo `.lift`, uno o varios archivos complementarios `.lift-ranges` (archivos «sidecar») y los archivos multimedia de las carpetas `audio/` y `pictures/`.
 
@@ -27,7 +27,7 @@ Se prueban varios candidatos y se carga cada uno de los archivos distintos que h
 
 - Un encabezado `range/@href` que apunte a un archivo existente se utiliza tal cual.
 - Un atributo `href` que no resuelve a nada recurre a su nombre base junto a `.lift`. FieldWorks escribe rutas absolutas incompletas `file://C:/...` desde el equipo de exportación, y esa solución alternativa es lo que hace que funcionen a nivel local.
-- El elemento hermano convencional «<name>.lift-ranges» se detecta incluso cuando no hay ninguna referencia a él.
+- El elemento hermano convencional `<name>.lift-ranges` se detecta incluso cuando no hay ninguna referencia a él.
 
 Los nombres que solo difieren en mayúsculas y minúsculas o en la normalización Unicode siguen coincidiendo (`Dict.LIFT` encuentra `Dict.lift-ranges`), a menos que varios archivos coincidan con un mismo nombre, en cuyo caso no se carga ninguno de ellos y se notifica como [`ambiguous-ranges-file`](validate.md#problem-codes).
 
@@ -44,7 +44,7 @@ for ref in lex.media_refs():        # todos los <media> y <illustration>
 lex.check_media()                   # referencias que no se resuelven correctamente
 ```
 
-La resolución sigue el esquema convencional: se comprueba que un enlace «href» relativo se haya especificado correctamente y se encuentre en la carpeta «audio/» (para archivos de audio con la pronunciación) o en la carpeta «pictures/» (para ilustraciones). Las barras invertidas se interpretan como barras normales, ya que WeSay escribe los enlaces `pictures\photo with space.png`. Los enlaces «href» remotos y absolutos no se pueden comprobar y se omiten.
+La resolución sigue el esquema convencional: se comprueba que un enlace «href» relativo se haya especificado correctamente y se encuentre en la carpeta `audio/` (para archivos de audio con la pronunciación) o en la carpeta `pictures/` (para ilustraciones). Las barras invertidas se interpretan como barras normales, ya que WeSay escribe los enlaces `pictures\photo with space.png`. Los enlaces «href» remotos y absolutos no se pueden comprobar y se omiten.
 
 La función `check_media()` solo muestra las referencias que no se han resuelto correctamente, una `MediaResolution` por cada una:
 
