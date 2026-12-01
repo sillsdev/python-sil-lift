@@ -35,13 +35,13 @@ Tazama [Dhamana za Fidelity](fidelity.md).
 
 ## Uthibitishaji
 
-Validator ya C# hufanya upitaji mmoja wa RELAX NG na kuripoti makosa ya kwanza kama nyuzi. sil-lift inaripoti mtiririko wa `Problem` uliopangiliwa, kila mmoja ukiwa na faili, kipengee, na mstari unaohusika. Tabaka lake la schema linatofautiana kwa makusudi katika sehemu tatu:
+`Validator` ya C# hufanya upitaji mmoja wa RELAX NG na kuripoti makosa ya kwanza kama nyuzi. sil-lift inaripoti mtiririko wa `Problem` uliopangiliwa, kila mmoja ukiwa na faili, kipengee, na mstari unaohusika. Tabaka lake la schema linatofautiana kwa makusudi katika sehemu tatu:
 
 - **URI zisizo halali ni maonyo, si makosa.** Injini ya C# RELAX NG haijawahi kulazimisha aina ya data `anyURI`, hivyo FieldWorks (FLEx) imekuwa ikiandika hrefs za `file://C:/...` katika kamusi halisi kwa miaka mingi. Kukataa faili hizo kungeweka alama karibu kila toleo la FLEx.
 - **Kanuni za Schematron zinatekelezwa** (kama ukaguzi wa kisemantiki): lugha za fomu zinazorudiwa na vikwazo vinavyofanana katika sarufi ya LIFT vilipuuzwa kimya kimya na uthibitishaji wa C#.
 - Ulinganisho wa vitambulisho vya masafa umeorodheshwa kwa Unicode (NFC), kwa sababu usafirishaji wa FLEx unachanganya vitambulisho vya NFC na NFD. Rejea ambazo zinatatuliwa tu baada ya urekebishaji wa data hurejelewa kama maonyo ya `normalization-mismatch`, ukaguzi ambao haina sawa yake katika C#. Tazama [matokeo ya Real-world FieldWorks (FLEx)](guides/validate.md#real-world-fieldworks-flex-output).
 
-Wakati sil-lift inapothibitisha `.lift`, pia inathibitisha nyaraka zinaambatana na `.lift-ranges` dhidi ya mpangilio wa hati za masafa huru, uliotolewa na `lift-standard`. Validator ya C# haikagui faili za .lift-ranges.
+Wakati sil-lift inapothibitisha `.lift`, pia inathibitisha nyaraka zinaambatana na `.lift-ranges` dhidi ya mpangilio wa hati za masafa huru, uliotolewa na `lift-standard`. `Validator` ya C# haikagui faili za `.lift-ranges`.
 
 ## Upangaji rasmi
 
