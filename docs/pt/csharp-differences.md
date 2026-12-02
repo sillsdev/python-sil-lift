@@ -9,12 +9,12 @@ O sil-lift é uma implementação nova, não uma adaptação. Esta página resum
 
 ## Âmbito
 
-| Capacidade         | Bibliotecas C#                                           | sil-lift                                                                                  |
-| ------------------ | -------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Versões do LIFT    | 0,10–0,13 (migração integrada)        | **Apenas 0.13**; as versões mais antigas são rejeitadas com um erro claro |
-| Migração de versão | `Migrator` (cadeia XSLT)              | nenhuma; utilize os XSLTs do «lift-standard» para atualizações pontuais                   |
-| Validação          | Apenas RELAX NG (`Validator`)         | RELAX NG + verificações de esquema e semânticas                                           |
-| Streaming          | análise sintática com granularidade interna das entradas | API pública `open_reader` / `open_writer`                                                 |
+| Capacidade         | Bibliotecas C#                                                                    | sil-lift                                                                                  |
+| ------------------ | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Versões do LIFT    | 0.10–0.13 (migração integrada) | **Apenas 0.13**; as versões mais antigas são rejeitadas com um erro claro |
+| Migração de versão | `Migrator` (cadeia XSLT)                                       | nenhuma; utilize os XSLTs do «lift-standard» para atualizações pontuais                   |
+| Validação          | Apenas RELAX NG (`Validator`)                                  | RELAX NG + verificações de esquema e semânticas                                           |
+| Streaming          | análise sintática com granularidade interna das entradas                          | API pública `open_reader` / `open_writer`                                                 |
 
 ## Estrutura da API
 
@@ -31,7 +31,7 @@ A diferença deliberada mais marcante. Ao guardar com o `SIL.Lift`, todo o docum
 - um documento inalterado é guardado com **identidade de bytes**, e
 - As entradas que não são alteradas mantêm os seus bytes de origem exatos, mesmo quando outras entradas são alteradas: divisão em blocos de bytes por entrada, aplicada automaticamente.
 
-Consulte [Garantias da Fidelity](fidelity.md).
+Consulte [Garantias de fidelidade](fidelity.md).
 
 ## Validação
 
@@ -53,7 +53,7 @@ O `Lexicon.sort()` reflete as regras fundamentais do `LiftSorter` (entradas por 
 
 O ficheiro `canonicalizeLift.xsl` do repositório de especificações não é utilizado de todo: elimina os espaços em branco no texto lexical (de forma destrutiva) e os identificadores gerados variam em cada execução.
 
-## Não transitado
+## O que não foi incluído
 
 - Funcionalidades específicas do WeSay (painel de controlo/gestão de configurações relacionadas com ficheiros LIFT).
 - `SynchronicMerger` (fusão de ficheiros de atualização do LIFT): a ideia da divisão em blocos de bytes mantém-se na camada de fidelidade, mas a fusão já não.
