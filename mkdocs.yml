@@ -30,6 +30,7 @@ plugins:
 
 markdown_extensions:
 - admonition
+- attr_list
 - toc:
     permalink: "🔗"
     permalink_title: "Link to this section"

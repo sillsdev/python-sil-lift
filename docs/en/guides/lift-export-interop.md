@@ -1,4 +1,4 @@
-# Producing conformant LIFT
+# Producing conformant LIFT {#producing-conformant-lift}
 
 This guide is for anyone writing a LIFT *exporter*: code in any language that turns another application's data model into LIFT 0.13. `sil-lift` serves two roles for that work:
 
@@ -7,11 +7,11 @@ This guide is for anyone writing a LIFT *exporter*: code in any language that tu
 
 Writing LIFT is much easier than parsing it: an exporter only emits the subset of constructs its own model produces, and never faces the full spec's optionality. The hard part is the details (the `.lift-ranges` companion, per-writing-system text, stable ids, and XML escaping), and those are exactly what the checks below catch.
 
-## Zipped packages
+## Zipped packages {#zipped-packages}
 
 LIFT is usually moved around as a single `.zip`; FieldWorks and The Combine both import and export that way. `sil-lift` reads and writes zipped packages directly, in either layout the ecosystem uses: the files at the archive root, or nested under one top-level folder.
 
-### Reading a package
+### Reading a package {#reading-a-package}
 
 `sil_lift.load("package.zip")` extracts to a temp directory, locates the single `.lift`, and loads it (companions and media resolve as usual).
 
@@ -19,7 +19,7 @@ LIFT is usually moved around as a single `.zip`; FieldWorks and The Combine both
 - `stats` and `export` stream, and extract only the `.lift` rather than the whole package. They stay cheap on a media-heavy one, and the extraction limit applies to the `.lift` alone rather than to everything beside it.
 - Extraction is capped at 10 GiB and 100,000 members. A package over either limit is refused with a `LiftParseError`, as is one whose member paths escape the extraction directory.
 
-### Writing a package
+### Writing a package {#writing-a-package}
 
 `Lexicon.save_zip("out.zip", wrap_folder="MyDict")` packages the `.lift`, its `.lift-ranges`, and every other file in the source folder (media, `WritingSystems/`, `consent/`, ...) into a zip.
 
@@ -30,7 +30,7 @@ LIFT is usually moved around as a single `.zip`; FieldWorks and The Combine both
 
 The `.lift` and `.lift-ranges` keep their byte-fidelity inside the package; the zip container itself is not byte-reproducible.
 
-## Validate the output as a conformance gate
+## Validate the output as a conformance gate {#validate-the-output-as-a-conformance-gate}
 
 Point `sil-lift validate` at a `.lift` file. It runs RELAX NG over both the `.lift` and its `.lift-ranges` companion, plus semantic checks the grammar can't express:
 
@@ -52,7 +52,7 @@ sil-lift validate export.lift --strict --no-check-media --format json
 - `--allow CODE[,CODE...]` (repeatable) keeps a tolerated code, such as FLEx's `uri-not-rfc`, from failing the run. Its findings are printed but not counted.
 - `--require-ids` additionally errors on entries missing a `guid` or senses missing an `id`, which is useful when a later re-import must update rather than duplicate.
 
-### Guarding against silent data loss
+### Guarding against silent data loss {#guarding-against-silent-data-loss}
 
 Silent data loss is the failure mode that makes flat CSV export lossy. Guard against it by asserting counts with `stats --format json` against your source model:
 
@@ -62,7 +62,7 @@ sil-lift stats export.lift --format json
 
 It reports `entries`, `senses`, `examples`, `media_refs`, `languages`, and per-name `traits` counts.
 
-### Running the gate without a Python toolchain
+### Running the gate without a Python toolchain {#running-the-gate-without-a-python-toolchain}
 
 A TypeScript or C# project's CI can run the same check without installing Python, via the bundled GitHub Action:
 
@@ -83,7 +83,7 @@ docker build -t sil-lift .
 docker run --rm -v "$PWD:/work" -w /work sil-lift validate export.lift --strict
 ```
 
-## The `.lift-ranges` companion
+## The `.lift-ranges` companion {#the-lift-ranges-companion}
 
 Controlled vocabularies (parts of speech, semantic domains, and any other trait-keyed value set) live in a sibling `.lift-ranges` file, referenced from the `<header>`:
 
@@ -124,7 +124,7 @@ Those comparisons are NFC-normalized, so an id and the value or `parent` referri
 
 If you build the export in Python, `Lexicon.add_ranges_file()`, `RangesFile.add_range()`, and `Range.add_element()` construct the companion and add the header references for you; `open_writer(..., ranges=...)` does the same on the streaming path.
 
-## Text and multitext
+## Text and multitext {#text-and-multitext}
 
 Every human-language string in LIFT is a *multitext*: one `<form>` per writing system, each wrapping a `<text>`:
 

@@ -1,4 +1,4 @@
-# The command line (cli)
+# The command line (cli) {#the-command-line-cli}
 
 Installing the package (`pip install sil-lift`) also installs the `sil-lift` command.
 
@@ -20,7 +20,7 @@ sil-lift export PATH [-o OUT] [--langs L] [--tsv]
     one row per leaf sense (subsenses flattened) to CSV/TSV (streaming)
 ```
 
-## validate
+## validate {#validate}
 
 `validate` prints one line per finding, then a summary. `--format json` gives the same findings as one JSON object:
 
@@ -77,7 +77,7 @@ Passing `-` as the path reads the document from stdin. A piped document has no f
 
     `validate`'s exit codes and `--format json` schema are a supported automation interface: both are covered by tests and change only under SemVer.
 
-## stats
+## stats {#stats}
 
 ```
 $ sil-lift stats sango.lift
@@ -88,11 +88,11 @@ senses:    4541
 
 `stats` likewise takes `--format json`, emitting the counts as a single JSON object.
 
-## sort
+## sort {#sort}
 
 `sort` rewrites only the `.lift` file; companion `.lift-ranges` files are left untouched (sort those separately with the [`RangesFile` API](folder-media.md#ranges)).
 
-## export
+## export {#export}
 
 `export` writes one row per leaf sense. `--langs` picks which languages get `gloss_` and `definition_` columns; by default they are detected from the document.
 
@@ -100,18 +100,18 @@ senses:    4541
 $ sil-lift export dictionary.lift --langs en,id -o dictionary.csv
 ```
 
-## Zipped packages
+## Zipped packages {#zipped-packages}
 
 `validate`, `stats`, `check-media`, and `export` also accept a zipped (`.zip`) LIFT package. Its files can sit at the archive root or inside one top-level folder. Whatever a command extracts goes to a temporary directory and is discarded when the command finishes.
 
 - The streaming commands `stats` and `export` extract only the `.lift` itself, so they stay cheap on media-heavy packages.
 - `validate` and `check-media` need the whole folder and extract all of it.
 
-## Output encoding
+## Output encoding {#output-encoding}
 
 All output is UTF-8, on every platform and whether it goes to a console, a pipe, or a `>` redirect. It is never the locale encoding (cp1252 on Windows, ASCII under a C/POSIX locale), which cannot represent LIFT content. `sil-lift export dictionary.lift > dictionary.csv` therefore writes exactly the bytes `-o dictionary.csv` writes, CRLF row terminators included.
 
-## Exit codes
+## Exit codes {#exit-codes}
 
 - `0`: success. Warnings do not fail the run unless `--strict`.
 - `1`: findings. A validation error, missing or misspelled media, or a warning under `--strict` exits 1, unless its code was given to `--allow`.

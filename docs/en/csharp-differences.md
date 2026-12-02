@@ -1,4 +1,4 @@
-# Differences from the C# libraries
+# Differences from the C# libraries {#differences-from-the-c-libraries}
 
 sil-lift is loosely analogous to SIL's C# LIFT tooling, chiefly two parts of [libpalaso](https://github.com/sillsdev/libpalaso):
 
@@ -7,7 +7,7 @@ sil-lift is loosely analogous to SIL's C# LIFT tooling, chiefly two parts of [li
 
 sil-lift is a fresh implementation, not a port. This page summarizes where behavior deliberately differs.
 
-## Scope
+## Scope {#scope}
 
 | Capability         | C# libraries                       | sil-lift                                                   |
 | ------------------ | ---------------------------------- | ---------------------------------------------------------- |
@@ -16,7 +16,7 @@ sil-lift is a fresh implementation, not a port. This page summarizes where behav
 | Validation         | RELAX NG only (`Validator`)        | RELAX NG + ranges schema + semantic checks                 |
 | Streaming          | internal entry-granularity parsing | public `open_reader` / `open_writer` API                   |
 
-## API shape
+## API shape {#api-shape}
 
 `SIL.Lift`'s parser is callback-driven (`ILexiconMerger`): it pushes parse events at a consumer. sil-lift instead returns a plain object graph (typed dataclasses for every LIFT element) because Python scripters want objects, not callbacks.
 
@@ -24,7 +24,7 @@ sil-lift is a fresh implementation, not a port. This page summarizes where behav
 
 The streaming API yields the _same_ `Entry` type, so there is no second, pared-down model to learn.
 
-## Round-trip fidelity
+## Round-trip fidelity {#round-trip-fidelity}
 
 The strongest deliberate difference. Saving with `SIL.Lift` re-serializes the whole document. sil-lift guarantees:
 
@@ -33,7 +33,7 @@ The strongest deliberate difference. Saving with `SIL.Lift` re-serializes the wh
 
 See [Fidelity guarantees](fidelity.md).
 
-## Validation
+## Validation {#validation}
 
 The C# `Validator` runs one RELAX NG pass and reports the first errors as strings. sil-lift reports a structured `Problem` stream, each carrying the file, entry, and line it concerns. Its schema layer knowingly diverges in three places:
 
@@ -43,7 +43,7 @@ The C# `Validator` runs one RELAX NG pass and reports the first errors as string
 
 When sil-lift validates a `.lift`, it also validates the `.lift-ranges` companions against a schema for standalone ranges documents, vendored from `lift-standard`. The C# `Validator` does not check `.lift-ranges` files.
 
-## Canonical sorting
+## Canonical sorting {#canonical-sorting}
 
 `Lexicon.sort()` mirrors `LiftSorter`'s core rules (entries by case-insensitive guid; ranges and range-elements by id; header field definitions by tag; senses kept in file order; whitespace inside `<text>` never touched), with three differences:
 
@@ -53,7 +53,7 @@ When sil-lift validates a `.lift`, it also validates the `.lift-ranges` companio
 
 The spec repo's `canonicalizeLift.xsl` is not used at all: it collapses whitespace inside lexical text (destructive) and its generated ids differ on every run.
 
-## Not carried over
+## Not carried over {#not-carried-over}
 
 - WeSay-specific conveniences (dashboard/config handling around LIFT files).
 - `SynchronicMerger` (LIFT update-file merging): the byte-chunking idea lives on in the fidelity layer, the merging does not.
