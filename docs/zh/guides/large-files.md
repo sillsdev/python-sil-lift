@@ -2,7 +2,7 @@
 
 `load()` 会构建整个对象图。对于大小达数百MB的词典，流式API会在有限的内存中逐条处理词条。它返回相同的 `Entry` 类型，因此针对一种模式编写的代码在另一种模式下也能正常运行。
 
-## 阅读
+## 读取
 
 ```python
 import sil_lift
@@ -13,7 +13,7 @@ with sil_lift.open_reader("big.lift") as reader:
         ...
 ```
 
-## 写作
+## 写入
 
 ```python
 with sil_lift.open_reader("big.lift") as reader, sil_lift.open_writer(
