@@ -20,7 +20,7 @@ sil-lift export PATH [-o OUT] [--langs L] [--tsv]
     one row per leaf sense (subsenses flattened) to CSV/TSV (streaming)
 ```
 
-## validate {#validate}
+## `validate` {#validate}
 
 `validate` prints one line per finding, then a summary. `--format json` gives the same findings as one JSON object:
 
@@ -77,7 +77,7 @@ Passing `-` as the path reads the document from stdin. A piped document has no f
 
     `validate`'s exit codes and `--format json` schema are a supported automation interface: both are covered by tests and change only under SemVer.
 
-## stats {#stats}
+## `stats` {#stats}
 
 ```
 $ sil-lift stats sango.lift
@@ -88,11 +88,11 @@ senses:    4541
 
 `stats` likewise takes `--format json`, emitting the counts as a single JSON object.
 
-## sort {#sort}
+## `sort` {#sort}
 
 `sort` rewrites only the `.lift` file; companion `.lift-ranges` files are left untouched (sort those separately with the [`RangesFile` API](folder-media.md#ranges)).
 
-## export {#export}
+## `export` {#export}
 
 `export` writes one row per leaf sense. `--langs` picks which languages get `gloss_` and `definition_` columns; by default they are detected from the document.
 
