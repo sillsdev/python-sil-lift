@@ -9,12 +9,12 @@ sil-lift est une nouvelle implémentation, et non un portage. Cette page résume
 
 ## Champ d'application
 
-| Capacité             | Bibliothèques C#                                     | sil-lift                                                                                                   |
-| -------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Versions de LIFT     | 0,10–0,13 (migration intégrée)    | **0.13 uniquement** ; les versions antérieures sont rejetées et génèrent une erreur claire |
-| Migration de version | `Migrator` (chaîne XSLT)          | aucun ; utilisez les fichiers XSLT du répertoire « lift-standard » pour les mises à jour ponctuelles       |
-| Validation           | RELAX NG uniquement (`Validator`) | RELAX NG + vérifications du schéma et de la sémantique                                                     |
-| Streaming            | analyse syntaxique interne à granularité d'entrée    | API publique `open_reader` / `open_writer`                                                                 |
+| Capacité             | Bibliothèques C#                                                                  | sil-lift                                                                                                   |
+| -------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Versions de LIFT     | 0.10–0.13 (migration intégrée) | **0.13 uniquement** ; les versions antérieures sont rejetées et génèrent une erreur claire |
+| Migration de version | `Migrator` (chaîne XSLT)                                       | aucun ; utilisez les fichiers XSLT du répertoire « lift-standard » pour les mises à jour ponctuelles       |
+| Validation           | RELAX NG uniquement (`Validator`)                              | RELAX NG + vérifications du schéma et de la sémantique                                                     |
+| Streaming            | analyse syntaxique interne à granularité d'entrée                                 | API publique `open_reader` / `open_writer`                                                                 |
 
 ## Forme de l'API
 
@@ -31,7 +31,7 @@ La différence la plus marquée et la plus délibérée. L'enregistrement avec `
 - un document inchangé est enregistré **avec une taille en octets identique**, et
 - Les entrées inchangées conservent exactement les octets de leur source, même lorsque d'autres entrées sont modifiées : le découpage en blocs d'octets par entrée est appliqué automatiquement.
 
-Consultez les [garanties de fidélité](fidelity.md).
+Consultez les [Garanties de fidélité](fidelity.md).
 
 ## Validation
 
@@ -39,7 +39,7 @@ Le `Validator` C# effectue un passage RELAX NG et renvoie les premières erreurs
 
 - **Les URI non valides constituent des avertissements, et non des erreurs.** Le moteur RELAX NG de C# n'a jamais imposé le type de données `anyURI` ; c'est pourquoi FieldWorks (FLEx) insère depuis des années des liens `file://C:/...` dans des lexiques réels. Le rejet de ces fichiers entraînerait le marquage de pratiquement toutes les exportations FLEx.
 - **Les règles Schematron sont appliquées** (sous forme de vérifications sémantiques) : les langages de formulaire en double et les co-contraintes similaires dans la grammaire LIFT étaient ignorés sans avertissement par la validation C#.
-- **Les comparaisons d'identifiants de plage sont normalisées selon la norme Unicode** (NFC), car les exportations FLEx mélangent des identifiants NFC et NFD. Les références qui ne sont résolues qu'après normalisation sont signalées sous forme d'avertissements de type « `normalization-mismatch` », une vérification qui n'a pas d'équivalent en C#. Voir [les résultats de FieldWorks (FLEx) en conditions réelles](guides/validate.md#real-world-fieldworks-flex-output).
+- **Les comparaisons d'identifiants de plage sont normalisées selon la norme Unicode** (NFC), car les exportations FLEx mélangent des identifiants NFC et NFD. Les références qui ne sont résolues qu'après normalisation sont signalées sous forme d'avertissements de type `normalization-mismatch`, une vérification qui n'a pas d'équivalent en C#. Voir [les résultats de FieldWorks (FLEx) en conditions réelles](guides/validate.md#real-world-fieldworks-flex-output).
 
 Lorsque sil-lift valide un fichier `.lift`, il valide également les fichiers compagnons `.lift-ranges` par rapport à un schéma destiné aux documents de plages autonomes, fourni par `lift-standard`. Le `Validator` de C# ne vérifie pas les fichiers `.lift-ranges`.
 
