@@ -13,7 +13,7 @@ with sil_lift.open_reader("big.lift") as reader:
         ...
 ```
 
-## Письмо
+## Запись
 
 ```python
 with sil_lift.open_reader("big.lift") as reader, sil_lift.open_writer(
