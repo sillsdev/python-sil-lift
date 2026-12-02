@@ -14,7 +14,7 @@ sil-lift 是一个全新的实现，而非移植版本。本页总结了行为�
 | LIFT 版本 | 0.10–0.13（内置迁移功能） | **仅限 0.13 版**；旧版本将被明确拒绝 |
 | 版本迁移    | `Migrator`（XSLT 链）                                | 无；对于一次性升级，请使用 lift-standard 中的 XSLT 文件  |
 | 验证      | 仅限 RELAX NG（`Validator`）                          | RELAX NG + 范围模式 + 语义检查                  |
-| 流媒体     | 内部条目级别的解析                                         | 公共 `open_reader` / `open_writer` API    |
+| 流式处理    | 内部条目级别的解析                                         | 公共 `open_reader` / `open_writer` API    |
 
 ## API 结构
 
@@ -22,7 +22,7 @@ sil-lift 是一个全新的实现，而非移植版本。本页总结了行为�
 
 `SIL.DictionaryServices` 确实在 `SIL.Lift` 之上构建了一个 `LexEntry`/`LexSense` 对象模型，但这只是一个应用程序模型：它仅表示这些应用程序所使用的结构。因此，通过它进行重新序列化无法像 sil-lift 的 LIFT 残余处理和字节保真度那样保留模型外的内容（见下文）。
 
-流式处理 API 返回的是_相同的_ `Entry` 类型，因此无需学习第二个精简版模型。
+流式处理 API 返回的是 _相同的_ `Entry` 类型，因此无需学习第二个精简版模型。
 
 ## 往返保真度
 
@@ -39,7 +39,7 @@ C# 的 `Validator` 会执行一次 RELAX NG 验证，并将首次检测到的错
 
 - **无效的 URI 属于警告，而非错误。** C# RELAX NG 引擎从未强制执行 `anyURI` 数据类型，因此 FieldWorks (FLEx) 多年来一直将 `file://C:/...` 格式的 href 写入实际词汇表中。如果拒绝这些文件，几乎所有 FLEx 导出文件都会被标记。
 - **Schematron 规则已强制执行**（作为语义检查）：LIFT 语法中重复的表单语言和类似的协同约束会被 C# 验证功能无提示地忽略。
-- **范围 ID 的比较采用 Unicode 规范化形式**（NFC），因为 FLEx 的导出文件中同时包含 NFC 和 NFD 格式的 ID。只有在规范化后才能解析的引用会被报告为 `normalization-mismatch` 警告，这是一项在 C# 中没有对应检查的验证。参见 [Real-world FieldWorks (FLEx) 输出结果](guides/validate.md#real-world-fieldworks-flex-output)。
+- **范围 ID 的比较采用 Unicode 规范化形式**（NFC），因为 FLEx 的导出文件中同时包含 NFC 和 NFD 格式的 ID。只有在规范化后才能解析的引用会被报告为 `normalization-mismatch` 警告，这是一项在 C# 中没有对应检查的验证。参见 [FieldWorks（FLEx）的实际应用输出](guides/validate.md#real-world-fieldworks-flex-output)。
 
 当 sil-lift 验证一个 `.lift` 时，它还会根据来自 `lift-standard` 的独立范围文档模式，对 `.lift-ranges` 伴生文件进行验证。 C# 的 `Validator` 不会检查 `.lift-ranges` 文件。
 
@@ -53,7 +53,7 @@ C# 的 `Validator` 会执行一次 RELAX NG 验证，并将首次检测到的错
 
 规范代码库中的 `canonicalizeLift.xsl` 完全未被使用：它会压缩词法文本中的空白（破坏性操作），且每次运行生成的 ID 都不相同。
 
-## 未结转
+## 未沿用的功能
 
 - WeSay 特有的便捷功能（围绕 LIFT 文件的仪表盘/配置管理）。
 - `SynchronicMerger`（LIFT 更新文件合并）：字节分块的理念在保真层中得以延续，但合并操作已不复存在。
