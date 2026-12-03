@@ -20,7 +20,7 @@ sil-lift export PATH [-o OUT] [--langs L] [--tsv]
     una fila por sentido de hoja (subsentidos aplanados) a CSV/TSV (en streaming)
 ```
 
-## validar
+## validate
 
 `validate` muestra una línea por cada resultado y, a continuación, un resumen. `--format json` ofrece los mismos resultados que un objeto JSON:
 
@@ -77,7 +77,7 @@ Si se pasa `-` como ruta, el documento se lee desde la entrada estándar (stdin)
 
     Los códigos de salida de `validate` y el esquema de `--format json` constituyen una interfaz de automatización compatible: ambos están cubiertos por pruebas y solo cambian según las normas de SemVer.
 
-## estadísticas
+## stats
 
 ```
 $ sil-lift stats sango.lift
@@ -88,11 +88,11 @@ detecciones:    4541
 
 `stats` también admite la opción `--format json`, con lo que muestra los recuentos en forma de un único objeto JSON.
 
-## ordenar
+## sort
 
 `sort` solo reescribe el archivo `.lift`; los archivos `.lift-ranges` asociados no se modifican (ordénalos por separado con la [API `RangesFile`](folder-media.md#ranges)).
 
-## exportar
+## export
 
 `export` escribe una fila por cada sentido de hoja. `--langs` determina qué idiomas incluyen las columnas `gloss_` y `definition_`; por defecto, se detectan a partir del documento.
 
