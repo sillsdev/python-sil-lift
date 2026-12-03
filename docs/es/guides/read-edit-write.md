@@ -29,17 +29,17 @@ list(entry.lexical_unit.keys())         # ["haw", "en"]
 
 El `Text` está estructurado (una lista ordenada de fragmentos `str` y `Span`) porque `<text>` puede contener marcado anidado `<span>`. `str(text)` convierte el contenido en texto sin formato; los fragmentos conservan el marcado para facilitar la conversión de ida y vuelta.
 
-La tabla muestra un valor por idioma. En su interior, `forms` contiene todos los `<form>` en el orden en que aparecen en el archivo. Un documento válido según el esquema tiene, como máximo, un formulario por idioma, pero en los archivos reales a veces se repite uno.
+La tabla muestra un valor por idioma. En su interior, `forms` contiene todos los `<form>` en el orden en que aparecen en el archivo. Un documento válido según el esquema tiene, como máximo, una forma por idioma, pero en los archivos reales a veces se repite uno.
 
-Dado que la correspondencia se organiza por idiomas, `len()` cuenta los idiomas en lugar de los formularios, y las vistas `keys()`, `values()` e `items()` muestran cada idioma una sola vez. Ambos mutadores actúan además sobre todo el lenguaje: `del entry.lexical_unit["en"]` elimina todas las formas en inglés, y al asignar un valor a `"en"` queda exactamente una.
+Dado que la correspondencia se organiza por idiomas, `len()` cuenta los idiomas en lugar de las formas, y las vistas `keys()`, `values()` e `items()` muestran cada idioma una sola vez. Ambos mutadores actúan además sobre todo el lenguaje: `del entry.lexical_unit["en"]` elimina todas las formas en inglés, y al asignar un valor a `"en"` queda exactamente una.
 
-En el caso de un idioma repetido, `entry.lexical_unit["en"]`, `get()`, `values()` e `items()` devuelven su primera forma, y [`validate`](validate.md#problem-codes) muestra el error `duplicate-form-lang` hasta que se le asigne ese idioma.
+En el caso de un idioma repetido, `entry.lexical_unit["en"]`, `get()`, `values()` e `items()` devuelven su primera forma, y [`validate`](validate.md#problem-codes) muestra el `duplicate-form-lang` hasta que se le asigne ese idioma.
 
-No es posible crear un formulario que no contenga ningún atributo `lang` mediante la asignación. Se notifica como `form-missing-lang` y se elimina cuando su nodo se vuelve a serializar.
+No es posible crear una forma que no contenga ningún atributo `lang` mediante la asignación. Se notifica como `form-missing-lang` y se elimina cuando su nodo se vuelve a serializar.
 
 ### Significados y glosas
 
-En LIFT, los glosas tienen forma de _forma_ (cada `<gloss>` tiene su propio lenguaje), por lo que un sentido tiene `glosses: list[Form]`, además de funciones auxiliares:
+En LIFT, las glosas tienen _estructura de forma_ (cada `<gloss>` lleva su propio idioma), por lo que un sentido tiene `glosses: list[Form]`, además de funciones auxiliares:
 
 ```python
 sense = entry.senses[0]       # solo el nivel superior
@@ -50,14 +50,14 @@ entry.gloss_langs()           # {"en", "id"}, incluidos los subsignificados
 
 Recurre a `all_senses()` siempre que una pregunta se refiera a toda la entrada: contar acepciones, recopilar idiomas o buscar archivos multimedia. `entry.senses` proporciona el nivel superior, que es lo que te interesa únicamente cuando el propio anidamiento es relevante.
 
-## Ahorro
+## Guardar
 
 ```python
 lex.save()                    # volver al lugar desde donde se cargó
 lex.save("elsewhere.lift")
 ```
 
-Las entradas que no hayas modificado se vuelven a escribir **con los mismos bytes**; un documento que no hayas modificado en absoluto es idéntico, byte a byte, desde el primer byte hasta el último. Consulta [las garantías de Fidelity](../fidelity.md) para conocer los términos exactos del contrato.
+Las entradas que no hayas modificado se vuelven a escribir **con los mismos bytes**; un documento que no hayas modificado en absoluto es idéntico, byte a byte, desde el primer byte hasta el último. Consulta [Garantías de fidelidad](../fidelity.md) para conocer los términos exactos del contrato.
 
 ### Marcas de tiempo
 
@@ -68,7 +68,7 @@ Las entradas que has modificado se publican con una nueva `dateModified` (y una 
 
 Consulta [Marcas de tiempo generadas](../fidelity.md#generated-timestamps) para ver el resto de las reglas.
 
-### Omitir una partida guardada que no cambia nada
+### Omitir un guardado que no cambia nada
 
 Para omitir un guardado que no supondría ningún cambio, protégelo con `lex.changes()`:
 
@@ -79,7 +79,7 @@ if lex.changes():
 
 Devuelve `False` únicamente cuando `save()` reproduciría los bytes de origen, incluyendo las entradas, el encabezado, el elemento raíz y todos los elementos `.lift-ranges` asociados. Si se omite la escritura, no se modifica la fecha de modificación del archivo y se evita que aparezca una diferencia errónea.
 
-El cheque es barato. Se detiene ante la primera diferencia, por lo que, con un léxico editado, no supone prácticamente ningún coste. Para demostrar que un léxico no ha sufrido cambios, es necesario serializarlo íntegramente, pero eso sigue costando menos que el proceso de guardado que se omite.
+La comprobación es barata. Se detiene ante la primera diferencia, por lo que, con un léxico editado, no supone prácticamente ningún coste. Para demostrar que un léxico no ha sufrido cambios, es necesario serializarlo íntegramente, pero eso sigue costando menos que el proceso de guardado que se omite.
 
 Compara el contenido, no el destino, así que asegúrate de que solo se guarde en el mismo lugar. `lex.save("elsewhere.lift")` guarda el documento y sus archivos asociados en la nueva ruta incluso cuando `changes()` es `False`, por lo que, si se protege esta operación, se omitiría esa copia.
 
