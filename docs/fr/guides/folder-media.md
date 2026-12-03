@@ -2,7 +2,7 @@
 
 Un lexique LIFT est généralement un _dossier_ : le fichier `.lift`, un ou plusieurs fichiers associés `.lift-ranges` (fichiers « sidecar ») et des fichiers multimédias situés dans les dossiers `audio/` et `pictures/`.
 
-## Gammes
+## Plages
 
 ```python
 lex = sil_lift.load("dictionary.lift")      # compagnons suivis automatiquement
@@ -26,7 +26,7 @@ ranges.save()
 Plusieurs candidats sont testés, et chaque fichier distinct parmi ceux-ci est chargé.
 
 - Un en-tête `range/@href` pointant vers un fichier existant est utilisé tel quel.
-- Un lien `href` qui ne renvoie rien utilise par défaut son nom de base suivi de `.lift`. FieldWorks génère des chemins absolus « dangling » de type `file://C:/...` à partir de la machine d'exportation, et c'est grâce à cette solution de secours qu'ils fonctionnent en local.
+- Un lien `href` qui ne renvoie se rabat sur son nom de base, cherché à côté du `.lift`. FieldWorks génère des chemins absolus `file://C:/...` qui ne pointent vers rien à partir de la machine d'exportation, et c'est grâce à cette solution de secours qu'ils fonctionnent en local.
 - L'élément frère conventionnel `<name>.lift-ranges` est pris en compte même si aucun élément ne le référence.
 
 Les noms qui ne diffèrent que par la casse ou la normalisation Unicode sont toujours considérés comme identiques (`Dict.LIFT` trouve `Dict.lift-ranges`), sauf si plusieurs fichiers correspondent à un même nom : dans ce cas, aucun d'entre eux n'est chargé et une erreur [`ambiguous-ranges-file`](validate.md#problem-codes) est signalée.
