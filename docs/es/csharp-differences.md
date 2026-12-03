@@ -31,7 +31,7 @@ La diferencia más marcada y deliberada. Al guardar con `SIL.Lift`, se vuelve a 
 - un documento que no ha sufrido modificaciones se guarda **con los mismos bytes**, y
 - Las entradas que no se modifican conservan exactamente los mismos bytes de origen, incluso cuando cambian otras entradas: se aplica automáticamente la división en bloques de bytes por entrada.
 
-Consulta [las garantías de Fidelity](fidelity.md).
+Consulta [Garantías de fidelidad](fidelity.md).
 
 ## Validación
 
