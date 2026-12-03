@@ -2,7 +2,7 @@
 
 Una tarea habitual de mantenimiento: armonizar la ortografía de todas las entradas en inglés de un léxico (del inglés británico al americano, o viceversa) sin alterar el resto del archivo. En este ejemplo se muestra paso a paso un script que carga, edita, valida y guarda, y en el que se puede ver cómo funcionan conjuntamente la API de edición y la garantía de fidelidad.
 
-## El guión
+## El script
 
 ```python
 import sys
@@ -51,7 +51,7 @@ Algunas cosas que conviene destacar:
 
 ## Ejecutarlo
 
-Compáralo con un léxico reducido que contenga una glosa y una glosa de subsignificado que, en ambos casos, indiquen «color»:
+Compáralo con un léxico reducido que contenga una glosa y una glosa de subsignificado que, en ambos casos, indiquen «colour»:
 
 ```
 se han editado 2 glosas en 1 entrada
@@ -61,7 +61,7 @@ se han editado 2 glosas en 1 entrada
 
 La garantía se aplica por cada _entrada_: una entrada cuyo modelo no haya cambiado se devuelve **identica en todos los bytes** a como se leyó, y solo se vuelven a serializar las entradas en las que realmente se ha realizado algún cambio. En la ejecución anterior, se editaron las glosas de una entrada; el resto de entradas del archivo conservaron sus bytes exactos. Por lo tanto, al editar una entrada en un léxico de 50 000 entradas, se genera un archivo «diff» que afecta a una sola entrada, y no un archivo reformateado.
 
-Ten en cuenta el nivel de detalle: al editar cualquier parte de una entrada, se vuelve a generar el número de serie de toda la entrada, incluidas las acepciones relacionadas que no se hayan modificado. Consulta [las garantías de Fidelity](../fidelity.md) para conocer los términos exactos del contrato.
+Ten en cuenta el nivel de detalle: al editar cualquier parte de una entrada, se vuelve a generar el número de serie de toda la entrada, incluidas las acepciones relacionadas que no se hayan modificado. Consulta [Garantías de fidelidad](../fidelity.md) para conocer los términos exactos del contrato.
 
 ## Más allá de las glosas
 
