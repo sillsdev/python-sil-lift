@@ -51,7 +51,7 @@ Algumas coisas que vale a pena referir:
 
 ## Executá-lo
 
-Execute a pesquisa com um pequeno léxico que contenha uma definição e uma definição de sub-significado que, ambas, indiquem «cor»:
+Execute a pesquisa com um pequeno léxico que contenha uma definição e uma definição de sub-significado que, ambas, indiquem «colour»:
 
 ```
 editou 2 glossários em 1 entrada(s)
@@ -61,7 +61,7 @@ editou 2 glossários em 1 entrada(s)
 
 A garantia aplica-se a cada _entrada_: uma entrada cujo modelo não tenha sido alterado é devolvida **identicamente em termos de bytes** à forma como foi lida, e apenas as entradas em que se interveio efetivamente são resserializadas. Na execução acima, foram editadas as anotações de uma entrada; todas as outras entradas do ficheiro mantiveram os seus bytes exatos. A edição de uma definição num léxico com 50 000 entradas resulta, portanto, num ficheiro «diff» que afeta apenas uma entrada, e não num ficheiro reformatado.
 
-Repare na granularidade: a edição de qualquer parte de uma entrada faz com que toda a entrada seja novamente serializada, incluindo os significados associados que não foram alterados. Consulte [Garantias da Fidelity](../fidelity.md) para conhecer o contrato na íntegra.
+Repare na granularidade: a edição de qualquer parte de uma entrada faz com que toda a entrada seja novamente serializada, incluindo os significados associados que não foram alterados. Consulte [Garantias de fidelidade](../fidelity.md) para conhecer o contrato na íntegra.
 
 ## Para além das glosas
 
