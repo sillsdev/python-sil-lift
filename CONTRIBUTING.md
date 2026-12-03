@@ -87,27 +87,25 @@ mkdocs build --strict      # the docs test: broken links/nav fail the build
 
 ### Merging a Crowdin translation PR
 
-Crowdin's Markdown export strips indentation: nested list items drop from 4
-spaces to 2 or 0 (Python-Markdown then flattens the sub-list into its parent),
-and the `options:` block under the API reference's `:::` directive loses its
-indent. Crowdin has no file setting for this (its staff point to a Store app,
-the Custom Post-Export Processor), so restore it on the PR branch before
-merging:
+Crowdin's Markdown export writes nested list items with 2 spaces, but
+Python-Markdown needs 4, so sub-lists get flattened into their parent. Crowdin
+has no file setting for this (staff point to a Store app, the Custom
+Post-Export Processor), so restore the indent on the PR branch before merging:
 
 ```
 git fetch origin && git checkout crowdin_main && git pull
-python scripts/restore_crowdin_indent.py          # --check to preview
+python scripts/restore_crowdin_indent.py
 mkdocs build --strict
-git commit -am "Restore Markdown indentation in translations"
+git commit -am "Restore nested list indentation in translations"
 git push
 ```
 
-The script compares each `docs/<lang>/**/*.md` with its `docs/en/` source
-line by line and restores the English indentation on nested list items and on
-untranslated indented lines. It skips (and exits 1 for) any file whose line
-count differs from English; those need a manual look. It only changes leading
-whitespace, so it is safe to re-run. Crowdin rewrites the files on its next
-sync, so the commit is needed on every translation PR.
+Crowdin rewrites the files on its next sync, so repeat this on every
+translation PR. The script treats any list item indented exactly 2 spaces
+(outside code fences) as a flattened sub-item, so in `docs/en/` nest lists one
+level only (sub-bullets are fine, sub-sub-bullets are not) and keep nested
+items at 4 spaces. Keep directive options (such as mkdocstrings') in
+`mkdocs.yml`, not indented under the directive, since Crowdin strips that too.
 
 ## Fidelity contract
 
