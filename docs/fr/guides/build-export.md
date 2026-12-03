@@ -6,7 +6,7 @@ Si vous exportez les données d'une autre application au format LIFT (tâche dé
 - enregistre les vocabulaires contrôlés dans un fichier compagnon `.lift-ranges` ;
 - valide et enregistre.
 
-## Le scénario
+## Le script
 
 ```python
 from pathlib import Path
