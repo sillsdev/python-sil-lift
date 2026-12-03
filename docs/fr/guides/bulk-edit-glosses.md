@@ -2,7 +2,7 @@
 
 Une tâche de maintenance courante : harmoniser l'orthographe de toutes les entrées en anglais d'un lexique (anglais britannique → anglais américain, ou inversement) sans modifier aucun autre élément du fichier. Cet exemple présente un script qui charge, modifie, valide et enregistre des données, illustrant ainsi le fonctionnement conjoint de l'API d'édition et de la garantie de fidélité.
 
-## Le scénario
+## Le script
 
 ```python
 import sys
@@ -51,7 +51,7 @@ Quelques points à retenir :
 
 ## L'exécuter
 
-Effectuez une recherche dans un petit lexique contenant un terme et une explication de sens secondaire qui indiquent tous deux « couleur » :
+Effectuez une recherche dans un petit lexique contenant un terme et une explication de sens secondaire qui indiquent tous deux « colour » :
 
 ```
 modification de 2 termes dans 1 entrée
@@ -61,9 +61,9 @@ modification de 2 termes dans 1 entrée
 
 La garantie s'applique à chaque _entrée_ : une entrée dont le modèle n'a pas changé est restituée **à l'identique, octet par octet** par rapport à sa forme d'origine, et seules les entrées que vous avez réellement modifiées sont à nouveau sérialisées. Dans la série ci-dessus, les gloses d'une entrée ont été modifiées ; toutes les autres entrées du fichier ont conservé exactement les mêmes octets. La modification d'un terme dans un lexique de 50 000 entrées génère donc un fichier « diff » ne concernant qu'une seule entrée, et non un fichier reformaté.
 
-Notez le niveau de détail : la modification d'une partie quelconque d'une entrée entraîne la resérialisation de l'intégralité de cette entrée, y compris ses sens apparentés qui n'ont pas été modifiés. Pour consulter le contrat dans son intégralité, voir [Garanties Fidelity](../fidelity.md).
+Notez le niveau de détail : la modification d'une partie quelconque d'une entrée entraîne la resérialisation de l'intégralité de cette entrée, y compris ses sens apparentés qui n'ont pas été modifiés. Pour consulter le contrat dans son intégralité, voir [Garanties de fidélité](../fidelity.md).
 
-## Au-delà des apparences
+## Au-delà des gloses
 
 Cette approche s'applique également aux autres champs multilingues. Les gloses sont une liste de `Form`, mais les définitions et la plupart des autres champs multilingues sont des mappages `Multitext` indexés par langue ; une modification correspond donc à une simple affectation :
 
