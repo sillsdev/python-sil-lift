@@ -6,7 +6,7 @@ Si estás exportando los datos de otra aplicación en formato LIFT (la tarea que
 - escribe los vocabularios controlados en un archivo complementario `.lift-ranges`;
 - valida y guarda.
 
-## El guión
+## El script
 
 ```python
 from pathlib import Path
@@ -164,7 +164,7 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 
 - Los campos multitexto (`lexical_unit`, `definition`, la etiqueta de un `URLRef`, el contenido de un `Field`) asocian los códigos de idioma al texto, por lo que las cadenas de texto de cada idioma del modelo de origen se transfieren de forma unívoca.
 - `Lexicon.add_ranges_file(ranges, href=...)` añade el complemento y escribe automáticamente las referencias de encabezado `<range href>`, de modo que los valores `Noun` y `1.6.1.2` de la entrada se resuelven en función de los rangos que hayas definido.
-- Un `URLRef` es un atributo `href` junto con un texto múltiple opcional (leyenda o etiqueta), que se utiliza tanto para `<media>` (audio) como para `<illustration>` (fotos). La pronunciación aquí sigue la convención de The Combine, que consiste en una forma «en» que se lee `Speaker: <name>`.
+- Un `URLRef` es un atributo `href` junto con un texto múltiple opcional (leyenda o etiqueta), que se utiliza tanto para `<media>` (audio) como para `<illustration>` (fotos). La pronunciación aquí sigue la convención de The Combine, que consiste en una forma `en` que se lee `Speaker: <name>`.
 - Datos específicos de la aplicación que no contengan desplazamientos de ida a casa nativos de LIFT como `<field>` (o `<trait>`): FieldWorks los interpreta como campos personalizados y The Combine los conserva.
 - Asigna a cada entrada un `guid` real y estable (por ejemplo, generado con `uuid.uuid4()`, que se reutilice en todas las exportaciones); así, si se vuelve a importar más adelante, la entrada se actualizará en su lugar en lugar de duplicarse. El comando `sil-lift validate --require-ids` garantiza el cumplimiento de esta norma.
 
