@@ -19,7 +19,7 @@ lex = sil_lift.load("dictionary.lift")
 problems = list(lex.iter_problems())
 ```
 
-Cada `Problem` inclui um `line` (`"error"`/`"warning"`), um `code` fixo e uma `message`, além da parte do endereço que a deteção tiver:
+Cada `Problem` inclui um `level` (`"error"`/`"warning"`), um `code` fixo e uma `message`, além da parte do endereço que a deteção tiver:
 
 - `file`: `None` quando o léxico não tem caminho.
 - `entry_id`: a definir quando o resultado diz respeito a uma única entrada.
@@ -73,7 +73,7 @@ Os três códigos de pastas associadas (`ambiguous-ranges-file`, `dangling-range
 
 `resolve_ranges=False` não afeta `missing-media` nem `media-href-mismatch`: os ficheiros multimédia nunca são resolvidos no modelo, pelo que não há nada que se possa desativar.
 
-### Códigos de meios de comunicação
+### Códigos de multimédia
 
 O sil-lift procura cada ficheiro multimédia no endereço href indicado, bem como nas pastas `audio/` (ficheiros de pronúncia) ou `pictures/` (ilustrações). Essa pasta é uma suposição do próprio sil-lift, não algo que conste no documento, pelo que se adapta a qualquer forma de escrita (com maiúsculas ou minúsculas) e a sua ortografia nunca é indicada.
 
