@@ -33,7 +33,7 @@ O mapeamento apresenta um valor por língua. Por baixo, `forms` contém todos os
 
 Como o mapeamento é indexado por idioma, a função `len()` conta os idiomas em vez dos formulários, e as visualizações `keys()`, `values()` e `items()` listam cada idioma uma única vez. Ambos os mutadores atuam também em toda a língua: `del entry.lexical_unit["en"]` remove todas as formas em inglês, e a atribuição a `"en"` deixa exatamente uma.
 
-No caso de uma língua repetida, `entry.lexical_unit["en"]`, `get()`, `values()` e `items()` apresentam sempre a sua primeira forma, e [`validate`](validate.md#problem-codes) indica o erro `duplicate-form-lang` até que se atribua um valor a essa língua.
+No caso de uma língua repetida, `entry.lexical_unit["en"]`, `get()`, `values()` e `items()` apresentam sempre a sua primeira forma, e [`validate`](validate.md#problem-codes) indica o `duplicate-form-lang` até que se atribua um valor a essa língua.
 
 Não é possível criar, através do mapeamento, um formulário que não inclua qualquer atributo `lang`. É registado como `form-missing-lang` e é eliminado quando o seu nó é novamente serializado.
 
@@ -50,14 +50,14 @@ entry.gloss_langs()           # {"en", "id"}, incluindo os sub-sentidos
 
 Recorra à função `all_senses()` sempre que uma questão diga respeito à entrada na sua totalidade: contar significados, recolher línguas, encontrar meios de comunicação. `entry.senses` fornece o nível superior, que é o que se pretende apenas quando o próprio aninhamento é relevante.
 
-## Poupança
+## Guardar
 
 ```python
 lex.save()                    # de volta ao local de onde foi carregado
 lex.save("elsewhere.lift")
 ```
 
-As entradas que não foram modificadas são gravadas de volta **identicamente, ao nível do byte**; um documento que não tenha sido modificado de todo é idêntico, ao nível do byte, desde o primeiro byte até ao último. Consulte [Garantias da Fidelity](../fidelity.md) para conhecer o contrato na íntegra.
+As entradas que não foram modificadas são gravadas de volta **identicamente, ao nível do byte**; um documento que não tenha sido modificado de todo é idêntico, ao nível do byte, desde o primeiro byte até ao último. Consulte [Garantias de fidelidade](../fidelity.md) para conhecer o contrato na íntegra.
 
 ### Marcações temporais
 
@@ -79,7 +79,7 @@ if lex.changes():
 
 Retorna `False` apenas quando `save()` reproduzir os bytes de origem, abrangendo as entradas, o cabeçalho, o elemento raiz e todos os elementos `.lift-ranges` associados. Se não se efetuar a gravação, a data de modificação do ficheiro permanece inalterada e evita-se um diff espúrio.
 
-O cheque é barato. Pára na primeira diferença, pelo que, num léxico editado, o custo é praticamente nulo. Um léxico inalterado tem de ser serializado na íntegra para comprovar que não sofreu alterações, mas isso ainda assim custa menos do que o processo de gravação que é omitido.
+A verificação é barata. Pára na primeira diferença, pelo que, num léxico editado, o custo é praticamente nulo. Um léxico inalterado tem de ser serializado na íntegra para comprovar que não sofreu alterações, mas isso ainda assim custa menos do que o processo de gravação que é omitido.
 
 Como compara o conteúdo e não o destino, certifique-se de que o arquivo é guardado no mesmo local. `lex.save("elsewhere.lift")` grava o documento e os seus ficheiros associados no novo caminho, mesmo quando `changes()` é `False`; por isso, se se colocasse uma condição de verificação, essa cópia seria ignorada.
 
