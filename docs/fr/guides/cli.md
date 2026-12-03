@@ -20,15 +20,15 @@ sil-lift export PATH [-o OUT] [--langs L] [--tsv]
     une ligne par sens de feuille (sous-sens aplatis) vers CSV/TSV (en continu)
 ```
 
-## valider
+## validate
 
 La commande `validate` affiche une ligne par résultat, puis un résumé. `--format json` donne les mêmes résultats sous la forme d'un objet JSON :
 
 ```
 $ sil-lift validate dictionary.lift
-avertissement [uri-not-rfc] dictionary.lift:6: <range href='file://C:/...'>: lettre de lecteur Windows utilisée comme autorité URI (style FLEx file://C:/)
-erreur [dangling-ref] dictionary.lift:88 (entrée poʻo_a1b2) : la référence « nope » ne correspond à aucun ID/GUID d'entrée ni à aucun ID de sens
-1 erreur(s), 1 avertissement(s)
+warning [uri-not-rfc] dictionary.lift:6: <range href='file://C:/...'>: Windows drive letter used as URI authority (FLEx-style file://C:/)
+error [dangling-ref] dictionary.lift:88 (entry poʻo_a1b2): ref 'nope' matches no entry id/guid or sense id
+1 error(s), 1 warning(s)
 
 $ sil-lift validate dictionary.lift --format json
 {
@@ -36,7 +36,7 @@ $ sil-lift validate dictionary.lift --format json
     {
       "level": "warning",
       "code": "uri-not-rfc",
-      "message": "<range href='file://C:/...'>: lettre de lecteur Windows utilisée comme autorité URI (style FLEx file://C:/)",
+      "message": "<range href='file://C:/...'>: Windows drive letter used as URI authority (FLEx-style file://C:/)",
       "file": "dictionary.lift",
       "entry_id": null,
       "guid": null,
@@ -45,10 +45,10 @@ $ sil-lift validate dictionary.lift --format json
     {
       "level": "error",
       "code": "dangling-ref",
-      "message" : "la référence 'nope' ne correspond à aucun ID d'entrée, GUID ou ID de sens",
-      "file" : "dictionary.lift",
-      "entry_id" : "po\u02bbo_a1b2",
-      "guid" : null,
+      "message": "ref 'nope' matches no entry id/guid or sense id",
+      "file": "dictionary.lift",
+      "entry_id": "po\u02bbo_a1b2",
+      "guid": null,
       "line": 88
     }
   ],
@@ -77,7 +77,7 @@ Si l'on passe `-` comme chemin d'accès, le document est lu à partir de l'entr�
 
     Les codes de sortie de `validate` et le schéma `--format json` constituent une interface d'automatisation prise en charge : ils font tous deux l'objet de tests et ne sont modifiés que dans le respect de la norme SemVer.
 
-## statistiques
+## stats
 
 ```
 $ sil-lift stats sango.lift
@@ -88,13 +88,13 @@ détections :    4541
 
 La commande `stats` accepte également l'option `--format json`, qui renvoie les statistiques sous la forme d'un objet JSON unique.
 
-## trier
+## sort
 
 La commande `sort` ne modifie que le fichier `.lift` ; les fichiers `.lift-ranges` associés ne sont pas modifiés (triez-les séparément à l'aide de l'API [`RangesFile`](folder-media.md#ranges)).
 
-## exportation
+## export
 
-La commande `export` écrit une ligne par piste de mémoire. `--langs` permet de choisir les langues pour lesquelles les colonnes `gloss_` et `definition_` sont générées ; par défaut, celles-ci sont détectées à partir du document.
+La commande `export` écrit une ligne par sens terminal. `--langs` permet de choisir les langues pour lesquelles les colonnes `gloss_` et `definition_` sont générées ; par défaut, celles-ci sont détectées à partir du document.
 
 ```
 $ sil-lift export dictionary.lift --langs en,id -o dictionary.csv
