@@ -139,7 +139,7 @@ Un modelo que indexa cadenas por código de idioma (un `MultiString`, un `Record
 
 El escape de XML es la única parte en la que realmente hay que prestar atención a la corrección:
 
-- En el texto de los elementos, los caracteres `&`, `<`, and `>` deben escaparse (`&amp;`, `&lt;`, `&gt;`);
+- En el texto de los elementos, los caracteres `&`, `<`, y `>` deben escaparse (`&amp;`, `&lt;`, `&gt;`);
 - En los valores de los atributos, también hay que escapar el carácter de comillas.
 
 El autor de `sil-lift` aplica exactamente estas reglas y nunca modifica los espacios en blanco dentro de `<text>`: no añade sangría en ese lugar, ya que eso corrompería los datos léxicos. Para que coincida con el resultado, utiliza una biblioteca XML para aplicar los caracteres de escape y deja el contenido de `<text>` tal y como aparece en el archivo original, byte a byte.
