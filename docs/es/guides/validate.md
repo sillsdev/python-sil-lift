@@ -19,7 +19,7 @@ lex = sil_lift.load("dictionary.lift")
 problems = list(lex.iter_problems())
 ```
 
-Cada `Problema` incluye un `level` (`"error"`/`"warning"`), un `code` fijo y un `message`, además de la parte de la dirección que corresponda al hallazgo:
+Cada `Problem` incluye un `level` (`"error"`/`"warning"`), un `code` fijo y un `message`, además de la parte de la dirección que corresponda al hallazgo:
 
 - `file`: `None` cuando el léxico no tiene ruta.
 - `entry_id`: se establece cuando el hallazgo se refiere a una sola entrada.
@@ -58,7 +58,7 @@ Cada resultado incluye uno de estos elementos, independientemente de la capa en 
 
 ### Lo que detecta la validación
 
-Las tres capas funcionan a partir del documento tal y como está serializado, por lo que, si un documento no se puede serializar en absoluto, se notifica como un único error de tipo `lone-surrogate`. Consulta [las garantías de Fidelity](../fidelity.md#content-xml-cannot-represent).
+Las tres capas funcionan a partir del documento tal y como está serializado, por lo que, si un documento no se puede serializar en absoluto, se notifica como un único error de tipo `lone-surrogate`. Consulta [Garantías de fidelidad](../fidelity.md#content-xml-cannot-represent).
 
 La validación es de solo lectura: muestra el documento tal y como está, antes de que una operación de guardado marque la `dateModified`. Los sellos nunca provocan un error, por lo que un documento que supera la validación seguirá superándola una vez guardado.
 
