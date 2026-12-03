@@ -90,10 +90,13 @@ mkdocs build --strict      # the docs test: broken links/nav fail the build
 Crowdin's Markdown export writes nested list items with 2 spaces, but
 Python-Markdown needs 4, so sub-lists get flattened into their parent. Crowdin
 has no file setting for this (staff point to a Store app, the Custom
-Post-Export Processor), so restore the indent on the PR branch before merging:
+Post-Export Processor), so restore the indent on the PR branch before merging.
+The service branch holds only `docs/<lang>/`, so merge `main` in first to bring
+the script and `mkdocs.yml`:
 
 ```
 git fetch origin && git checkout crowdin_main && git pull
+git merge origin/main
 python scripts/restore_crowdin_indent.py
 mkdocs build --strict
 git commit -am "Restore nested list indentation in translations"
