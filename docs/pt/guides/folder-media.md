@@ -21,12 +21,12 @@ ranges.sort()
 ranges.save()
 ```
 
-### Descoberta de planetas companheiros
+### Deteção de ficheiros complementares
 
 São testados vários candidatos e cada ficheiro distinto entre eles é carregado.
 
 - Um cabeçalho `range/@href` que aponta para um ficheiro existente é utilizado tal como indicado.
-- Um atributo `href` que não remete para nada recorre ao seu nome base, seguido de `.lift`. O FieldWorks grava percursos absolutos incompletos do tipo `file://C:/...` a partir do computador de exportação, e é essa solução alternativa que permite que funcionem localmente.
+- Um atributo `href` que não remete para nada recorre ao seu nome base, procurado junto ao `.lift`. O FieldWorks grava percursos absolutos incompletos do tipo `file://C:/...` a partir do computador de exportação, e é essa solução alternativa que permite que funcionem localmente.
 - O elemento irmão convencional `<name>.lift-ranges` é selecionado mesmo quando nada faz referência a ele.
 
 Os nomes que diferem apenas em maiúsculas e minúsculas ou na normalização Unicode continuam a corresponder-se (`Dict.LIFT` encontra `Dict.lift-ranges`), a menos que vários ficheiros correspondam a um mesmo nome, caso em que nenhum deles é carregado e a situação é indicada como [`ambiguous-ranges-file`](validate.md#problem-codes).
@@ -35,7 +35,7 @@ Um candidato que não possa ser lido como um documento `<lift-ranges>` (por exem
 
 Passe `resolve_ranges=False` à função `load()` para ignorar a deteção de componentes associados.
 
-## Meios de comunicação
+## Multimédia
 
 ```python
 for ref in lex.media_refs():        # todos os <media> e <illustration>
