@@ -1,6 +1,6 @@
-# Lire, modifier, rédiger
+# Lire, modifier, écrire
 
-## Chargement en cours
+## Chargement
 
 ```python
 import sil_lift
@@ -31,11 +31,11 @@ Le `Text` est structuré (une liste ordonnée de fragments `str` et `Span`) car 
 
 Le tableau indique une valeur par langue. En dessous, `forms` contient tous les `<form>` classés par ordre de fichier. Un document conforme au schéma comporte au maximum une forme par langue, mais dans la pratique, certains fichiers en comportent parfois plusieurs.
 
-Comme le mappage est indexé par langue, la fonction `len()` compte le nombre de langues plutôt que le nombre de formulaires, et les vues `keys()`, `values()` et `items()` répertorient chaque langue une seule fois. Ces deux mutateurs agissent également sur l'ensemble du langage : `del entry.lexical_unit["en"]` supprime toutes les formes en anglais, et l'affectation à `"en"` n'en laisse qu'une seule.
+Comme le mappage est indexé par langue, la fonction `len()` compte le nombre de langues plutôt que le nombre de formes, et les vues `keys()`, `values()` et `items()` répertorient chaque langue une seule fois. Ces deux mutateurs agissent également sur l'ensemble du langage : `del entry.lexical_unit["en"]` supprime toutes les formes en anglais, et l'affectation à `"en"` n'en laisse qu'une seule.
 
-Pour une langue répétée, `entry.lexical_unit["en"]`, `get()`, `values()` et `items()` renvoient tous sa première forme, et [`validate`](validate.md#problem-codes) signale l'erreur `duplicate-form-lang` tant que vous n'avez pas attribué de langue à cet élément.
+Pour une langue répétée, `entry.lexical_unit["en"]`, `get()`, `values()` et `items()` renvoient tous sa première forme, et [`validate`](validate.md#problem-codes) signale le `duplicate-form-lang` tant que vous n'avez pas attribué de langue à cet élément.
 
-Il n'est pas possible de créer, via le mappage, un formulaire ne comportant aucun attribut `lang`. Il est signalé sous le nom `form-missing-lang` et est supprimé lors de la resérialisation de son nœud.
+Il n'est pas possible de créer, via le mappage, une forme ne comportant aucun attribut `lang`. Il est signalé sous le nom `form-missing-lang` et est supprimé lors de la resérialisation de son nœud.
 
 ### Sens et gloses
 
@@ -57,7 +57,7 @@ lex.save()                    # retour à l'emplacement d'où il a été chargé
 lex.save("elsewhere.lift")
 ```
 
-Les entrées que vous n'avez pas modifiées sont réécrites **à l'octet près** ; un document que vous n'avez pas du tout modifié est identique à l'octet près, du premier au dernier octet. Pour consulter le contrat dans son intégralité, voir [Garanties Fidelity](../fidelity.md).
+Les entrées que vous n'avez pas modifiées sont réécrites **à l'octet près** ; un document que vous n'avez pas du tout modifié est identique à l'octet près, du premier au dernier octet. Pour consulter le contrat dans son intégralité, voir [Garanties de fidélité](../fidelity.md).
 
 ### Horodatages
 
@@ -79,7 +79,7 @@ if lex.changes():
 
 Elle ne renvoie `False` que lorsque la fonction `save()` reproduirait les octets source, en incluant les entrées, l'en-tête, l'élément racine et chaque compagnon `.lift-ranges`. En omettant l'écriture, on conserve l'heure de modification du fichier et on évite ainsi un diff erroné.
 
-Le chèque ne coûte pas cher. Il s'arrête dès la première différence ; ainsi, sur un lexique modifié, cela ne coûte pratiquement rien. Un lexique inchangé doit être sérialisé dans son intégralité pour prouver qu'il n'a pas changé, mais cela reste moins coûteux que l'opération de sauvegarde qu'il permet d'éviter.
+La vérification est peu coûteuse. Il s'arrête dès la première différence ; ainsi, sur un lexique modifié, cela ne coûte pratiquement rien. Un lexique inchangé doit être sérialisé dans son intégralité pour prouver qu'il n'a pas changé, mais cela reste moins coûteux que l'opération de sauvegarde qu'il permet d'éviter.
 
 Il compare le contenu, et non la destination ; veillez donc à n'enregistrer qu'en place. `lex.save("elsewhere.lift")` enregistre le document et ses fichiers associés dans le nouveau chemin d'accès même lorsque `changes()` vaut `False` ; par conséquent, en ajoutant une condition de vérification, on éviterait cette copie.
 
