@@ -2,7 +2,7 @@
 
 Un léxico de LIFT suele ser una _carpeta_: el archivo `.lift`, uno o varios archivos complementarios `.lift-ranges` (archivos «sidecar») y los archivos multimedia de las carpetas `audio/` y `pictures/`.
 
-## Gamas
+## Rangos
 
 ```python
 lex = sil_lift.load("dictionary.lift")      # los «companions» se registran automáticamente
@@ -21,7 +21,7 @@ ranges.sort()
 ranges.save()
 ```
 
-### Descubrimiento de planetas compañeros
+### Detección de archivos complementarios
 
 Se prueban varios candidatos y se carga cada uno de los archivos distintos que hay entre ellos.
 
@@ -35,7 +35,7 @@ Un candidato que no se pueda leer como un documento `<lift-ranges>` (por ejemplo
 
 Pasa `resolve_ranges=False` a `load()` para omitir la detección de componentes complementarios.
 
-## Medios de comunicación
+## Archivos multimedia
 
 ```python
 for ref in lex.media_refs():        # todos los <media> y <illustration>
