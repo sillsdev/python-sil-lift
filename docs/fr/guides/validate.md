@@ -58,7 +58,7 @@ Chaque résultat comporte l'un de ces éléments, quelle que soit la couche qui 
 
 ### Ce que la validation permet de voir
 
-Ces trois couches fonctionnent à partir du document tel qu'il est sérialisé ; ainsi, un document qui ne peut pas être sérialisé du tout est signalé par une seule erreur de type « `lone-surrogate` ». Voir [les garanties de fidélité](../fidelity.md#content-xml-cannot-represent).
+Ces trois couches fonctionnent à partir du document tel qu'il est sérialisé ; ainsi, un document qui ne peut pas être sérialisé du tout est signalé par une seule erreur de type `lone-surrogate`. Voir [Garanties de fidélité](../fidelity.md#content-xml-cannot-represent).
 
 La validation est en lecture seule : elle reflète l'état actuel du document, avant qu'une opération d'enregistrement n'y appose la date `dateModified`. Les tampons ne déclenchent jamais de détection d'erreur ; ainsi, un document qui passe la validation reste valide une fois enregistré.
 
@@ -91,5 +91,5 @@ FieldWorks génère systématiquement certains contenus qui sont rejetés par de
 - Les noms sont résolus par rapport aux plages et aux identifiants `id` des éléments de plage selon la **normalisation NFC** Unicode : liens `parent`, valeurs de plage, ainsi que le nom du `trait` ou l'identifiant `range` de l'en-tête qui sert de clé à une plage.
   - Le format FLEx est normalisé en NFC lors de l'exportation, mais certaines opérations d'écriture contournaient cette étape ; ainsi, l'`id` d'un élément de plage peut être en NFD alors que ses étiquettes, son propre `parent` et les valeurs `.lift` qui le désignent sont en NFC.
   - Une comparaison stricte conduirait à deux erreurs. Les références à un identifiant NFD seraient signalées comme non valides, bien que l'exportation soit correcte. Et une plage dont l'`id` est NFD passerait inaperçue : aucun nom de trait ne correspondrait à celui-ci, et un trait dont le nom ne correspond à aucune plage est accepté tel quel.
-  - Un nom qui ne correspond qu'après normalisation est signalé par un **avertissement** de type « `normalization-mismatch` », une fois par identifiant plutôt qu'une fois par référence, adressé au fichier qui le définit. Les données sont correctes, mais un utilisateur qui comparerait des chaînes brutes ne parviendrait pas à résoudre ces références.
+  - Un nom qui ne correspond qu'après normalisation est signalé par un **avertissement** de type `normalization-mismatch`, une fois par identifiant plutôt qu'une fois par référence, adressé au fichier qui le définit. Les données sont correctes, mais un utilisateur qui comparerait des chaînes brutes ne parviendrait pas à résoudre ces références.
   - Les identifiants ne sont jamais modifiés : le fichier conserve l'orthographe d'origine.
