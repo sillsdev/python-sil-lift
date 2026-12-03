@@ -20,7 +20,7 @@ sil-lift export PATH [-o OUT] [--langs L] [--tsv]
     uma linha por sentido de folha (subsentidos nivelados) para CSV/TSV (transmissão contínua)
 ```
 
-## validar
+## validate
 
 O comando `validate` apresenta uma linha por resultado e, em seguida, um resumo. `--format json` apresenta os mesmos resultados sob a forma de um único objeto JSON:
 
@@ -77,7 +77,7 @@ Se passar `-` como caminho, o documento é lido a partir do stdin. Um documento 
 
     Os códigos de saída do `validate` e o esquema `--format json` constituem uma interface de automatização suportada: ambos são abrangidos por testes e só sofrem alterações de acordo com a SemVer.
 
-## estatísticas
+## stats
 
 ```
 $ sil-lift stats sango.lift
@@ -88,11 +88,11 @@ detecções:    4541
 
 O `stats` também aceita a opção `--format json`, apresentando as contagens como um único objeto JSON.
 
-## ordenar
+## sort
 
 O `sort` reescreve apenas o ficheiro `.lift`; os ficheiros `.lift-ranges` associados permanecem inalterados (organize-os separadamente com a [API `RangesFile`](folder-media.md#ranges)).
 
-## exportação
+## export
 
 A função `export` escreve uma linha por sentido de folha. `--langs` determina quais as línguas que recebem as colunas `gloss_` e `definition_`; por predefinição, estas são detetadas a partir do documento.
 
@@ -102,10 +102,10 @@ $ sil-lift export dictionary.lift --langs en,id -o dictionary.csv
 
 ## Pacotes compactados
 
-As opções `validate`, `stats`, `check-media` e `export` também aceitam um pacote LIFT compactado (`.zip`). Os seus ficheiros podem estar na raiz do arquivo ou dentro de uma pasta de nível superior. Tudo o que um comando extrai é guardado num diretório temporário e é eliminado quando o comando termina.
+Os subcomandos `validate`, `stats`, `check-media` e `export` também aceitam um pacote LIFT compactado (`.zip`). Os seus ficheiros podem estar na raiz do arquivo ou dentro de uma pasta de nível superior. Tudo o que um comando extrai é guardado num diretório temporário e é eliminado quando o comando termina.
 
 - Os comandos de streaming `stats` e `export` extraem apenas o próprio ficheiro `.lift`, pelo que mantêm um baixo custo em pacotes com grande volume de dados multimédia.
-- As funções `validate` e `check-media` precisam da pasta completa e extraem todo o seu conteúdo.
+- Os subcomandos `validate` e `check-media` precisam da pasta completa e extraem todo o seu conteúdo.
 
 ## Codificação de saída
 
