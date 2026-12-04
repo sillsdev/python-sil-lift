@@ -13,7 +13,7 @@ sil-lift est une nouvelle implémentation, et non un portage. Cette page résume
 | -------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | Versions de LIFT     | 0.10–0.13 (migration intégrée) | **0.13 uniquement** ; les versions antérieures sont rejetées et génèrent une erreur claire |
 | Migration de version | `Migrator` (chaîne XSLT)                                       | aucun ; utilisez les fichiers XSLT du répertoire « lift-standard » pour les mises à jour ponctuelles       |
-| Validation           | RELAX NG uniquement (`Validator`)                              | RELAX NG + vérifications du schéma et de la sémantique                                                     |
+| Validation           | RELAX NG uniquement (`Validator`)                              | RELAX NG + schéma des plages + vérifications sémantiques                                                   |
 | Streaming            | analyse syntaxique interne à granularité d'entrée                                 | API publique `open_reader` / `open_writer`                                                                 |
 
 ## Forme de l'API {#api-shape}
