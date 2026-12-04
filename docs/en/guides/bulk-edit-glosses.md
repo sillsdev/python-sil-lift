@@ -1,8 +1,8 @@
-# Worked example: bulk-editing glosses
+# Worked example: bulk-editing glosses {#worked-example-bulk-editing-glosses}
 
 A common maintenance task: normalize spelling across every English gloss in a lexicon (British → American, or vice versa) without disturbing anything else in the file. This walks through one script that loads, edits, validates, and saves, showing the editing API and the fidelity guarantee working together.
 
-## The script
+## The script {#the-script}
 
 ```python
 import sys
@@ -49,7 +49,7 @@ A few things worth noting:
     - FieldWorks and The Combine's LIFT import both decide what to update from `dateModified`, so without the fresh date they would treat the edited entries as untouched.
     - Only `<entry>` elements are stamped. When a subsense gloss is edited, the date goes on the containing entry, not on the sense.
 
-## Running it
+## Running it {#running-it}
 
 Run against a small lexicon with a gloss and a subsense gloss that both say "colour":
 
@@ -57,13 +57,13 @@ Run against a small lexicon with a gloss and a subsense gloss that both say "col
 edited 2 gloss(es) across 1 entry(ies)
 ```
 
-## The fidelity payoff
+## The fidelity payoff {#the-fidelity-payoff}
 
 The guarantee is per _entry_: an entry whose model didn't change comes back out **byte-identical** to how it was read in, and only the entries you actually touched are re-serialized. In the run above, one entry had glosses edited; every other entry in the file kept its exact bytes. Editing one gloss in a 50,000-entry lexicon therefore produces a diff touching one entry, not a reformatted file.
 
 Note the granularity: editing any part of an entry re-serializes that whole entry, including its untouched sibling senses. See [Fidelity guarantees](../fidelity.md) for the precise contract.
 
-## Beyond glosses
+## Beyond glosses {#beyond-glosses}
 
 The same approach works for other multilingual fields. Glosses are a list of `Form`s, but definitions and most other multilingual fields are `Multitext` mappings keyed by language, so an edit is a plain assignment:
 
