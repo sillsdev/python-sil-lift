@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 from pathlib import Path
+from types import SimpleNamespace
 
 _spec = importlib.util.spec_from_file_location(
     "restore_crowdin_indent",
@@ -17,11 +18,11 @@ def test_fix_reindents_flattened_items_outside_fences() -> None:
     assert rci.fix(flat) == "- A\n    - B\n    1. C\n```\n  - keep\n```\n"
 
 
-def test_main_skips_english_and_keeps_crlf(tmp_path: Path) -> None:
-    (tmp_path / "en").mkdir()
-    (tmp_path / "es").mkdir()
-    (tmp_path / "en" / "p.md").write_bytes(b"  - x\r\n")
-    (tmp_path / "es" / "p.md").write_bytes(b"- a\r\n  - b\r\n")
-    rci.main(tmp_path)
-    assert (tmp_path / "en" / "p.md").read_bytes() == b"  - x\r\n"
-    assert (tmp_path / "es" / "p.md").read_bytes() == b"- a\r\n    - b\r\n"
+def _page(src_uri: str) -> SimpleNamespace:
+    return SimpleNamespace(file=SimpleNamespace(src_uri=src_uri))
+
+
+def test_hook_fixes_translations_and_skips_english() -> None:
+    flat = "- a\n  - b\n"
+    assert rci.on_page_markdown(flat, page=_page("es/guides/p.md")) == "- a\n    - b\n"
+    assert rci.on_page_markdown(flat, page=_page("en/guides/p.md")) == flat
