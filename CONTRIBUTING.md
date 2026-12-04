@@ -117,6 +117,10 @@ level only (sub-bullets are fine, sub-sub-bullets are not) and keep nested
 items at 4 spaces. Keep directive options (such as mkdocstrings') in
 `mkdocs.yml`, not indented under the directive, since Crowdin strips that too.
 
+If the strict build reports a missing anchor in a translated page, Crowdin
+translated or dropped a heading's `{#…}` ID. Fix that translation in Crowdin
+rather than in the repo, or the next sync reverts it.
+
 ## Fidelity contract
 
 Before touching the reader/writer, read `docs/en/fidelity.md`. It is the
