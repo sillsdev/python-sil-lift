@@ -48,7 +48,7 @@ A generated stamp is the one thing in the output that is not a function of the i
 ### Which entries are stamped {#which-entries-are-stamped}
 
 - **What is stamped.** Every entry whose content changed since it was read, with a fresh `dateModified` and, if it had none, a `dateCreated` of the same moment. An edit shipped under its loaded date looks unmodified to everything that reconciles on that attribute, FieldWorks and The Combine's LIFT import included.
-- **Entries only.** Nodes below an `<entry>` are not stamped, and neither is anything in the header.
+- **Entries only.** Neither nodes below an `<entry>` nor anything in the header is stamped.
 - **What is left alone.** An entry whose date the caller set deliberately, and an entry created since the load that already carries one.
 - **Clearing a date is honored.** `entry.date_modified = None` on an entry read with one is a deliberate value like any other, so the entry goes out with no `dateModified` whether or not its content moved.
     - An entry read without one is a different case: `None` there is the value already in place, indistinguishable from never touching the field, so an edit still stamps it.
