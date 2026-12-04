@@ -92,30 +92,23 @@ mkdocs build --strict      # the docs test: broken links/nav fail the build
 - Plugin order in `mkdocs.yml` matters: `i18n` first, `search` last.
 - Code samples in guides should be real: run them before pasting output.
 
-### Merging a Crowdin translation PR
+### Crowdin translations
 
 Crowdin's Markdown export writes nested list items with 2 spaces, but
 Python-Markdown needs 4, so sub-lists get flattened into their parent. Crowdin
 has no file setting for this (staff point to a Store app, the Custom
-Post-Export Processor), so restore the indent on the PR branch before merging.
-The service branch holds only `docs/<lang>/`, so merge `main` in first to bring
-the script and `mkdocs.yml`:
+Post-Export Processor), so the docs workflow runs
+`scripts/restore_crowdin_indent.py` before `mkdocs build --strict`. The script
+rewrites only CI's checkout: committed `docs/<lang>/` files keep Crowdin's
+2-space indent, and Crowdin PRs merge as delivered. To preview a translation
+locally, run the script before `mkdocs serve`, then discard its changes with
+`git restore docs/`.
 
-```
-git fetch origin && git checkout crowdin_main && git pull
-git merge origin/main
-python scripts/restore_crowdin_indent.py
-mkdocs build --strict
-git commit -am "Restore nested list indentation in translations"
-git push
-```
-
-Crowdin rewrites the files on its next sync, so repeat this on every
-translation PR. The script treats any list item indented exactly 2 spaces
-(outside code fences) as a flattened sub-item, so in `docs/en/` nest lists one
-level only (sub-bullets are fine, sub-sub-bullets are not) and keep nested
-items at 4 spaces. Keep directive options (such as mkdocstrings') in
-`mkdocs.yml`, not indented under the directive, since Crowdin strips that too.
+The script treats any list item indented exactly 2 spaces (outside code
+fences) as a flattened sub-item, so in `docs/en/` nest lists one level only
+(sub-bullets are fine, sub-sub-bullets are not) and keep nested items at 4
+spaces. Keep directive options (such as mkdocstrings') in `mkdocs.yml`, not
+indented under the directive, since Crowdin strips that too.
 
 If the strict build reports a missing anchor in a translated page, Crowdin
 translated or dropped a heading's `{#…}` ID. Fix that translation in Crowdin
