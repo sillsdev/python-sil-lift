@@ -31,13 +31,13 @@ The byte scanner is deliberately conservative: on any doubt it captures no sourc
     - UTF-8.
     - 2-space indentation _outside_ mixed content; whitespace inside `<text>` and `<span>` is never altered.
     - A documented child grouping per element; for `<entry>`: lexical-unit, citation, pronunciations, variants, senses, notes, relations, etymologies, annotations, traits, fields.
-    - Fixed attribute order.
+    - Attributes always written in the same order.
     - Dates in ISO-8601 (`Z` for UTC).
 - **All residue is re-emitted.** Its position is restored to the original child index, clamped to the new child list; that is an approximation, since exact byte positions are only guaranteed for untouched entries.
 - Adding, removing, or reordering entries re-serializes the document structure but still emits every unchanged entry's bytes verbatim.
 - **A touched entry is stamped** with a fresh `dateModified`, and a `dateCreated` if it had none. See [Generated timestamps](#generated-timestamps).
 
-!!! note "&quot;Canonical&quot; here is not related to any other Canonical XML"
+!!! note "Not Canonical XML"
 
     Canonical form on this page means `sil-lift`'s own documented shape, described in a bullet above. It is unrelated to W3C's Canonical XML (C14N) process. It is unrelated to `SIL.Core`'s `CanonicalXmlSettings` class.
 
@@ -48,7 +48,7 @@ A generated stamp is the one thing in the output that is not a function of the i
 ### Which entries are stamped {#which-entries-are-stamped}
 
 - **What is stamped.** Every entry whose content changed since it was read, with a fresh `dateModified` and, if it had none, a `dateCreated` of the same moment. An edit shipped under its loaded date looks unmodified to everything that reconciles on that attribute, FieldWorks and The Combine's LIFT import included.
-- **Entries only.** No node below an `<entry>`, and nothing in the header.
+- **Entries only.** Nodes below an `<entry>` are not stamped, and neither is anything in the header.
 - **What is left alone.** An entry whose date the caller set deliberately, and an entry created since the load that already carries one.
 - **Clearing a date is honored.** `entry.date_modified = None` on an entry read with one is a deliberate value like any other, so the entry goes out with no `dateModified` whether or not its content moved.
     - An entry read without one is a different case: `None` there is the value already in place, indistinguishable from never touching the field, so an edit still stamps it.
@@ -59,9 +59,9 @@ A generated stamp is the one thing in the output that is not a function of the i
 - **The moment.** UTC at seconds precision (`YYYY-MM-DDTHH:MM:SSZ`, the shape every surveyed FieldWorks export uses), read from the wall clock. One second holds one date, so an edit saved within a second of the previous one carries the same stamp.
 - **`save(when=...)`** supplies the moment instead of the wall clock, which is what keeps stamped output reproducible for a diff-based CI gate. It must be timezone-aware, and is normalized to UTC whole seconds.
 - **`save(stamp=False)`** writes the model exactly as it stands, residue included.
-- **Stamping commits with the `.lift` write.** Anything that keeps that write from landing puts the dates back. Once it lands they stand, even if a companion write fails after it.
+- **Stamps last only if the `.lift` write succeeds.** If anything stops that write, the entries get their previous dates back. Once the `.lift` is written, the new dates stay, even if writing a companion file fails afterward.
 
-## Content XML cannot represent {#content-xml-cannot-represent}
+## Content that XML cannot represent {#content-xml-cannot-represent}
 
 Non-BMP characters (emoji, CJK Extension B, Adlam, anything above U+FFFF) are ordinary content and round-trip byte-identically. A "surrogate pair" is a UTF-16 encoding detail: Python strings are sequences of codepoints, so nothing in the reader, the byte scanner, or the writer ever sees one.
 
@@ -72,7 +72,7 @@ Saving such a model raises `LiftWriteError` naming the node and the codepoint, a
 ## Known approximations (touched nodes only) {#known-approximations-touched-nodes-only}
 
 - Comments _inside_ a `<text>` run are preserved but moved next to the run, not kept at their exact character offset.
-- Cross-type child order within an edited element is normalized to the canonical grouping (the LIFT schema's `interleave` makes this order semantically insignificant).
+- The order of children of different types within an edited element is normalized to the canonical grouping (the LIFT schema's `interleave` makes this order semantically insignificant).
 - A `<form>` or `<gloss>` with no `lang` is not re-emitted, and neither is anything it held; validation reports the omission as `form-missing-lang`. An untouched node keeps its source bytes, so such a form survives until something in its entry is edited.
 - A multitext element that is present but carries nothing (no forms, no residue, e.g. `<definition></definition>`) is not re-emitted. Nothing semantic is lost.
     - The model represents these fields as an always-present `Multitext`, so an empty one is indistinguishable from an absent one after parsing. The fields are `lexical-unit`, `citation`, `definition`, a relation's `usage`, and `label` / `abbrev` / `description` on url-refs, ranges, range-elements and the header.
