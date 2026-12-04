@@ -92,6 +92,28 @@ mkdocs build --strict      # the docs test: broken links/nav fail the build
 - Plugin order in `mkdocs.yml` matters: `i18n` first, `search` last.
 - Code samples in guides should be real: run them before pasting output.
 
+### Crowdin translations
+
+Crowdin's Markdown export writes nested list items with 2 spaces, but
+Python-Markdown needs 4, so sub-lists get flattened into their parent. Crowdin
+has no file setting for this (staff point to a Store app, the Custom
+Post-Export Processor), so the docs workflow runs
+`scripts/restore_crowdin_indent.py` before `mkdocs build --strict`. The script
+rewrites only CI's checkout: committed `docs/<lang>/` files keep Crowdin's
+2-space indent, and Crowdin PRs merge as delivered. To preview a translation
+locally, run the script before `mkdocs serve`, then discard its changes with
+`git restore docs/`.
+
+The script treats any list item indented exactly 2 spaces (outside code
+fences) as a flattened sub-item, so in `docs/en/` nest lists one level only
+(sub-bullets are fine, sub-sub-bullets are not) and keep nested items at 4
+spaces. Keep directive options (such as mkdocstrings') in `mkdocs.yml`, not
+indented under the directive, since Crowdin strips that too.
+
+If the strict build reports a missing anchor in a translated page, Crowdin
+translated or dropped a heading's `{#…}` ID. Fix that translation in Crowdin
+rather than in the repo, or the next sync reverts it.
+
 ## Fidelity contract
 
 Before touching the reader/writer, read `docs/en/fidelity.md`. It is the
