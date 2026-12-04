@@ -1,8 +1,8 @@
-# The LIFT folder: ranges and media
+# The LIFT folder: ranges and media {#the-lift-folder-ranges-and-media}
 
 A LIFT lexicon is usually a _folder_: the `.lift` file, one or more `.lift-ranges` companions (sidecar files), and media in `audio/` and `pictures/` folders.
 
-## Ranges
+## Ranges {#ranges}
 
 ```python
 lex = sil_lift.load("dictionary.lift")      # companions tracked automatically
@@ -21,7 +21,7 @@ ranges.sort()
 ranges.save()
 ```
 
-### Companion discovery
+### Companion discovery {#companion-discovery}
 
 Several candidates are tried, and every distinct file among them is loaded.
 
@@ -35,7 +35,7 @@ A candidate that cannot be read as a `<lift-ranges>` document (e.g., a zero-byte
 
 Pass `resolve_ranges=False` to `load()` to skip companion discovery.
 
-## Media
+## Media {#media}
 
 ```python
 for ref in lex.media_refs():        # every <media> and <illustration>
@@ -53,6 +53,6 @@ Resolution follows the conventional layout: a relative href is checked as given 
 
 A mismatch is reported even though the file was found. A companion name is matched loosely without comment, but a media href is also read by whatever serves the folder afterwards, and a case-sensitive host will not find the file. Validation reports the same case as [`media-href-mismatch`](validate.md#problem-codes).
 
-## Other folder contents
+## Other folder contents {#other-folder-contents}
 
 A LIFT folder often holds files sil-lift doesn't model, such as writing-system LDML under `WritingSystems/` or The Combine's speaker consent files under `consent/`. `load()` and `save()` leave these untouched, and [`Lexicon.save_zip()`](lift-export-interop.md) carries them through verbatim when packaging the folder.

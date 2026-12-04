@@ -1,8 +1,8 @@
-# Large files (streaming)
+# Large files (streaming) {#large-files-streaming}
 
 `load()` builds the whole object graph. For multi-hundred-MB lexicons, the streaming API processes one entry at a time in bounded memory. It yields the same `Entry` type, so code written against one mode works in the other.
 
-## Reading
+## Reading {#reading}
 
 ```python
 import sil_lift
@@ -13,7 +13,7 @@ with sil_lift.open_reader("big.lift") as reader:
         ...
 ```
 
-## Writing
+## Writing {#writing}
 
 ```python
 with sil_lift.open_reader("big.lift") as reader, sil_lift.open_writer(

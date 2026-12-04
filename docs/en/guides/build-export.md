@@ -1,4 +1,4 @@
-# Worked example: building a LIFT export from scratch
+# Worked example: building a LIFT export from scratch {#worked-example-building-a-lift-export-from-scratch}
 
 If you are exporting another application's data as LIFT (the task behind [Producing conformant LIFT](lift-export-interop.md)), `sil-lift` can build the document object by object and serialize it, instead of emitting XML by hand. This walks through one script that:
 
@@ -6,7 +6,7 @@ If you are exporting another application's data as LIFT (the task behind [Produc
 - writes the controlled vocabularies into a `.lift-ranges` companion;
 - validates and saves.
 
-## The script
+## The script {#the-script}
 
 ```python
 from pathlib import Path
@@ -69,7 +69,7 @@ print("=== birds.lift-ranges ===")
 print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 ```
 
-## What it produces
+## What it produces {#what-it-produces}
 
 `validation: 0 problem(s)`, then the `.lift` and its companion side by side:
 
@@ -158,9 +158,9 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 </lift-ranges>
 ```
 
-## Notes on the API
+## Notes on the API {#notes-on-the-api}
 
-### Building the document
+### Building the document {#building-the-document}
 
 - Multitext fields (`lexical_unit`, `definition`, a `URLRef`'s label, a `Field`'s content) map language codes to text, so a source model's per-language strings carry over one-to-one.
 - `Lexicon.add_ranges_file(ranges, href=...)` attaches the companion and writes the header `<range href>` references for you, so the entry's `Noun` and `1.6.1.2` values resolve against the ranges you defined.
@@ -168,7 +168,7 @@ print((out / "birds.lift-ranges").read_text(encoding="utf-8"), end="")
 - App-specific data with no native LIFT home rides as a `<field>` (or `<trait>`): FieldWorks reads these as custom fields and The Combine preserves them.
 - Give every entry a real, stable `guid` (e.g. from `uuid.uuid4()`, reused across exports); a later re-import updates the entry in place rather than duplicating it. `sil-lift validate --require-ids` enforces this.
 
-### Timestamps
+### Timestamps {#timestamps}
 
 The `dateCreated`/`dateModified` in the output above are not in the script. `save()` stamped them with the moment it ran, since an entry written for the first time carries no date of its own.
 
@@ -177,10 +177,10 @@ The `dateCreated`/`dateModified` in the output above are not in the script. `sav
 
 See [Generated timestamps](../fidelity.md#generated-timestamps) for the rest of the contract.
 
-### Validation
+### Validation {#validation}
 
 `lex.iter_problems()` validates the in-memory document before anything hits disk; here it is clean. Because the lexicon has no folder yet, the media-presence and companion-href checks are skipped. Run [`sil-lift validate`](cli.md) on the saved output (or with `--no-check-media`) once the audio and photo files are in place.
 
-## Packaging
+## Packaging {#packaging}
 
 `lex.save("export/birds.lift")` writes the folder form (`.lift` + `.lift-ranges` side by side). To emit a single zipped package that FieldWorks and The Combine import directly, use `lex.save_zip("birds.zip")` instead. See [Producing conformant LIFT](lift-export-interop.md).

@@ -1,6 +1,6 @@
-# Read, edit, write
+# Read, edit, write {#read-edit-write}
 
-## Loading
+## Loading {#loading}
 
 ```python
 import sil_lift
@@ -10,11 +10,11 @@ lex = sil_lift.load("dictionary.lift")
 
 `load()` accepts any well-formed LIFT **0.13** document, including schema-invalid real-world files. Anything the model doesn't define (unknown elements/attributes, comments) is carried losslessly as LIFT residue in each node's opaque `extra` field. Other LIFT versions raise `LiftParseError` naming the version.
 
-## The model
+## The model {#the-model}
 
 Every LIFT element is a typed dataclass: `Entry`, `Sense`, `Example`, `Pronunciation`, `Variant`, `Relation`, `Etymology`, `Reversal`, and so on.
 
-### Multilingual text
+### Multilingual text {#multilingual-text}
 
 Multilingual text is a `Multitext`, which is a `Mapping` from language code to `Text`:
 
@@ -37,7 +37,7 @@ For a repeated language, `entry.lexical_unit["en"]`, `get()`, `values()` and `it
 
 A form carrying no `lang` at all cannot be created through the mapping. It is reported as `form-missing-lang`, and is dropped when its node re-serializes.
 
-### Senses and glosses
+### Senses and glosses {#senses-and-glosses}
 
 Glosses are _form-shaped_ in LIFT (each `<gloss>` carries its own language), so a sense has `glosses: list[Form]` plus helpers:
 
@@ -50,7 +50,7 @@ entry.gloss_langs()           # {"en", "id"}, subsenses included
 
 Reach for `all_senses()` whenever a question concerns the whole entry: counting senses, collecting languages, finding media. `entry.senses` gives the top level, which is what you want only when the nesting itself matters.
 
-## Saving
+## Saving {#saving}
 
 ```python
 lex.save()                    # back to where it was loaded from
@@ -59,7 +59,7 @@ lex.save("elsewhere.lift")
 
 Entries you didn't modify are written back **byte-identical**; a document you didn't modify at all is byte-identical from the first byte to the last. See [Fidelity guarantees](../fidelity.md) for the precise contract.
 
-### Timestamps
+### Timestamps {#timestamps}
 
 The entries you did modify go out with a fresh `dateModified` (and a `dateCreated` if they had none), so an edit doesn't ship under the date it was loaded with. Tools that merge LIFT decide what changed from that attribute. Two arguments adjust the stamping:
 
@@ -68,7 +68,7 @@ The entries you did modify go out with a fresh `dateModified` (and a `dateCreate
 
 See [Generated timestamps](../fidelity.md#generated-timestamps) for the rest of the rules.
 
-### Skipping a save that changes nothing
+### Skipping a save that changes nothing {#skipping-a-save-that-changes-nothing}
 
 To skip a save that would change nothing, guard it with `lex.changes()`:
 
@@ -83,7 +83,7 @@ The check is cheap. It stops at the first difference, so on an edited lexicon it
 
 It compares content, not destination, so guard only an in-place save. `lex.save("elsewhere.lift")` writes the document and its companions to the new path even when `changes()` is `False`, so guarding it would skip that copy.
 
-## Building from scratch
+## Building from scratch {#building-from-scratch}
 
 ```python
 lex = sil_lift.Lexicon(producer="my-script 1.0")
@@ -96,7 +96,7 @@ lex.entries.append(entry)
 lex.save("new.lift")
 ```
 
-## Canonical sorting
+## Canonical sorting {#canonical-sorting}
 
 ```python
 lex.sort()      # entries by (guid, id); ranges/field defs by id/tag

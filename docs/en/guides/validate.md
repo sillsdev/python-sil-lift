@@ -1,4 +1,4 @@
-# Validate
+# Validate {#validate}
 
 Validation is always explicit: loading and saving never validate implicitly.
 
@@ -28,13 +28,13 @@ Each `Problem` carries `level` (`"error"`/`"warning"`), a stable `code`, and a `
 
 A finding about a range is addressed to the `.lift-ranges` companion that defines it, and carries no entry. Unset fields are `None` (`null` in `--format json`, where every key is always present).
 
-## The layers
+## The layers {#the-layers}
 
 1. **LIFT schema** (`lift-0.13.rng`, the LIFT 0.13 RELAX NG grammar, vendored byte-identical from lift-standard) over the `.lift`.
 2. **Ranges schema** (`lift-ranges-0.13.rng`, also vendored from lift-standard) over every tracked `.lift-ranges` companion, addressed to the companion rather than the `.lift`.
 3. **Semantic checks** the schemas cannot express: thirteen of them, one code each.
 
-## Problem codes
+## Problem codes {#problem-codes}
 
 Every finding carries one of these, whichever layer produced it: `schema` and `uri-not-rfc` come from the schema layers, the others are semantic checks. Every code is checked by default except `missing-id`, which is opt-in: pass `require_ids=True` (or `--require-ids`) to enable it. The codes are stable, so scripts can match on them. `--strict` promotes every warning to an error. `sil-lift validate --allow CODE` leaves a code out of the pass/fail decision.
 
@@ -56,13 +56,13 @@ Every finding carries one of these, whichever layer produced it: `schema` and `u
 | `unreadable-ranges-file` | warning | a companion candidate that exists but is not a readable ranges document    |
 | `uri-not-rfc`            | warning | an href that is not a valid URI (FLEx's `file://C:/...`)                   |
 
-### What validation sees
+### What validation sees {#what-validation-sees}
 
 All three layers work from the document serialized as it stands, so one that cannot be serialized at all is reported as a single `lone-surrogate` error instead. See [Fidelity guarantees](../fidelity.md#content-xml-cannot-represent).
 
 Validation is read-only: it reports the document as it stands, before a save stamps `dateModified`. The stamps never cause a finding, so a document that passes validation still passes once saved.
 
-### Companion-folder codes
+### Companion-folder codes {#companion-folder-codes}
 
 A companion name matching several files loads none of them: the ranges they define go absent until all but one is renamed or removed.
 
@@ -73,7 +73,7 @@ The three companion-folder codes (`ambiguous-ranges-file`, `dangling-ranges-href
 
 `resolve_ranges=False` does not affect `missing-media` or `media-href-mismatch`: media is never resolved into the model, so there is nothing to opt out of.
 
-### Media codes
+### Media codes {#media-codes}
 
 sil-lift looks for each media file at its href as given, as well as under `audio/` (pronunciation media) or `pictures/` (illustrations). That folder is sil-lift's own guess, not something the document wrote, so it matches any capitalization and its spelling is never reported.
 
@@ -81,7 +81,7 @@ sil-lift looks for each media file at its href as given, as well as under `audio
 
 A misspelled _folder_ is one rename however many references cross it, so it is reported once and carries no entry. A misspelled _filename_ is reported per reference, addressed to the entry that wrote it.
 
-## Real-world FieldWorks (FLEx) output
+## Real-world FieldWorks (FLEx) output {#real-world-fieldworks-flex-output}
 
 FieldWorks systematically writes some content that strict tooling rejects. Here is sil-lift's policy, so that real lexicons validate usefully:
 
