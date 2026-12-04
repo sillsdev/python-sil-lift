@@ -16,7 +16,7 @@ LIFT is usually moved around as a single `.zip`; FieldWorks and The Combine both
 `sil_lift.load("package.zip")` extracts to a temp directory, locates the single `.lift`, and loads it (companions and media resolve as usual).
 
 - The `validate`, `stats`, `check-media`, and `export` CLI commands accept a `.zip` path too, so the gate below runs against a package as-is.
-- `stats` and `export` read the `.lift` as a stream, and extract only the `.lift` rather than the whole package. They stay cheap on a media-heavy package, and the extraction limit applies to the `.lift` alone rather than to everything beside it.
+- `stats` and `export` extract only the `.lift`, not the whole package, and stream it. They stay cheap on a media-heavy package, and the extraction limit applies to the `.lift` alone rather than to everything beside it.
 - Extraction is capped at 10 GiB and 100,000 members. A package over either limit is refused with a `LiftParseError`, as is one whose member paths escape the extraction directory.
 
 ### Writing a package {#writing-a-package}

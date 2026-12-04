@@ -59,7 +59,7 @@ A generated stamp is the one thing in the output that is not a function of the i
 - **The moment.** UTC at seconds precision (`YYYY-MM-DDTHH:MM:SSZ`, the shape every surveyed FieldWorks export uses), read from the wall clock. One second holds one date, so an edit saved within a second of the previous one carries the same stamp.
 - **`save(when=...)`** supplies the moment instead of the wall clock, which is what keeps stamped output reproducible for a diff-based CI gate. It must be timezone-aware, and is normalized to UTC whole seconds.
 - **`save(stamp=False)`** writes the model exactly as it stands, residue included.
-- **Stamps last only if the `.lift` write succeeds.** If anything stops that write, the entries get their previous dates back. Once the `.lift` is written, the new dates stay, even if writing a companion file fails afterward.
+- **Stamps last only if the `.lift` write succeeds.** Otherwise the entries get their previous dates back. Once it is written, the new dates stay, even if writing a companion file fails afterward.
 
 ## Content that XML cannot represent {#content-xml-cannot-represent}
 
