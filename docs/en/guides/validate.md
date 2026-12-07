@@ -86,7 +86,7 @@ A misspelled _folder_ is one rename however many references cross it, so it is r
 FieldWorks systematically writes some content that strict tooling rejects. Here is sil-lift's policy, so that real lexicons validate usefully:
 
 - `file://C:/...` hrefs (invalid URIs) are reported as **warnings** (`uri-not-rfc`), not schema errors; the C# validator never rejected them.
-- Legally interleaved children (e.g. `field, note, field, note` in a sense) are **not** flagged; this ignores a false positive in libxml2.
+- Legally interleaved children (e.g. `field, note, field, note` in a `<sense>`) are **not** flagged; this ignores a false positive in libxml2.
 - FLEx's `trait`/`field` extensions inside `range-element` **are** reported (schema errors against the ranges schema): they are genuine spec deviations.
 - Names are resolved against range and range-element `id`s under Unicode **NFC normalization**: `parent` links, range values, and the `trait` name or header `range` id that keys a range.
     - FLEx normalizes to NFC on export, but some writes used to bypass that step, so a range-element `id` can be NFD while its labels, its own `parent`, and the `.lift` values naming it are NFC.
