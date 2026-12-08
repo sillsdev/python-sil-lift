@@ -1,6 +1,6 @@
 site_name: sil-lift
 site_description: >-
-  Read, write, and validate LIFT (Lexicon Interchange Format) 0.13 lexicons.
+  Read, write, and validate LIFT (Lexicon Interchange FormaT) 0.13 lexicons.
 site_url: https://sillsdev.github.io/python-sil-lift/
 repo_url: https://github.com/sillsdev/python-sil-lift
 edit_uri: edit/main/docs/

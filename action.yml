@@ -1,6 +1,6 @@
 name: "sil-lift validate"
 description: >-
-  Validate a LIFT (Lexicon Interchange Format) lexicon file with sil-lift --
+  Validate a LIFT (Lexicon Interchange FormaT) lexicon file with sil-lift --
   no Python toolchain required.
 inputs:
   path:

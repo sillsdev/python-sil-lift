@@ -1,4 +1,4 @@
-"""Read, write, and validate LIFT (Lexicon Interchange Format) 0.13 lexicons.
+"""Read, write, and validate LIFT (Lexicon Interchange FormaT) 0.13 lexicons.
 
 The public API is exactly what this module re-exports; underscore-prefixed
 modules are implementation details.
