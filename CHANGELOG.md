@@ -18,7 +18,7 @@ releases may contain breaking changes.
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-11-TBD
+## [0.1.0] - 2026-12-08
 
 ### Added
 
@@ -70,3 +70,6 @@ releases may contain breaking changes.
   no Python toolchain.
 - A documentation site: task-oriented guides, worked examples, an API
   reference, and a page on differences from the C# libraries.
+
+[Unreleased]: https://github.com/sillsdev/python-sil-lift/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/sillsdev/python-sil-lift/releases/tag/v0.1.0
