@@ -16,7 +16,7 @@ entry.senses[0].definition["en"] = "head (anatomy)"
 lex.save()                             # edited entries stamped; rest verbatim
 ```
 
-**Status: pre-release, under active development.** The API is not yet stable.
+**Status: alpha.** The API may still change in minor releases during 0.x.
 
 Requires Python 3.11+; the only runtime dependency is lxml. Install it
 [from PyPI](https://pypi.org/project/sil-lift/) with `pip install sil-lift`;
@@ -42,8 +42,9 @@ not understand.
 - Whitespace inside `<text>` is never altered, not even for indentation.
 
 The precise rules and their few edge cases are documented in
-[docs/en/fidelity.md](docs/en/fidelity.md); they are enforced by corpus-wide
-byte-identity tests and property-based (Hypothesis) round-trip tests.
+[Fidelity guarantees](https://sillsdev.github.io/python-sil-lift/fidelity/);
+they are enforced by corpus-wide byte-identity tests and property-based
+(Hypothesis) round-trip tests.
 
 ## Scope
 
@@ -57,13 +58,14 @@ byte-identity tests and property-based (Hypothesis) round-trip tests.
 ## Versioning
 
 [SemVer](https://semver.org/). During 0.x, minor releases may contain breaking
-changes; see [CHANGELOG.md](CHANGELOG.md). The public API is exactly what
-`sil_lift` re-exports at the top level.
+changes; see
+[CHANGELOG.md](https://github.com/sillsdev/python-sil-lift/blob/main/CHANGELOG.md).
+The public API is exactly what `sil_lift` re-exports at the top level.
 
 ## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md)
+[CONTRIBUTING.md](https://github.com/sillsdev/python-sil-lift/blob/main/CONTRIBUTING.md)
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/sillsdev/python-sil-lift/blob/main/LICENSE)
