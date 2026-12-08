@@ -97,14 +97,12 @@ mkdocs build --strict      # the docs test: broken links/nav fail the build
 Crowdin's Markdown export writes nested list items with 2 spaces, but
 Python-Markdown needs 4, so sub-lists get flattened into their parent. Crowdin
 has no file setting for this (staff point to a Store app, the Custom
-Post-Export Processor), so the docs workflow runs
-`scripts/restore_crowdin_indent.py` before `mkdocs build --strict`. The script
-rewrites only CI's checkout: committed `docs/<lang>/` files keep Crowdin's
-2-space indent, and Crowdin PRs merge as delivered. To preview a translation
-locally, run the script before `mkdocs serve`, then discard its changes with
-`git restore docs/`.
+Post-Export Processor), so the MkDocs hook `scripts/restore_crowdin_indent.py`
+restores the indent as each translated page is read, in `mkdocs build` and
+`mkdocs serve` alike. Files on disk keep Crowdin's 2-space indent, and Crowdin
+PRs merge as delivered.
 
-The script treats any list item indented exactly 2 spaces (outside code
+The hook treats any list item indented exactly 2 spaces (outside code
 fences) as a flattened sub-item, so in `docs/en/` nest lists one level only
 (sub-bullets are fine, sub-sub-bullets are not) and keep nested items at 4
 spaces. Keep directive options (such as mkdocstrings') in `mkdocs.yml`, not
