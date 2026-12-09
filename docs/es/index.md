@@ -2,7 +2,7 @@
 
 Una biblioteca de Python para [LIFT](https://github.com/sillsdev/lift-standard) (Lexicon Interchange FormaT) 0.13: lectura y escritura sin pérdida de datos de la carpeta LIFT (`.lift` + `.lift-ranges` + referencias a medios), validación del esquema y semántica, y ordenación canónica, además de API de streaming para léxicos de gran tamaño.
 
-**Estado: versión preliminar, en fase de desarrollo activo.**
+**Estado: alfa.** La API aún puede sufrir cambios en las versiones menores de la serie 0.x.
 
 ## Instalar {#install}
 
