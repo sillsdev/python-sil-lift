@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "sil-lift"
 dynamic = ["version"]
-description = "Read, write, and validate LIFT (Lexicon Interchange Format) 0.13 lexicon files"
+description = "Read, write, and validate LIFT (Lexicon Interchange FormaT) 0.13 lexicon files"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
