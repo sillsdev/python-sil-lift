@@ -16,7 +16,7 @@ LIFT is usually moved around as a single `.zip`; FieldWorks and The Combine both
 `sil_lift.load("package.zip")` extracts to a temp directory, locates the single `.lift`, and loads it (companions and media resolve as usual).
 
 - The `validate`, `stats`, `check-media`, and `export` CLI commands accept a `.zip` path too, so the gate below runs against a package as-is.
-- `stats` and `export` stream, and extract only the `.lift` rather than the whole package. They stay cheap on a media-heavy one, and the extraction limit applies to the `.lift` alone rather than to everything beside it.
+- `stats` and `export` extract only the `.lift`, not the whole package, and stream it. They stay cheap on a media-heavy package, and the extraction limit applies to the `.lift` alone rather than to everything beside it.
 - Extraction is capped at 10 GiB and 100,000 members. A package over either limit is refused with a `LiftParseError`, as is one whose member paths escape the extraction directory.
 
 ### Writing a package {#writing-a-package}
@@ -50,7 +50,7 @@ sil-lift validate export.lift --strict --no-check-media --format json
 - `--no-check-media` skips the filesystem media-presence check, whose `missing-media` findings are noise when the audio/photo files are not in the same folder as the `.lift` in CI.
 - `--format json` prints a single JSON object (`{"problems": [...], "summary": {...}}`) instead of human text; its exit codes and schema are a supported, SemVer-covered interface (see [the command line guide](cli.md)).
 - `--allow CODE[,CODE...]` (repeatable) keeps a tolerated code, such as FLEx's `uri-not-rfc`, from failing the run. Its findings are printed but not counted.
-- `--require-ids` additionally errors on entries missing a `guid` or senses missing an `id`, which is useful when a later re-import must update rather than duplicate.
+- `--require-ids` additionally reports an error for each entry without a `guid` and each sense without an `id`, which is useful when a later re-import must update rather than duplicate.
 
 ### Guarding against silent data loss {#guarding-against-silent-data-loss}
 
@@ -96,7 +96,7 @@ Controlled vocabularies (parts of speech, semantic domains, and any other trait-
 </header>
 ```
 
-The companion carries each range's full definition. Values are `<range-element>`s; `parent` builds a hierarchy; `label` / `abbrev` / `description` are multitexts:
+The `.lift-ranges` file carries each range's full definition. Values are `<range-element>`s; `parent` builds a hierarchy; `label` / `abbrev` / `description` are multitexts:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>

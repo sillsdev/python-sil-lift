@@ -13,7 +13,7 @@ sil-lift is a fresh implementation, not a port. This page summarizes where behav
 | ------------------ | ---------------------------------- | ---------------------------------------------------------- |
 | LIFT versions      | 0.10–0.13 (migration built in)     | **0.13 only**; older versions rejected with a clear error  |
 | Version migration  | `Migrator` (XSLT chain)            | none; use the XSLTs in lift-standard for one-off upgrades  |
-| Validation         | RELAX NG only (`Validator`)        | RELAX NG + ranges schema + semantic checks                 |
+| Validation         | RELAX NG only (`Validator`)        | RELAX NG for `.lift` and `.lift-ranges` + semantic checks  |
 | Streaming          | internal entry-granularity parsing | public `open_reader` / `open_writer` API                   |
 
 ## API shape {#api-shape}
