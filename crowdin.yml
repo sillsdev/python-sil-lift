@@ -2,9 +2,9 @@
 #
 # GitHub integration syncs `main`. Crowdin delivers translations on
 # service branch `crowdin_main` as PRs into `main` (merge, then delete
-# the branch; Crowdin recreates it). Crowdin flattens nested lists, so
-# the docs workflow runs scripts/restore_crowdin_indent.py before the
-# build (see CONTRIBUTING.md).
+# the branch; Crowdin recreates it). Crowdin flattens nested lists; the
+# MkDocs hook scripts/restore_crowdin_indent.py restores them at build
+# time (see CONTRIBUTING.md).
 #
 # docs/en/ is the only human-edited docs tree; translated trees
 # (docs/<lang>/) are machine-managed by Crowdin sync and must never be

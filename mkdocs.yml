@@ -35,6 +35,9 @@ plugins:
           members_order: source
 - search
 
+hooks:
+- scripts/restore_crowdin_indent.py
+
 markdown_extensions:
 - admonition
 - attr_list
