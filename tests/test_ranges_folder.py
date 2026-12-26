@@ -20,6 +20,23 @@ def _copy_pair(src_dir: Path, stem: str, dst: Path) -> Path:
     return dst / f"{stem}.lift"
 
 
+def test_add_ranges_file_matches_canonical_ids_without_rewriting_them(tmp_path: Path) -> None:
+    lexicon = sil_lift.Lexicon()
+    href = "dict.lift-ranges"
+    name = "Catégorie"
+    lexicon.header.ranges.append(sil_lift.Range(id=name, href=href))
+    ranges = RangesFile()
+    ranges.add_range(unicodedata.normalize("NFD", name)).add_element("Nom")
+    other = unicodedata.normalize("NFD", name.lower())
+    ranges.add_range(other).add_element("Verbe")
+    lexicon.add_ranges_file(ranges, href=href)
+    lexicon.add_ranges_file(ranges, href=href)
+
+    path = tmp_path / "dict.lift"
+    lexicon.save(path)
+    assert [r.id for r in sil_lift.load(path).header.ranges] == [name, other]
+
+
 def test_build_lexicon_and_ranges_from_scratch(tmp_path: Path) -> None:
     lexicon = sil_lift.Lexicon(producer="test")
     entry = sil_lift.Entry(id="e1", guid="77777777-7777-4444-8888-777777777777")
