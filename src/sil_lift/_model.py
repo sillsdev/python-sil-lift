@@ -1097,11 +1097,12 @@ class Lexicon:
         back in scope for the companion-folder checks: under
         ``resolve_ranges=False`` those stay silent (see :meth:`iter_problems`).
         """
-        referenced = {range_.id for range_ in self.header.ranges}
+        referenced = {unicodedata.normalize("NFC", range_.id) for range_ in self.header.ranges}
         for range_ in ranges_file.ranges:
-            if range_.id not in referenced:
+            key = unicodedata.normalize("NFC", range_.id)
+            if key not in referenced:
                 self.header.ranges.append(Range(id=range_.id, href=href))
-                referenced.add(range_.id)
+                referenced.add(key)
         self.ranges_files[Path(href)] = ranges_file
         return ranges_file
 

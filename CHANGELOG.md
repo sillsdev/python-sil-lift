@@ -18,6 +18,12 @@ releases may contain breaking changes.
 
 ## [Unreleased]
 
+### Fixed
+
+- `Lexicon.add_ranges_file()` no longer adds a duplicate header reference
+  when a range ID differs only in Unicode normalization. Existing IDs keep
+  their original spelling.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added
